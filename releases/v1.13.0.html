@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.13.0 — 릴리즈 노트</title>
+<meta name="description" content="끊긴 세션도 바로 이어서 / 질문에 무엇을 답했는지 남음 / 코드 화면 찾기가 칸마다">
+<meta property="og:title" content="Crewdeck Editor v1.13.0 — 릴리즈 노트">
+<meta property="og:description" content="끊긴 세션도 바로 이어서 / 질문에 무엇을 답했는지 남음 / 코드 화면 찾기가 칸마다">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.13.0 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-minor">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.13.0</h1><p><span class="rel-kind">새 기능</span> <time>2026-12-09</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.0/crewdeck_1.13.0_arm64.dmg">crewdeck_1.13.0_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.13.0">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>끊긴 세션도 바로 이어서:</strong> 끊긴 세션이나 새 작업에 글을 치기 시작하면 엔진(Claude CLI)을 미리 띄워 두어, 보낼 때 엔진이 켜지기를 기다리지 않습니다.</li>
+<li><strong>질문에 무엇을 답했는지 남음:</strong> 버튼으로 답하든 직접 써서 답하든, 대화에 「질문에 답함」 줄이 남습니다.</li>
+<li><strong>코드 화면 찾기가 칸마다:</strong> ⌘F / Ctrl+F가 포커스된 칸 안에서만 찾습니다. Markdown 미리보기에도 찾기 줄이 생겼습니다.</li>
+<li><strong>원격 세션 터미널이 그 장비로:</strong> 원격 장비에서 일하는 세션의 터미널이 이 PC의 셸로 열리던 것을 고쳤습니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>관제실·대화 화면 › 미리 켜기 (#189)</strong></li>
+<li>끊긴·끝난 세션의 입력창(관제실 입력창, 대화 화면, 자세히의 「이 에이전트에게 지시」)에 글을 치기 시작하면, 그 세션의 엔진을 대화를 이어서 미리 띄워 둡니다.</li>
+<li>새 작업·「＋ 새 메인」도 그때의 폴더·모델·권한으로 미리 띄웁니다. 보낼 때 조건이 같으면 그 엔진을 씁니다. Claude 하나일 때만 하고, 🌿 worktree·원격 장비·팀으로 시작할 때는 하지 않습니다.</li>
+<li>엔진이 켜지는 시간(CLI 부팅, hook, 플러그인·MCP 서버 로딩: 이 개발 Mac에서 약 3.5초)을 글을 쓰는 동안 끝냅니다.</li>
+<li>미리 띄운 엔진은 메시지를 받기 전에는 모델을 부르지 않아 사용량이 들지 않습니다. 3분 안에 보내지 않으면 꺼지고, 한 번에 최대 3개입니다.</li>
+<li><strong>대화 › 질문에 답한 내용 (#190)</strong></li>
+<li>엔진의 선택지 질문에 답하면 대화에 「나 · 질문에 답함 n/m」 줄이 남습니다. 작은 글씨의 질문 아래에 고른 항목, 직접 쓴 답, 건너뜀이 보입니다.</li>
+<li>세션 기록에 남으므로 새로고침하거나 다른 기기에서 봐도 그대로입니다. 대화 찾기로도 찾을 수 있습니다.</li>
+<li><strong>코드 › 칸별 찾기 (#190)</strong></li>
+<li>⌘F / Ctrl+F가 포커스된 칸 하나에서만 찾습니다. 쓰기·읽기 모드 편집기, 나란히 보기의 사본 칸이 모두 그 칸의 찾기 막대를 씁니다.</li>
+<li>Markdown 미리보기 위에 찾기 줄이 생깁니다: 개수, Enter 다음, Shift+Enter 이전, Esc 닫기.</li>
+<li>여러 칸을 띄워도 WebView의 「모든 칸 찾기」가 열리지 않습니다. vim이 켜진 편집기 안의 Ctrl-F(Windows·Linux)는 vim이 씁니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>이어가기 즉시 응답 (#189):</strong> 끊긴·끝난 세션에 보내면 엔진 준비를 기다리지 않고 바로 답합니다. 그 사이 보낸 메시지는 준비된 뒤 전달되고, 시작에 실패하면 대화에 그 이유가 나옵니다.</li>
+<li><strong>관제실 › 대화 머리줄 (#190):</strong> 오른쪽 대화 탭과 창의 대화 보기 머리줄에서 「⌨ 터미널」을 뺐습니다. 창 머리글(격자 버튼 옆)의 「⌨ 터미널」이 대화 보기에서도 보입니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>끊긴 세션에 보낼 때 입력창 (#188, #189):</strong> 엔진이 다시 켜질 때까지 입력창의 글이 남아 있던 것을 고쳤습니다. 보내자마자 비우고 메시지를 대화에 먼저 보여 주며, 보내지 못하면 글을 되돌립니다.</li>
+<li><strong>원격 세션의 터미널 (#190):</strong> 세션의 원격 장비 지정이 빠지면 터미널이 이 PC의 셸로 열렸습니다. 이제 세션의 원격 기록(host·폴더)으로 저장된 장비를 찾아 다시 지정하고 ssh로 엽니다. 찾지 못하면 이 PC의 셸을 열면서 경고합니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음. RPC(<code>session.prewarm</code>, <code>session.prewarmCancel</code>)와 세션 이벤트(<code>question.answered</code>)가 더해졌고, 예전 daemon에서는 웹이 미리 켜기를 조용히 건너뜁니다.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.13.0_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.13.0_x64.exe</code></td>
+<td>아직 build하지 않음. Windows에서 tag <code>v1.13.0</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.13.0_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음. <code>tools/release.sh --linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong> 실제 Claude CLI로 미리 켜기를 체감하는 것(시험은 녹화 재생과 가짜 엔진으로 했습니다), 실제 ssh 원격 장비의 터미널, Windows의 Ctrl+F·vim, iPad.</li>
+<li><strong>엔진이 켜지는 몇 초 동안:</strong> 이어가기를 보낸 직후 그 세션의 「중단」·권한 모드 바꾸기는 「실행 중인 세션이 없음」으로 거절될 수 있습니다. 엔진이 켜진 뒤 다시 하면 됩니다.</li>
+<li><strong>Codex:</strong> 미리 켜지 않습니다(엔진이 원래 빨리 켜집니다).</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.12.3.html">이전 버전 v1.12.3</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
