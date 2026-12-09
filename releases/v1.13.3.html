@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.13.3 — 릴리즈 노트</title>
+<meta name="description" content="원격 폴더의 변경이 계속 보임">
+<meta property="og:title" content="Crewdeck Editor v1.13.3 — 릴리즈 노트">
+<meta property="og:description" content="원격 폴더의 변경이 계속 보임">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.13.3 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.13.3</h1><p><span class="rel-kind">버그 수정</span> <time>2026-12-09</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.3/crewdeck_1.13.3_arm64.dmg">crewdeck_1.13.3_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.13.3">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><blockquote>
+<p><strong>v1.13.3는 없습니다.</strong> <code>v1.13.3</code> tag가 버전 파일을 올리기 전 commit에 잘못 걸려 push됐습니다. push한 tag는 옮기지 않는 규칙에 따라 그 번호를 건너뛰고 같은 내용을 v1.13.3으로 냅니다.</p>
+</blockquote>
+<h2>한눈에</h2>
+<ul>
+<li><strong>원격 폴더의 변경이 계속 보임:</strong> 원격 장비(ssh)에서 에이전트가 고친 파일이 코드 화면의 편집기·읽기 모드·Markdown 미리보기에 계속 반영됩니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>코드 › 원격 폴더 (#194)</strong></li>
+<li>원격 폴더는 3초마다 바뀐 파일을 찾는데, 폴더를 연 지 5분이 지나면 이 감시가 멈췄습니다. 그래서 원격 파일을 열어 둔 채 기다리면 에이전트가 고친 내용이 화면에 나오지 않았습니다.</li>
+<li>이제 원격 폴더의 파일을 읽거나 트리·git·검색을 쓰면 감시가 이어지고, 코드 화면이 원격 파일이나 폴더를 보여 주는 동안에도(미리보기만 보고 있어도) 1분마다 감시를 연장합니다. 앱 창이 화면에 보일 때만 연장합니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음. RPC <code>remote.fs.keep</code>이 더해졌고, 예전 daemon에서는 웹이 조용히 건너뜁니다.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.13.3_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.13.3_x64.exe</code></td>
+<td>아직 build하지 않음. Windows에서 tag <code>v1.13.3</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.13.3_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음. <code>tools/release.sh --linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong> 실제 ssh 원격 장비. 로컬 셸이 원격 장비 역할을 하는 시험 환경에서 미리보기만 연 채 5분 40초 뒤 고친 내용이 반영되는 것을 확인했습니다.</li>
+<li><strong>원격 세션을 골라도 코드 화면은 그 원격 폴더로 바뀌지 않습니다:</strong> 코드 화면에서 「원격 · …」 폴더를 직접 고르세요.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.13.1.html">이전 버전 v1.13.1</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
