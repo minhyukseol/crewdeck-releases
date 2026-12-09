@@ -95,7 +95,7 @@
 <section class="panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install" hidden>
   <h2 class="sec first">v1.13.1 설치 파일</h2>
   <p class="note">설치 파일은 공증·코드 서명을 하지 않았습니다. 처음 열 때 경고가 나오면 아래 OS별 안내를 따르세요. 예전 버전은 <a href="#releases">릴리즈 노트</a>에서 버전마다 받습니다.</p>
-  <p class="note">Windows, Linux용 v1.13.1 설치 파일은 아직 만들지 않아, 그 OS는 가장 최근에 만든 버전을 받습니다.</p>
+  
   <ul class="rack dls"><li class="strip dl" data-os="mac">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>macOS</h3><p>Apple Silicon · 데스크톱 앱</p></div>
@@ -106,15 +106,15 @@
 </li><li class="strip dl" data-os="win">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Windows</h3><p>x64 · 데스크톱 앱</p></div>
-    <div class="dl-file"><code>crewdeck_1.13.0_x64.exe</code><span>v1.13.0 · 6.7 MB</span></div>
-    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.0/crewdeck_1.13.0_x64.exe">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.0/crewdeck_1.13.0_x64.exe.sha256" title="SHA-256 dd00cf688daea1cf9e490d76b325f43f77bf732d0628d462d67b5eeb17ea8bdd">SHA-256</a></div>
+    <div class="dl-file"><code>crewdeck_1.13.1_x64.exe</code><span>v1.13.1 · 6.7 MB</span></div>
+    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_x64.exe">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_x64.exe.sha256" title="SHA-256 95eda7a21cd9a2c4bbe1e0305217ecf9db3ecd854f98c9b4d0e53435a514f140">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li><li class="strip dl" data-os="linux">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Linux</h3><p>x86_64 · 서버 + 웹 UI</p></div>
-    <div class="dl-file"><code>crewdeck_1.12.3_x86_64.tar.gz</code><span>v1.12.3 · 7.4 MB</span></div>
-    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.12.3/crewdeck_1.12.3_x86_64.tar.gz">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.12.3/crewdeck_1.12.3_x86_64.tar.gz.sha256" title="SHA-256 42171f11ba0bcefe4afc52ea4ce8a6e537e670d8a4cf710bdfa5524d94c8e496">SHA-256</a></div>
+    <div class="dl-file"><code>crewdeck_1.13.1_x86_64.tar.gz</code><span>v1.13.1 · 7.5 MB</span></div>
+    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_x86_64.tar.gz">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_x86_64.tar.gz.sha256" title="SHA-256 61d2060a6946d3554dec30225822bccf536f7948ff1c9d8441fa641eb5aa86cb">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li></ul>
@@ -372,12 +372,12 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <tr>
 <td>Windows</td>
 <td><code>release/windows/crewdeck_1.13.1_x64.exe</code></td>
-<td>아직 build하지 않음. Windows에서 tag <code>v1.13.1</code>의 commit으로 <code>tools/release.sh</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
 </tr>
 <tr>
 <td>Linux</td>
 <td><code>release/linux/crewdeck_1.13.1_x86_64.tar.gz</code></td>
-<td>아직 build하지 않음. <code>tools/release.sh --linux-docker</code></td>
+<td>Windows에서 <code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
 </tr>
 </tbody>
 </table>
@@ -387,7 +387,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li><strong>확인하지 못한 것:</strong> 대화 화면·자세히 입력창의 같은 동작은 코드로만 확인했습니다(관제실·흐름 입력창은 화면에서 확인). v1.13.0의 「알려진 문제」(원격 장비 터미널, Windows Ctrl+F·vim)는 그대로입니다.</li>
 <li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
 </ul></div>
-      <aside class="rel-files"><h3>v1.13.1 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_arm64.dmg">crewdeck_1.13.1_arm64.dmg</a></li></ul><p><a href="releases/v1.13.1.html">이 노트만 따로 보기</a></p></aside>
+      <aside class="rel-files"><h3>v1.13.1 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_x86_64.tar.gz">crewdeck_1.13.1_x86_64.tar.gz</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_arm64.dmg">crewdeck_1.13.1_arm64.dmg</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.1/crewdeck_1.13.1_x64.exe">crewdeck_1.13.1_x64.exe</a></li></ul><p><a href="releases/v1.13.1.html">이 노트만 따로 보기</a></p></aside>
     </div>
   </details>
 </li><li class="strip rel k-minor" data-kind="minor">
@@ -455,12 +455,12 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <tr>
 <td>Windows</td>
 <td><code>release/windows/crewdeck_1.13.0_x64.exe</code></td>
-<td>아직 build하지 않음. Windows에서 tag <code>v1.13.0</code>의 commit으로 <code>tools/release.sh</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
 </tr>
 <tr>
 <td>Linux</td>
 <td><code>release/linux/crewdeck_1.13.0_x86_64.tar.gz</code></td>
-<td>아직 build하지 않음. <code>tools/release.sh --linux-docker</code></td>
+<td>build하지 않음. 같은 날 나온 v1.13.1의 Linux 파일을 쓰세요</td>
 </tr>
 </tbody>
 </table>
