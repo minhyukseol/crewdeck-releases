@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.8.17 — 릴리즈 노트</title>
+<meta name="description" content="다시 연 대화가 비지 않음 / 칩이 보낼 곳을 따름">
+<meta property="og:title" content="Crewdeck Editor v1.8.17 — 릴리즈 노트">
+<meta property="og:description" content="다시 연 대화가 비지 않음 / 칩이 보낼 곳을 따름">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.8.17</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-07</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.17/crewdeck_1.8.17_arm64.dmg">crewdeck_1.8.17_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.8.17">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>세션 대화를 다시 열면 답이 사라져 보이던 것과, 관제실 입력창의 모델 칩이 실제로 보낼 곳과 다른 모델을 보이던 것을 고친 버전입니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>다시 연 대화가 비지 않음</strong>: 코드 화면에 다녀온 뒤 세션을 다시 열어도 대화·아티팩트가 처음부터 보입니다.</li>
+<li><strong>칩이 보낼 곳을 따름</strong>: 모델·권한 칩이 「보낼 에이전트」가 가리키는 세션(또는 새로 띄울 메인)을 보여 줍니다.</li>
+</ul>
+<h2>고친 것 (#140)</h2>
+<ul>
+<li><strong>관제실 창의 대화 · 오른쪽 패널의 대화·아티팩트</strong></li>
+<li><strong>증상:</strong> 코드 화면이 실행 중인 세션을 따르는 동안(또는 다녀온 뒤) 그 세션을 다시 열면, 첫 요청만 있고 「아직 답이 없습니다」로 보였습니다. 아티팩트도 0개였습니다.</li>
+<li><strong>원인:</strong> 기록이 사라진 것이 아니라 화면이 과거 이벤트를 다시 받지 못한 것입니다.</li>
+<li><strong>고친 뒤:</strong> 이제 처음부터 다시 받아 보여 줍니다.</li>
+<li><strong>관제실 입력창 › 보낼 에이전트와 모델·권한 칩</strong></li>
+<li>「＋ 새 메인 에이전트」를 고르면 칩이 새로 띄울 때 쓰는 모델(새 작업 기본이나 이번 작업만)을 보입니다. 예전에는 창의 세션 모델(예: Haiku)을 보였지만, 새 메인은 기본(예: Opus)으로 시작했습니다.</li>
+<li>메인(Claude-2 …)을 고르면 칩이 그 세션의 모델·권한을 보이고, 칩에서 바꾸면 그 세션에 적용됩니다.</li>
+<li>사이드바에서 창의 세션을 바꾸면 보낼 에이전트가 「자동」으로 돌아갑니다. 그래서 칩과 보낼 곳이 다른 세션을 가리키지 않습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.8.17_arm64.dmg</code></td>
+<td>Mac에서 tag <code>v1.8.17</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.8.17_x64.exe</code></td>
+<td>아직 build하지 않음 (Windows에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.8.17_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음 (<code>tools/release.sh --linux-docker</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong> Windows 전용 수정(npm <code>claude.cmd</code>, 「다시 로그인」), 원격(ssh) 관련 수정, 앱 안 claude.ai 창의 Google 로그인 팝업은 Mac에서 확인하지 못했습니다.</li>
+<li><strong>코드 화면 루트:</strong> 「하위 폴더 열기」로 고른 폴더가, 그 밖의 파일이 열려 있으면 그 파일의 폴더로 되돌아갑니다(예전부터의 동작).</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.8.16.html">이전 버전 v1.8.16</a><a href="v1.9.0.html">다음 버전 v1.9.0</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

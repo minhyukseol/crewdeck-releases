@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.8.4 — 릴리즈 노트</title>
+<meta name="description" content="답한 결정이 종에서 빠집니다 / 사라진 세션의 줄은 보이지 않습니다 / MCP 인증 알림은 한 줄로">
+<meta property="og:title" content="Crewdeck Editor v1.8.4 — 릴리즈 노트">
+<meta property="og:description" content="답한 결정이 종에서 빠집니다 / 사라진 세션의 줄은 보이지 않습니다 / MCP 인증 알림은 한 줄로">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.8.4</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-07</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.4/crewdeck_1.8.4_arm64.dmg">crewdeck_1.8.4_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.8.4">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>알림 종(🔔)을 실제 알림 기록으로 전부 훑어 한 번에 정리한 버그 수정 버전입니다. 종에 쌓이던 지난 줄이 빠져, 지금 볼 것만 남습니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>답한 결정이 종에서 빠집니다</strong>: 이미 답했거나 닫힌 결정 줄이 앱을 다시 열어도 남아 있던 것을 고쳤습니다.</li>
+<li><strong>사라진 세션의 줄은 보이지 않습니다</strong>: 더는 없는 세션의 줄이 「ext-9c54731d · …」처럼 남고 눌러도 갈 곳이 없던 것을 뺐습니다.</li>
+<li><strong>MCP 인증 알림은 한 줄로</strong>: 「MCP 7개 인증 필요 · slack, notion, linear 외 4」.</li>
+<li><strong>⌘K 팔레트</strong>: 세션·작업이 <code>t_…</code> 같은 id 대신 이름으로 보입니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>알림 종 (#108)</strong></li>
+<li>답한·닫힌 결정 줄을 앱을 열 때 목록에서 내립니다. 정리 코드가 그동안 실행되지 않던 버그였습니다.</li>
+<li>daemon이 더는 갖고 있지 않은 세션의 줄은 목록과 종 숫자에서 뺍니다. 저장된 기록은 지우지 않으며, 세션이 다시 보이면 줄도 돌아옵니다.</li>
+<li>MCP·확장의 인증 필요/연결 실패 줄을 종류마다 한 줄로 묶습니다.</li>
+<li>실제 기록으로 확인한 결과 종 숫자가 42에서 4로 줄었습니다.</li>
+<li><strong>⌘K 팔레트 (#108)</strong>: 세션은 「이름 · 엔진」, 작업은 제목으로 보입니다. id로도 여전히 찾을 수 있습니다.</li>
+<li><strong>바깥 세션 id (#108)</strong>: Claude Desktop 등에서 가져온 세션의 <code>ext-…</code>도 화면에 이름 대신 보이지 않게 했습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.8.4_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.8.4_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.8.4_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh --linux-docker</code> (Docker가 있는 장비)</td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>실제 기기:</strong> 실제 iPhone·iPad와 실제 ssh 장비에서는 아직 확인하지 않았습니다.</li>
+<li><strong>시스템 알림:</strong> macOS 알림 센터에 이미 나간 알림의 문구는 바뀌지 않습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.8.3.html">이전 버전 v1.8.3</a><a href="v1.8.5.html">다음 버전 v1.8.5</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.7.9 — 릴리즈 노트</title>
+<meta name="description" content="링크된 폴더 / 링크 삭제 안전 / 하위 폴더를 작업 공간으로">
+<meta property="og:title" content="Crewdeck Editor v1.7.9 — 릴리즈 노트">
+<meta property="og:description" content="링크된 폴더 / 링크 삭제 안전 / 하위 폴더를 작업 공간으로">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.7.9</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-05</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.7.9/crewdeck_1.7.9_arm64.dmg">crewdeck_1.7.9_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.7.9">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>코드 탭의 파일 트리가 링크(symlink)된 폴더를 폴더로 다루게 고친 버전입니다. 트리에서 링크를 지우면 가리키는 폴더까지 휴지통으로 가던 문제도 함께 고쳤습니다. 신뢰한 폴더 안의 하위 폴더를 작업 공간으로 여는 기능도 들어 있습니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>링크된 폴더</strong>: 파일 트리에서 폴더를 가리키는 링크가 파일처럼 보이던 것을 고쳤습니다. 이제 폴더처럼 펼쳐집니다.</li>
+<li><strong>링크 삭제 안전</strong>: 트리에서 링크를 지우거나 이름을 바꾸면 링크만 바뀝니다. 예전에는 <strong>가리키는 폴더 전체</strong>가 휴지통으로 가거나 이름이 바뀌었습니다.</li>
+<li><strong>하위 폴더를 작업 공간으로</strong>: 신뢰한 폴더(또는 연 원격 폴더) 안의 폴더 하나를 작업 공간으로 열 수 있습니다. 그러면 트리·검색·⌘P·Git이 그 폴더 기준이 됩니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>코드 탭 파일 트리: 링크 (#82)</strong></li>
+<li>폴더를 가리키는 링크가 파일처럼 그려져 들어갈 수 없었습니다. 이제 폴더처럼 펼쳐지고 폴더들과 함께 앞쪽에 정렬됩니다. 이름 뒤의 ↗로 링크임을 알 수 있습니다.</li>
+<li>신뢰한 폴더 밖을 가리키는 링크와 대상이 없는 링크는 흐리게 보입니다. 누르면 열 수 없는 이유가 나옵니다.</li>
+<li><code>ln -s ..</code>처럼 위 폴더를 가리키는 링크는 한 단계만 펼쳐지고 멈춥니다.</li>
+<li>원격(ssh) 폴더의 링크도 같습니다.</li>
+<li><strong>링크를 지우거나 이름 바꿀 때 (#82)</strong>: 링크가 아니라 링크가 가리키는 파일·폴더에 적용되던 것을 고쳤습니다. 삭제 확인 창에 「링크가 가리키는 파일·폴더는 그대로 둡니다」가 나옵니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>하위 폴더를 작업 공간으로 (#83)</strong></li>
+<li>여는 법: 왼쪽 패널 위 작업 공간 목록의 「하위 폴더 열기…」에서 폴더를 골라 「이 폴더 열기」를 누릅니다. 파일 트리에서 폴더를 오른쪽 클릭해 「작업 공간으로 열기」를 눌러도 됩니다.</li>
+<li>열면 파일 트리, 검색, ⌘P, Git 패널, 터미널 패널이 그 폴더를 기준으로 동작합니다.</li>
+<li>여러 저장소를 담은 상위 폴더를 신뢰해 둔 경우에 유용합니다.</li>
+<li>이 기기에서 연 원격(ssh) 폴더 안의 하위 폴더도 열 수 있습니다.</li>
+<li>연 폴더는 목록의 「하위 폴더」 묶음에 남고(기기마다 기억), ×로 목록에서 뺍니다.</li>
+<li>신뢰한 폴더 밖은 지금처럼 열 수 없습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음. 파일 목록 응답(<code>fs.list</code>)에 링크용 필드 <code>target</code>·<code>outside</code>가 더해졌을 뿐입니다.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.7.9_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.7.9_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.7.9_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh --linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>원격:</strong> 원격 하위 폴더와 원격 링크 표시는 원격 연결을 흉내 낸 환경(로컬 sh)에서만 확인했습니다. 실제 ssh 서버에서는 확인하지 않았습니다.</li>
+<li><strong>링크된 폴더 안의 파일:</strong> 링크 경로가 아니라 실제 위치 경로로 열립니다(Git 표시·변경 감지와 맞추기 위해).</li>
+<li><strong>켠 직후:</strong> 데스크톱 앱 준비와 시작 화면이 끝난 뒤에야 daemon이 시작해, 약 0.25초가 남아 있습니다.</li>
+<li><strong>iPad 코드 탭:</strong> 파일 트리 서랍에서 편집기로 파일을 끌어 놓을 수 없습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.7.8.html">이전 버전 v1.7.8</a><a href="v1.8.0.html">다음 버전 v1.8.0</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

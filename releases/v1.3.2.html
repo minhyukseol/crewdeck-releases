@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.3.2 — 릴리즈 노트</title>
+<meta name="description" content="세션 삭제는 카드 오른쪽 위 ×">
+<meta property="og:title" content="Crewdeck Editor v1.3.2 — 릴리즈 노트">
+<meta property="og:description" content="세션 삭제는 카드 오른쪽 위 ×">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.3.2</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-03</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.3.2/crewdeck_1.3.2_arm64.dmg">crewdeck_1.3.2_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.3.2">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>그래프에서 세션을 지우는 버튼의 자리를 바꾼 작은 버전입니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>세션 삭제는 카드 오른쪽 위 ×</strong>: 관제실 그래프의 메인 에이전트 카드에서 세션을 지우는 버튼이 오른쪽 아래 🗑에서 오른쪽 위 ×로 옮겨졌습니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<p><strong>관제실 그래프</strong> (#56)
+- <strong>× 위치:</strong> 메인 에이전트 카드의 세션 삭제가 카드 오른쪽 위의 ×입니다.
+- <strong>걸린 시간:</strong> 원래 그 자리에 있던 걸린 시간은 × 바로 왼쪽으로 옮겨, 겹치지 않습니다.
+- <strong>보이는 방식:</strong> 마우스를 올리면 보이고, 끝난 세션에서는 흐리게 늘 보입니다. 터치 화면에서는 늘 보입니다.
+- <strong>누르면:</strong> 지금처럼 「세션 삭제」 확인 창이 열립니다.
+- <strong>그대로인 것:</strong> 하위 에이전트 카드의 ×(그래프에서 지우기)와 작업 중의 ■ 정지는 오른쪽 아래에 그대로 있습니다.</p>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+<li><strong>설치:</strong> v1.3.1과 같은 인증서로 서명하므로 권한을 다시 묻지 않습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.3.2_arm64.dmg</code></td>
+<td>Mac에서 tag <code>v1.3.2</code>의 commit으로 <code>tools/release.sh</code> (자동 서명)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.3.2_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.3.2_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh</code> (RHEL 8/9) 또는 <code>--linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li>터치 화면의 그래프 ×는 화면에서 확인하지 못했습니다.</li>
+<li>v1.3.0의 알려진 문제(아티팩트 주소 인식, 원격 세션 미리보기, 계획 진행 막대)는 그대로입니다.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.3.1.html">이전 버전 v1.3.1</a><a href="v1.3.3.html">다음 버전 v1.3.3</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

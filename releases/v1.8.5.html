@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.8.5 — 릴리즈 노트</title>
+<meta name="description" content="코드 화면 git 색이 VS Code와 같습니다 / Git lens가 HEAD 기준 / 입력창이 움직이지 않습니다">
+<meta property="og:title" content="Crewdeck Editor v1.8.5 — 릴리즈 노트">
+<meta property="og:description" content="코드 화면 git 색이 VS Code와 같습니다 / Git lens가 HEAD 기준 / 입력창이 움직이지 않습니다">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.8.5</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-07</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.5/crewdeck_1.8.5_arm64.dmg">crewdeck_1.8.5_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.8.5">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>실제 데이터 사본으로 모든 화면을 훑어 찾은 문제를 한 번에 고친 버그 수정 버전입니다. 코드 화면의 git 표시가 VS Code와 같아지고, 관제실 입력창이 제자리에 있고, 화면마다 다르던 세션 상태 단어가 하나로 맞춰집니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>코드 화면 git 색이 VS Code와 같습니다</strong>: 추가 초록·수정 파랑·삭제 빨강. 파일 목록에 <code>M</code>/<code>U</code>/<code>D</code>, 바뀐 파일이 있는 폴더에 <code>•</code>.</li>
+<li><strong>Git lens가 HEAD 기준</strong>: 고친 줄을 되돌리면 저장하지 않아도 그 줄의 커밋으로 돌아옵니다.</li>
+<li><strong>입력창이 움직이지 않습니다</strong>: 타임라인 높이를 바꿔도 관제실 입력창이 아래에 고정됩니다.</li>
+<li><strong>바깥 세션의 서브에이전트가 그래프에 보입니다</strong>: Claude Desktop 등에서 하는 작업도 서브에이전트가 그래프에 나옵니다.</li>
+<li><strong>세션 상태 단어 하나로</strong>: 작업 중 · 다음 지시 대기 · 결정 대기 · 응답 대기 · 끝남 · 실패 · 끊김.</li>
+</ul>
+<h2>고친 것 (#110)</h2>
+<ul>
+<li><strong>코드 화면</strong></li>
+<li>줄 옆 git 표시를 VS Code 색으로 바꾸고, 줄마다 커밋 시기를 칠하던 blame 막대를 없앴습니다.</li>
+<li>Git lens는 HEAD 기준이라 되돌린 줄은 저장 전에도 「아직 커밋 안 됨」이 아니라 그 줄의 커밋으로 보입니다.</li>
+<li>파일 트리: 바뀐 파일은 색과 <code>M</code>/<code>U</code>/<code>D</code>, 폴더는 <code>•</code>.</li>
+<li>Git 패널에서 파일을 누르면 HEAD와 비교 화면이 열립니다(아이콘은 파일 열기).</li>
+<li>작업 공간 안의 다른 git 저장소 파일도 HEAD와 비교됩니다.</li>
+<li><strong>관제실</strong></li>
+<li>입력창이 타임라인 높이에 따라 위아래로 움직이던 것을 고쳤습니다.</li>
+<li>바깥 세션의 서브에이전트를 대화 기록에서 읽어 그래프에 보입니다. 백그라운드 서브에이전트는 끝났다는 알림이 올 때까지 「작업 중」.</li>
+<li>끊긴 세션 시간이 「262:40:16」처럼 계속 올라가던 것 → 「6일 전」처럼 고정.</li>
+<li><strong>모든 화면</strong></li>
+<li>세션 상태 단어와 모델 이름을 하나로 맞췄습니다.</li>
+<li>작업 id·<code>s_…</code>·<code>toolu_…</code>·hex id가 보이던 곳을 이름으로 바꿨습니다(작업 id 복사 단추는 그대로).</li>
+<li>같은 이름의 세션은 요청 첫 줄로 구분합니다.</li>
+<li>입력창 폴더 칩, 375 폭 배치, 밝은 테마 대비, 화면마다 다르던 알림 수·팀 수, 영어 오류 문구, 더보기 「코드 리뷰」, 단축키 표시, 설정 「Claude 세션이 읽을 설정」, 터미널 중복 버튼.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음. (<code>git.blame</code>에 선택 인자 <code>rev</code>가 더해졌습니다.)</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.8.5_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.8.5_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.8.5_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh --linux-docker</code> (Docker가 있는 장비)</td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>실제 기기:</strong> 실제 iPhone·iPad와 실제 ssh 장비에서는 아직 확인하지 않았습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.8.4.html">이전 버전 v1.8.4</a><a href="v1.8.6.html">다음 버전 v1.8.6</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

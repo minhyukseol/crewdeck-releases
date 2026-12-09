@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.8.12 — 릴리즈 노트</title>
+<meta name="description" content="쓴 HTML도 아티팩트로">
+<meta property="og:title" content="Crewdeck Editor v1.8.12 — 릴리즈 노트">
+<meta property="og:description" content="쓴 HTML도 아티팩트로">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.8.12</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-07</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.12/crewdeck_1.8.12_x64.exe">crewdeck_1.8.12_x64.exe</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.12/crewdeck_1.8.12_x86_64.tar.gz">crewdeck_1.8.12_x86_64.tar.gz</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.8.12">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>에이전트가 만든 HTML 아티팩트가 게시되지 않았어도 아티팩트 탭에서 보이게 한 버그 수정 버전입니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>쓴 HTML도 아티팩트로</strong>: 에이전트가 Artifact 도구를 찾지 못해 HTML을 파일로만 남겨도 아티팩트 탭에 나오고 미리보기가 됩니다.</li>
+</ul>
+<h2>고친 것 (#127)</h2>
+<ul>
+<li><strong>아티팩트 탭</strong>: 에이전트가 Write·Edit로 쓴 <code>.html</code> 파일을 「로컬 파일」 아티팩트로 보여 줍니다. claude.ai 버튼 대신 「파일 열기」가 있습니다. 같은 파일을 게시했으면 게시본 하나로 보입니다. 원격 작업 대상이 정해진 세션이어도 이 파일은 이 컴퓨터에서 읽습니다.</li>
+<li><strong>에이전트 지시 「아티팩트는 HTML 파일로 게시」</strong>: Artifact 도구가 없으면 HTML 파일을 쓰는 것으로 충분하다고 알려 줍니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.8.12_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.8.12_x86_64.tar.gz</code></td>
+<td><code>tools/release.sh --linux-docker</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.8.12_arm64.dmg</code></td>
+<td>아직. Mac에서 tag <code>v1.8.12</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>작업보드:</strong> 에이전트가 할 일 목록(TodoWrite·plan)을 세울 때만 생깁니다. 짧은 질문에는 생기지 않습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.8.11.html">이전 버전 v1.8.11</a><a href="v1.8.13.html">다음 버전 v1.8.13</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

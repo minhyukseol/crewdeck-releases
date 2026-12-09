@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.8.7 — 릴리즈 노트</title>
+<meta name="description" content="메인 에이전트 더하기·고르기 / 그래프와 입력창이 함께 / 서브에이전트 사이 메시지 선">
+<meta property="og:title" content="Crewdeck Editor v1.8.7 — 릴리즈 노트">
+<meta property="og:description" content="메인 에이전트 더하기·고르기 / 그래프와 입력창이 함께 / 서브에이전트 사이 메시지 선">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.8.7</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-07</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.7/crewdeck_1.8.7_x64.exe">crewdeck_1.8.7_x64.exe</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.7/crewdeck_1.8.7_x86_64.tar.gz">crewdeck_1.8.7_x86_64.tar.gz</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.8.7">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>관제실에서 여러 에이전트를 다루던 기능을 바로잡은 버그 수정 버전입니다. 한 작업에 메인 에이전트를 다시 더할 수 있고, 그중 하나를 골라 입력할 수 있습니다. 서브에이전트끼리 주고받은 메시지도 그래프에 선으로 보입니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>메인 에이전트 더하기·고르기</strong>: 입력창의 「에이전트」에서 이 작업의 메인(Claude, Claude-2 …)을 골라 그 에이전트에게만 보내거나, 「＋ 새 메인 에이전트」로 하나 더 띄웁니다.</li>
+<li><strong>그래프와 입력창이 함께</strong>: 그래프에서 에이전트를 누르면 입력창의 보낼 에이전트도 그 메인으로 바뀝니다.</li>
+<li><strong>서브에이전트 사이 메시지 선</strong>: 메인→서브에이전트, 서브에이전트↔서브에이전트 메시지가 그래프의 「전달」 선으로 보입니다.</li>
+<li><strong>다음 작업 추천이 따라옴</strong>: Claude Desktop·CLI에서 이어 간 대화의 새 답을 따라 추천이 바뀝니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>관제실 입력창</strong> (#115)</li>
+<li>12월 3일 「끊긴 세션 이어서 보내기」 뒤로 같은 작업에 메인 에이전트를 더 띄울 수 없던 것. 「에이전트」 고르기: 자동(지금처럼 이어서) / 이 작업의 메인 하나 / ＋ 새 메인 에이전트(엔진·팀 칩을 따름, 보낸 뒤 자동으로, 창은 작업 전체).</li>
+<li>이어서 다시 시작한 세션이 있으면 입력창의 「Claude-2」가 그래프의 Claude를 가리켜 다른 메인에 보내지던 것: 이름을 그래프와 같게.</li>
+<li>그래프에서 에이전트(메인이나 그 서브에이전트)를 누르면 보낼 에이전트가 그 메인으로.</li>
+<li>「에이전트」 고르기를 「보낼 곳」 앞에.</li>
+<li>다음 작업 추천이 Claude Desktop·CLI에서 이어 간 세션에서 옛 답에 머물던 것.</li>
+<li><strong>관제실 그래프</strong> (#114)</li>
+<li>서브에이전트를 agentId로 부른 <code>SendMessage</code>(메인→서브에이전트, 서브에이전트끼리)가 선으로 그려지지 않던 것. 이 버전 뒤로 돈 대화부터 보입니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.8.7_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.8.7_x86_64.tar.gz</code></td>
+<td><code>tools/release.sh --linux-docker</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.8.7_arm64.dmg</code></td>
+<td>아직. Mac에서 tag <code>v1.8.7</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>예전 대화:</strong> 이 버전 전에 Crewdeck에서 돈 세션은 서브에이전트 사이 메시지 선이 그려지지 않습니다(기록에 agentId가 없음).</li>
+<li><strong>작업 밖 세션:</strong> 이 작업 밖의 다른 Claude Code 세션으로 보낸 메시지는 그래프에 선이 없습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.8.6.html">이전 버전 v1.8.6</a><a href="v1.8.8.html">다음 버전 v1.8.8</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

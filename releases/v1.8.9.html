@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.8.9 — 릴리즈 노트</title>
+<meta name="description" content="claude.ai 창 Google 로그인">
+<meta property="og:title" content="Crewdeck Editor v1.8.9 — 릴리즈 노트">
+<meta property="og:description" content="claude.ai 창 Google 로그인">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.8.9</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-07</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.9/crewdeck_1.8.9_x64.exe">crewdeck_1.8.9_x64.exe</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.9/crewdeck_1.8.9_x86_64.tar.gz">crewdeck_1.8.9_x86_64.tar.gz</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.8.9">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>데스크톱 앱의 claude.ai 창에서 Google 로그인이 끝나지 않던 것을 고친 버그 수정 버전입니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>claude.ai 창 Google 로그인</strong>: 아티팩트의 「claude.ai에서 열기·편집」 창에서 「Google로 계속하기」를 누르면 로그인 창이 앱 안의 팝업으로 열리고, 로그인 결과가 원래 창으로 돌아옵니다.</li>
+</ul>
+<h2>고친 것 (#121)</h2>
+<ul>
+<li><strong>데스크톱 앱 › claude.ai 창</strong>: 로그인 팝업을 시스템 브라우저로 보내, 거기서 로그인해도 앱 창은 흰 화면에 머물던 것. claude.ai·Google·Apple·Microsoft 로그인 주소의 팝업은 앱 안에서 열고, 그 밖의 링크는 지금처럼 시스템 브라우저로 엽니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다. claude.ai 창은 처음 한 번 로그인하면 기억합니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.8.9_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.8.9_x86_64.tar.gz</code></td>
+<td><code>tools/release.sh --linux-docker</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.8.9_arm64.dmg</code></td>
+<td>아직. Mac에서 tag <code>v1.8.9</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>Google 로그인 끝까지:</strong> 앱 안 팝업에 Google 로그인 화면이 뜨는 것까지 확인했습니다. 계정으로 끝까지 로그인하는 것은 직접 확인해 주세요. Google이 막으면 아티팩트 탭의 「브라우저 ↗」로 여세요.</li>
+<li><strong>Claude Docs로 만든 문서:</strong> connector로 만든 claude.ai 문서는 내용이 claude.ai에만 있어 Crewdeck 안에서 미리 보지 못합니다(claude.ai 창으로 엽니다).</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.8.8.html">이전 버전 v1.8.8</a><a href="v1.8.10.html">다음 버전 v1.8.10</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

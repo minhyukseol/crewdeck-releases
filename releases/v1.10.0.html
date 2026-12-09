@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.10.0 — 릴리즈 노트</title>
+<meta name="description" content="Markdown 줄 메모 / 파일 트리 변경 표시 / Windows 하위 폴더 열기">
+<meta property="og:title" content="Crewdeck Editor v1.10.0 — 릴리즈 노트">
+<meta property="og:description" content="Markdown 줄 메모 / 파일 트리 변경 표시 / Windows 하위 폴더 열기">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-minor">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.10.0</h1>
+    <p><span class="rel-kind">새 기능</span> <time>2026-12-08</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.10.0/crewdeck_1.10.0_x64.exe">crewdeck_1.10.0_x64.exe</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.10.0/crewdeck_1.10.0_x86_64.tar.gz">crewdeck_1.10.0_x86_64.tar.gz</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.10.0">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>Markdown 줄 메모:</strong> 코드 화면의 Markdown 미리보기에서 줄에 메모를 달고, 오른쪽 메모 목록에서 누르면 그 자리로 갑니다.</li>
+<li><strong>파일 트리 변경 표시:</strong> 루트가 git 저장소가 아니고 그 아래에 worktree·clone만 있는 폴더에서도 바뀐 파일이 표시됩니다(로컬·원격).</li>
+<li><strong>Windows 하위 폴더 열기:</strong> 코드 화면에서 하위 폴더를 작업 공간으로 열 수 있습니다.</li>
+<li><strong>Windows 세션 보관함 삭제:</strong> 복사 방식으로 지울 때 나던 「접근 거부」를 고쳤습니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>코드 화면 › Markdown 줄 메모 (#158)</strong></li>
+<li><code>.md</code> 파일을 「미리보기」나 「나란히」로 볼 때 블록에 마우스를 올리면 왼쪽에 「+」가 나옵니다(터치 화면에서는 늘 보임).</li>
+<li>「+」를 누르면 블록 아래에 입력 칸이 열립니다. 블록이 여러 줄이면 메모를 달 줄을 고릅니다. Ctrl/⌘+Enter로 저장, Esc로 취소합니다.</li>
+<li>메모가 있는 블록에는 왼쪽 노란 막대와 메모 개수가 붙습니다.</li>
+<li>오른쪽 「메모 N」 목록:<ul>
+<li>메모를 누르면 그 블록으로 스크롤해 강조합니다. 「나란히」에서는 코드 커서도 그 줄로 갑니다.</li>
+<li>목록에서 고치기·지우기를 합니다. »로 접고 「메모 N」으로 다시 펼칩니다.</li>
+</ul>
+</li>
+<li>위에 줄을 더하거나 지워도 메모는 같은 내용의 줄을 따라갑니다. 그 줄이 없어지면 「위치를 잃음」으로 표시합니다.</li>
+<li>메모는 daemon에 저장합니다. 그래서 같은 daemon에 연결한 다른 기기에서도 같은 메모가 보입니다. 원본 파일과 저장소에는 아무것도 쓰지 않습니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>코드 화면 › 파일 트리 변경 표시 (#159)</strong></li>
+<li>루트가 저장소가 아니면(예: 아래에 <code>worktree/&lt;브랜치&gt;</code>만 있는 폴더) 이름 색·M·U 표시가 하나도 나오지 않던 것을 고쳤습니다.</li>
+<li>이제 펼친 폴더를 가진 가장 가까운 저장소로 표시합니다.</li>
+<li>저장소가 아닌 폴더에서는, 아래에 바뀐 저장소가 있는 자식 폴더에 점을 찍습니다.</li>
+<li>원격(ssh) 폴더도 같습니다.</li>
+<li><strong>코드 화면 › Windows 하위 폴더 열기 (#157)</strong></li>
+<li>파일 트리 오른쪽 클릭 「작업 공간으로 열기」와 「하위 폴더 열기…」로 고른 폴더가 Windows에서 열리지 않던 것을 고쳤습니다.</li>
+<li><strong>세션 보관함 › Windows 삭제 (#160)</strong></li>
+<li>지울 기록을 옮기지 못해 복사로 백업할 때, Windows에서 「접근 거부」로 실패하던 것을 고쳤습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음. daemon에 RPC <code>mdNotes.*</code>가 더해졌습니다. 예전 daemon에 연결하면 메모 목록이 비어 보입니다.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. 메모는 데이터 폴더의 <code>config/md-notes.json</code>에 새로 생깁니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.10.0_arm64.dmg</code></td>
+<td>아직 build하지 않음. Mac에서 tag <code>v1.10.0</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.10.0_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.10.0_x86_64.tar.gz</code></td>
+<td><code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong></li>
+<li>파일 트리 변경 표시는 Windows 임시 daemon(로컬, 가짜 원격)에서만 봤습니다. 실제 ssh 원격에서의 속도는 보지 않았습니다. worktree가 많으면 저장소가 아닌 폴더를 펼칠 때 저장소 수만큼 <code>git status</code>가 돕니다.</li>
+<li>Markdown 메모를 두 기기에서 동시에 열어 보는 것, 원격 파일의 메모는 화면으로 보지 않았습니다.</li>
+<li><strong>Markdown 메모:</strong> 파일 이름을 바꾸거나 옮기면 메모가 따라가지 않습니다. 설정 내보내기에도 아직 들어가지 않습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.9.1.html">이전 버전 v1.9.1</a><a href="v1.10.1.html">다음 버전 v1.10.1</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

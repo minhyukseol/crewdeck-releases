@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.7.5 — 릴리즈 노트</title>
+<meta name="description" content="더 빨라진 홈·관제실 / 조용해진 뒤쪽 / 세션별 동기화">
+<meta property="og:title" content="Crewdeck Editor v1.7.5 — 릴리즈 노트">
+<meta property="og:description" content="더 빨라진 홈·관제실 / 조용해진 뒤쪽 / 세션별 동기화">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.7.5</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-04</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.7.5/crewdeck_1.7.5_arm64.dmg">crewdeck_1.7.5_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.7.5">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>앱 전반이 가벼워진 버전입니다. 홈·관제실 화면이 빨리 뜨고, 창을 닫아 둔 동안 뒤에서 돌던 일이 크게 줄었습니다. Claude Desktop·Codex와 동기화할지를 세션마다 정할 수도 있습니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>더 빨라진 홈·관제실</strong>: 화면 데이터가 서로를 기다리지 않습니다. 실측으로 <code>remote.list</code> 약 27 ms → 1 ms입니다. 조용할 때는 홈 요청 묶음이 124 ms → 9 ms입니다.</li>
+<li><strong>조용해진 뒤쪽</strong>: 계정·토큰 확인과 Codex 프로세스가 창이 없을 때는 거의 돌지 않습니다.</li>
+<li><strong>세션별 동기화</strong>: 바깥 앱(Claude Desktop·Codex)과 동기화할지 세션마다 켜고 끕니다.</li>
+<li><strong>코드 탭</strong>: 검색 취소·병렬, 빌드 중 파일 감시 부담 감소, 터미널 GPU 그리기.</li>
+</ul>
+<h2>새 기능</h2>
+<p><strong>세션별 바깥 앱 동기화 (#75)</strong>
+- 설정 › 세션 동기화의 「새 세션 기본값」(Claude, Codex)이 세션이 생기거나 처음 잡힐 때 그 세션에 저장됩니다. 기본값을 나중에 바꿔도 이미 있는 세션은 그대로입니다.
+- 세션 화면과 관제실 「자세히」의 「바깥 앱 동기화」로 세션마다 바꿉니다.
+- 끈 세션은 다음과 같이 동작합니다.
+  - 바깥 대화를 읽지 않습니다.
+  - 관제실에 「동기화 꺼짐」으로 멈춰 남습니다.
+  - 지우기도 서로 이어지지 않습니다. Crewdeck에서 지워도 Desktop·Codex 대화는 남습니다.</p>
+<h2>바뀐 것 (#76)</h2>
+<ul>
+<li><strong>홈·관제실</strong>: 화면 데이터 요청이 한 줄로 기다리던 것을 cache로 바로 답합니다. 세션이 많을 때 다시 그리는 비용과, 숨긴 탭에서 다시 받던 것도 줄였습니다.</li>
+<li><strong>뒤에서 돌던 일</strong></li>
+<li>계정 확인은 화면이 연결돼 있을 때만, 결과가 같으면 점점 드물게(최대 1시간) 합니다.</li>
+<li>만료 토큰 확인도 점점 드물게 하고, 자동 시도는 3번에서 멈춥니다.</li>
+<li>Codex 프로세스를 다시 씁니다.</li>
+<li>앱을 켤 때 CLI 확인을 기다리지 않습니다.</li>
+<li><strong>대화 전송</strong>: 대화 화면에 실시간 글자를 묶어 보내고, 다른 기기가 이전 기록을 받는 동안에도 실시간 전달이 멈추지 않습니다.</li>
+<li><strong>코드 탭</strong></li>
+<li>빌드 폴더(<code>target</code>, <code>dist</code> 등)와 <code>.gitignore</code> 폴더의 변화는 무시합니다.</li>
+<li>git 상태는 한 번만 읽고 잠시 cache합니다.</li>
+<li>검색은 새로 치면 앞 검색을 멈추고 병렬로 읽습니다.</li>
+<li>탭이 많아도 최근 탭만 화면을 유지합니다.</li>
+<li>터미널은 WebGL로 그립니다.</li>
+<li><strong>확장</strong>: 목록이 MCP 도구 확인을 기다리지 않고 먼저 뜹니다(도구는 뒤에서 채움).</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>원격 폴더 검색</strong>: 일부 Mac(ugrep <code>grep</code>)에서 결과가 하나도 나오지 않던 것.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. 동기화 값이 없는 예전 세션은 켜짐으로 봅니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.7.5_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.7.5_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.7.5_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh --linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>측정 범위:</strong> 성능 수치는 가짜 엔진으로 잰 값입니다. 실제 CLI에서 줄어든 프로세스 실행 수와 시작 시간은 재지 않았습니다.</li>
+<li><strong>하지 않은 것:</strong> 편집기 LSP 증분 동기화, WebSocket 압축.</li>
+<li><strong>확인하지 못한 곳:</strong> iPad·Windows 화면.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.7.4.html">이전 버전 v1.7.4</a><a href="v1.7.6.html">다음 버전 v1.7.6</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

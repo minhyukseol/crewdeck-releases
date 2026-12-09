@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.9.1 — 릴리즈 노트</title>
+<meta name="description" content="세션 보관함에서 세션 지우기 / 옆 패널 너비 조절 / git 변경 peek">
+<meta property="og:title" content="Crewdeck Editor v1.9.1 — 릴리즈 노트">
+<meta property="og:description" content="세션 보관함에서 세션 지우기 / 옆 패널 너비 조절 / git 변경 peek">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.9.1</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-08</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.9.1/crewdeck_1.9.1_arm64.dmg">crewdeck_1.9.1_arm64.dmg</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.9.1/crewdeck_1.9.1_x64.exe">crewdeck_1.9.1_x64.exe</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.9.1">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>v1.9.0 뒤에 들어간 수정과 작은 기능을 묶었습니다. 새 기능이 있지만 소유자 결정으로 PATCH 번호로 냅니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>세션 보관함에서 세션 지우기:</strong> 여러 개를 골라 한 번에 지웁니다. 지운 기록은 백업 폴더로 옮겨 둡니다.</li>
+<li><strong>옆 패널 너비 조절:</strong> 모든 옆 패널의 경계를 끌어 너비를 바꿉니다.</li>
+<li><strong>git 변경 peek:</strong> 코드 화면 왼쪽의 변경 표시를 누르면 VS Code처럼 이전 줄과 이후 줄이 보입니다.</li>
+<li><strong>코드 리뷰가 빨라짐:</strong> 저장소가 많은 폴더에서도 빨리 열리고, 왼쪽 폴더 트리로 저장소를 고릅니다.</li>
+<li><strong>터미널 복사·붙여넣기:</strong> Windows·Linux에서도 키보드와 오른쪽 클릭으로 됩니다(로컬·원격 모두).</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>세션 보관함 › 세션 지우기 (#149)</strong></li>
+<li>줄의 「☐ 선택」으로 여러 개를 고르고 「선택 N개 삭제」를 누릅니다. 세션 카드의 「삭제」로 하나만 지울 수도 있습니다.</li>
+<li>확인창 뒤 기록 파일을 데이터 폴더의 <code>menus/archive-backup/</code>으로 옮깁니다(최근 200개를 남김).</li>
+<li>지금 쓰는 중인 기록은 건너뜁니다. Claude Desktop 세션은 Desktop이 닫혀 있을 때만 지웁니다.</li>
+<li><strong>모든 화면 › 옆 패널 너비 조절 (#152)</strong></li>
+<li>해당 패널: 코드 화면 왼쪽 패널(파일·검색·Git), 대화 목록과 아티팩트 패널, 흐름, 캔버스, 확장, 설정 목차, 관제실 옆 패널</li>
+<li>경계를 끌면 너비가 바뀌고, 두 번 누르면 기본 너비로 돌아갑니다. 키보드 ←/→도 됩니다.</li>
+<li>패널마다 기기에 기억합니다.</li>
+<li><strong>코드 화면 › git 변경 peek (#153)</strong></li>
+<li>줄 번호 옆 변경 표시를 누르면 그 자리 아래에 이전(빨강)과 이후(초록) 줄이 열립니다.</li>
+<li>↑/↓로 다음 변경으로 옮겨 가고, 「이 변경 되돌리기」로 되돌립니다(undo 가능). ×나 Esc로 닫습니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>코드 리뷰 › 저장소가 많은 폴더 (#151)</strong></li>
+<li>저장소 버튼 줄 대신 왼쪽 폴더 트리에서 고릅니다. 트리에는 바뀐 파일 수와 검색이 있습니다.</li>
+<li>「전체」는 저장소별 요약 목록을 보입니다.</li>
+<li>저장소 31개 폴더에서 11초 걸리던 것이 0.4초 안에 열립니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>터미널 › 복사·붙여넣기 (#150)</strong></li>
+<li>Windows·Linux에서 키보드로 복사·붙여넣기가 안 되던 것을 고쳤습니다(로컬·원격 ssh 모두).<ul>
+<li>복사: Ctrl+C(선택이 있을 때), Ctrl+Shift+C</li>
+<li>붙여넣기: Ctrl+V, Ctrl+Shift+V</li>
+<li>오른쪽 클릭: 선택이 있으면 복사, 없으면 붙여넣기</li>
+</ul>
+</li>
+<li>macOS에서도 LAN 주소(http)로 열었을 때 복사 버튼이 됩니다.</li>
+<li><strong>관제실 그래프 › 전달 선 (#155)</strong></li>
+<li>끝난 세션이 접히면 그 세션 서브에이전트의 「전달」 선이 사라지던 것을 고쳤습니다.</li>
+<li>이제 선은 메인 카드에 이어집니다. 머리줄만 보이면 세션 틀에 이어집니다.</li>
+<li>알약을 누르면 실제로 주고받은 에이전트가 보입니다.</li>
+<li><strong>코드 화면 (#153)</strong></li>
+<li>파일 끝 줄이 바뀐 상태에서 편집하면 오류가 날 수 있던 것을 고쳤습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음. daemon에 host op <code>archive.deleteTranscripts</code>가 더해졌습니다.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.9.1_arm64.dmg</code></td>
+<td>Mac에서 tag <code>v1.9.1</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.9.1_x64.exe</code></td>
+<td>아직 build하지 않음. Windows에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.9.1_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음. <code>tools/release.sh --linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong></li>
+<li>터미널 복사·붙여넣기를 실제 Windows·Linux 앱에서는 아직 보지 않았습니다.</li>
+<li>Claude Desktop 세션 지우기를 실제 Desktop 기록으로는 확인하지 않았습니다.</li>
+<li>원격(ssh) 코드 리뷰 트리, iPad 터치는 확인하지 않았습니다.</li>
+<li><strong>코드 리뷰 화면:</strong> 옆 패널 너비 조절이 아직 없습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.9.0.html">이전 버전 v1.9.0</a><a href="v1.10.0.html">다음 버전 v1.10.0</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

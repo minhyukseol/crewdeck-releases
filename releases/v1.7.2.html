@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.7.2 — 릴리즈 노트</title>
+<meta name="description" content="위아래 분할 / 칸 크기 조절 / 같은 파일 여러 칸">
+<meta property="og:title" content="Crewdeck Editor v1.7.2 — 릴리즈 노트">
+<meta property="og:description" content="위아래 분할 / 칸 크기 조절 / 같은 파일 여러 칸">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.7.2</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-04</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.7.2/crewdeck_1.7.2_x64.exe">crewdeck_1.7.2_x64.exe</a></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.7.2/crewdeck_1.7.2_x86_64.tar.gz">crewdeck_1.7.2_x86_64.tar.gz</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.7.2">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>코드 탭 화면 분할을 마저 채운 버그 수정 버전입니다. 위아래로 나누고, 칸 크기를 끌어 바꾸고, 같은 파일을 여러 칸에 띄울 수 있습니다. Windows 앱에서 메시지를 보낼 때 콘솔 창이 깜빡이던 문제도 고쳤습니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>위아래 분할</strong>: 칸의 위·아래 가장자리에 끌어 놓거나 「⫽」를 ⇧-클릭하면 위아래로 나뉩니다. 좌우와 섞어 최대 6칸.</li>
+<li><strong>칸 크기 조절</strong>: 칸 사이 경계를 끌어 너비·높이를 바꿉니다.</li>
+<li><strong>같은 파일 여러 칸</strong>: 한 파일을 두 칸 이상에 띄워 서로 다른 곳을 보며 고칩니다.</li>
+<li><strong>콘솔 창 깜빡임</strong>: Windows 앱에서 메시지를 보낼 때 검은 창이 잠깐 열렸다 닫히던 것.</li>
+</ul>
+<h2>고친 것</h2>
+<p><strong>코드 탭 화면 분할</strong>
+- 끌어 놓기: 칸의 왼쪽·오른쪽 가장자리 = 그쪽에 새 칸, <strong>위·아래 가장자리 = 위아래로 나누기</strong>, 가운데 = 그 칸의 파일 바꾸기.
+- 탭의 「⫽」(⇧-클릭 = 아래에), 트리 오른쪽 클릭 「옆에 나란히 열기」·「아래에 나눠 열기」, 명령 팔레트 「활성 파일을 아래에 하나 더」.
+- <strong>경계 끌기</strong>로 칸 크기 조절. 두 번 누르면 같은 크기, 포커스 뒤 ←/→·↑/↓로도.
+- <strong>같은 파일 여러 칸</strong>: 두 번째 칸에는 「사본」 표시. 어느 칸에서 고쳐도 바로 다른 칸에 보이고, 저장하면 한 파일로 저장됩니다. LSP 진단·Git 표시는 그 파일의 첫 칸에 있습니다.
+- 배치와 크기는 이 기기에 기억되고, v1.7.1에서 나눠 둔 배치는 그대로 이어집니다.</p>
+<p><strong>Windows 앱 콘솔 창 깜빡임</strong>
+- 메시지를 보낼 때 엔진(Claude)을 다시 띄우며 이전 프로세스를 끝내는 명령이 창을 숨기지 않고 실행되어 검은 창이 잠깐 보였습니다.
+- 다른 앱이 Claude Code에 건 hook(콘솔 프로그램)도 같은 깜빡임을 만들 수 있습니다. 이 경우는 그 앱 쪽 문제입니다.</p>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음(나눠 둔 배치는 자동으로 새 형식으로 읽음).</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.7.2_x64.exe</code></td>
+<td>Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.7.2_x86_64.tar.gz</code></td>
+<td><code>tools/release.sh --linux-docker</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.7.2_arm64.dmg</code></td>
+<td>아직. Mac에서 tag <code>v1.7.2</code>의 commit으로 <code>tools/release.sh</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>사본 칸:</strong> LSP 진단 밑줄·Git gutter·vim은 그 파일의 첫 칸에만 있습니다(사본 칸은 편집·구문 강조·찾기).</li>
+<li><strong>데스크톱 앱에서 처음 확인:</strong> 끌어 놓기·경계 끌기, 콘솔 창 깜빡임이 사라졌는지는 설치한 앱에서 확인하게 됩니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.7.1.html">이전 버전 v1.7.1</a><a href="v1.7.3.html">다음 버전 v1.7.3</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

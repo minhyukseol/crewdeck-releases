@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.7.3 — 릴리즈 노트</title>
+<meta name="description" content="칸마다 탭 줄 / 탭을 끌어 옮기기 / 아티팩트 미리보기">
+<meta property="og:title" content="Crewdeck Editor v1.7.3 — 릴리즈 노트">
+<meta property="og:description" content="칸마다 탭 줄 / 탭을 끌어 옮기기 / 아티팩트 미리보기">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.7.3</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-04</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.7.3/crewdeck_1.7.3_arm64.dmg">crewdeck_1.7.3_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.7.3">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>코드 탭 화면 분할을 VS Code처럼 다듬고, 세션 아티팩트 탭이 게시한 페이지를 제대로 보여 주게 고친 버그 수정 버전입니다. (v1.8.0으로 준비했다가 배포 전에 취소하고 이 버전으로 냈습니다.)</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>칸마다 탭 줄</strong>: 화면을 나누면 칸마다 자기 탭 줄이 생기고, 칸마다 파일을 여러 개 엽니다.</li>
+<li><strong>탭을 끌어 옮기기</strong>: 다른 칸으로, 같은 줄에서 순서 바꾸기, 칸 가장자리로 끌어 새 칸.</li>
+<li><strong>아티팩트 미리보기</strong>: Claude가 게시한 페이지가 「주소만 보였습니다」 대신 미리보기로 뜹니다. 바깥(Claude Desktop·CLI)에서 한 대화의 아티팩트도 보입니다.</li>
+<li><strong>가짜 항목 정리</strong>: 코드·로그에 글자로 적힌 주소가 아티팩트로 쌓이지 않습니다.</li>
+</ul>
+<h2>고친 것</h2>
+<p><strong>코드 탭 화면 분할: 칸마다 탭 줄</strong>
+- 화면을 나누면 위의 공용 탭 줄 대신 각 칸 머리가 그 칸의 탭 줄이 됩니다(파일 이름, 저장 안 됨 표시, 닫기). 처음 나눌 때 원래 칸은 열려 있던 탭을 모두 가집니다.
+- 트리·빠른 열기·검색·정의로 이동으로 여는 파일은 <strong>선택된 칸</strong>의 탭 줄에 더해집니다. 다른 칸에 이미 있는 파일이면 그 칸으로 갑니다.
+- 칸의 탭을 끌어 다른 칸(탭 줄·가운데)으로 옮기고, 같은 줄 안에서 순서를 바꾸고, 칸 가장자리에 놓아 새 칸을 만듭니다. 탭이 하나도 안 남은 칸은 닫힙니다.
+- 칸 탭의 ×는 그 칸에서만 닫습니다. 다른 칸에 없는 파일이면 파일을 닫습니다(저장 안 된 변경은 지금처럼 묻습니다).
+- 칸 머리 끝: 「⫽」 = 보이는 탭을 옆 칸에 하나 더(⇧-클릭 = 아래에), × = 칸 닫기(그 칸의 탭은 선택된 칸으로 넘어감).
+- <code>⌘⌥←/→</code>(이전/다음 탭)는 선택된 칸의 탭 안에서 돕니다.
+- 칸별 탭은 이 기기에 기억되고, v1.7.1·v1.7.2에서 나눠 둔 배치도 그대로 이어집니다(칸마다 탭 하나로 시작).</p>
+<p><strong>세션 아티팩트 탭</strong>
+- Claude가 게시한 페이지가 「주소만 보였습니다」로만 뜨고 미리보기가 안 되던 것. 게시 결과(주소)를 이제 기록에 남겨, 게시한 파일과 주소가 이어집니다.
+- Claude Desktop·CLI에서 한 바깥 대화의 아티팩트도 보입니다. 더 이전 대화는 「이전 대화에서 더 찾기」.
+- 파일 읽기·검색·셸 출력에 글자로 들어 있던 <code>claude.ai/artifact/…</code> 주소가 미리 볼 수 없는 가짜 항목으로 쌓이던 것. 이제 게시 호출, 답변, 서브에이전트 보고, connector 출력만 모읍니다.
+- 원본 파일이 없는 아티팩트는 까닭(내용이 claude.ai에만 있음)과 「claude.ai에서 열기」를 보여 줍니다. 데스크톱 앱은 앱 안의 claude.ai 창으로 엽니다.</p>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음(나눠 둔 배치는 자동으로 새 형식으로 읽음).</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.7.3_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.7.3_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.7.3_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh --linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>데스크톱 앱에서 처음 확인:</strong> 칸 탭 끌어 옮기기와 아티팩트 미리보기는 설치한 앱에서 처음 확인하게 됩니다.</li>
+<li><strong>좁은 화면:</strong> 터치 배치에서는 분할을 쓰지 않고 열린 파일이 모두 한 탭 줄에 보입니다.</li>
+<li><strong>사본 칸:</strong> LSP 진단 밑줄·Git gutter·vim은 그 파일이 처음 보이는 칸에만 있습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.7.2.html">이전 버전 v1.7.2</a><a href="v1.7.4.html">다음 버전 v1.7.4</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

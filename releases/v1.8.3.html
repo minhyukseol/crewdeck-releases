@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.8.3 — 릴리즈 노트</title>
+<meta name="description" content="알림 종의 예전 줄">
+<meta property="og:title" content="Crewdeck Editor v1.8.3 — 릴리즈 노트">
+<meta property="og:description" content="알림 종의 예전 줄">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.8.3</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-06</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.8.3/crewdeck_1.8.3_arm64.dmg">crewdeck_1.8.3_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.8.3">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>v1.8.2를 실제 앱에서 확인하다 찾은, 알림 종(🔔)의 예전 줄 이름을 고친 버그 수정 버전입니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>알림 종의 예전 줄</strong>: v1.8.2는 새로 생기는 줄에만 세션 이름을 썼습니다. 그 전에 쌓인 줄도 이제 「ext-9c54731d · Codex 세션이 끝났습니다」 대신 세션 이름으로 보입니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>알림 종 (#106)</strong></li>
+<li>저장된 줄의 앞부분이 자동으로 만든 <code>ext-…</code>·<code>t_…</code> id이고 그 세션을 알면, 보여 줄 때 지금의 세션 이름(「이름 · 엔진」)으로 바꿉니다.</li>
+<li>예전 결정 줄 「<id> · …」는 「이름 · 엔진 · …」으로 보입니다.</li>
+<li>저장된 기록은 바꾸지 않습니다. 이미 이름인 줄, 직접 정한 작업 이름(<code>TLS-1</code>), 지워진 세션의 줄은 그대로입니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.8.3_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.8.3_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.8.3_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh --linux-docker</code> (Docker가 있는 장비)</td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>실제 기기:</strong> 실제 iPhone·iPad와 실제 ssh 장비에서는 아직 확인하지 않았습니다.</li>
+<li><strong>시스템 알림:</strong> macOS 알림 센터에 이미 나간 알림의 문구는 바뀌지 않습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.8.2.html">이전 버전 v1.8.2</a><a href="v1.8.4.html">다음 버전 v1.8.4</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

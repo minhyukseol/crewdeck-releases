@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.7.7 — 릴리즈 노트</title>
+<meta name="description" content="바쁠 때도 빠른 홈 화면 / 켜자마자 준비된 홈 화면 / 30일 넘은 세션·작업 유지">
+<meta property="og:title" content="Crewdeck Editor v1.7.7 — 릴리즈 노트">
+<meta property="og:description" content="바쁠 때도 빠른 홈 화면 / 켜자마자 준비된 홈 화면 / 30일 넘은 세션·작업 유지">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.12.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head">
+    <h1>v1.7.7</h1>
+    <p><span class="rel-kind">버그 수정</span> <time>2026-12-05</time></p>
+  </header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.7.7/crewdeck_1.7.7_arm64.dmg">crewdeck_1.7.7_arm64.dmg</a></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.7.7">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><p>홈·관제실이 세션이 바쁠 때도 빠르게 답하고, 오래 쓴 세션과 작업이 30일 뒤 목록에서 사라지던 문제를 고친 버전입니다.</p>
+<h2>한눈에</h2>
+<ul>
+<li><strong>바쁠 때도 빠른 홈 화면</strong>: 세션이 돌아가는 동안 홈 화면 데이터가 매번 다시 계산되던 것을 줄였습니다. 보관·시험 기록이 많은 환경에서 측정하면 p50이 114 → 11 ms로 줄었습니다.</li>
+<li><strong>켜자마자 준비된 홈 화면</strong>: 앱을 켜면 홈 화면 데이터를 미리 만들어 둡니다.</li>
+<li><strong>30일 넘은 세션·작업 유지</strong>: 오래된 기록을 정리할 때 세션·작업 목록은 지우지 않습니다.</li>
+<li><strong>더 가벼운 화면</strong>: 사이드바, 그래프 이동, 받는 중인 긴 답변, 큰 폴더의 파일 트리가 가벼워졌습니다.</li>
+</ul>
+<h2>바뀐 것 (#79)</h2>
+<ul>
+<li><strong>홈·관제실</strong></li>
+<li>세션 알림이 와도 관계없는 화면(원격 목록, 팀 목록)은 다시 계산하지 않습니다.</li>
+<li>같은 요청이 겹치면 한 번만 계산합니다.</li>
+<li>시험 기록 카드는 최신 네 줄만 계산합니다.</li>
+<li><strong>앱 시작</strong></li>
+<li>홈 화면 데이터를 미리 만듭니다.</li>
+<li>세션·작업 목록을 복구할 때 필요한 기록만 읽습니다.</li>
+<li>바깥 세션 첫 확인은 켠 뒤 약 1.5초에 합니다.</li>
+<li><strong>관제실</strong></li>
+<li>사이드바 행은 바뀐 것만 다시 그립니다.</li>
+<li>그래프가 움직일 때는 카드와 선만 갱신합니다.</li>
+<li><strong>대화</strong>: 받는 중인 긴 답변은 마지막 단락만 다시 처리합니다. 2만 자 답변 기준 약 4배 빠릅니다.</li>
+<li><strong>코드 탭</strong>: 행이 400개를 넘는 폴더는 보이는 부분만 그립니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>30일 지난 세션·작업 (#79)</strong></li>
+<li>오래된 기록 정리(기본 30일)가 세션·작업 목록 기록까지 지웠습니다. 그래서 30일 넘은 세션·작업이 다시 켜면 사라지고, 지운 바깥 세션이 다시 관제실에 올라올 수 있었습니다.</li>
+<li>이제 이 기록은 남깁니다. 1년에 약 1.6 MB입니다.</li>
+<li>이 버전 전에 이미 지워진 기록은 되살릴 수 없습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음.</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없습니다.</li>
+<li><strong>예전 버전으로 돌아가는 경우:</strong> v1.7.6 이하로 돌아가면 그 버전의 정리가 다시 30일 넘은 세션·작업 기록을 지웁니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.7.7_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.7.7_x64.exe</code></td>
+<td>아직. Windows에서 <code>tools\release.cmd</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.7.7_x86_64.tar.gz</code></td>
+<td>아직. <code>tools/release.sh --linux-docker</code></td>
+</tr>
+</tbody>
+</table>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>켠 직후:</strong> 보관 데이터를 처음 읽는 데 약 0.1초가 남아 있습니다.</li>
+<li><strong>바깥 세션:</strong> 켠 직후 약 1.5초 늦게 관제실에 올라옵니다.</li>
+<li><strong>파일 트리:</strong> 큰 폴더에서 파일을 끌면서 스크롤해 시작한 행이 화면 밖으로 나가면 끌기가 끊길 수 있습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없어 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul>
+<p>전체 목록: </p></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.7.6.html">이전 버전 v1.7.6</a><a href="v1.7.8.html">다음 버전 v1.7.8</a></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
