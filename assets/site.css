@@ -253,3 +253,4 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 4px solid var(--am
 }
 .rel-note .note-body > ul { list-style: disc; }
 .rel-note .note-body ul ul { list-style: circle; }
+.rack + .note { margin-top: 14px; }
