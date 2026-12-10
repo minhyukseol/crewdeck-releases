@@ -70,6 +70,32 @@
     document.querySelectorAll('.rels .strip').forEach((s) => { s.hidden = f !== 'all' && s.dataset.kind !== f; });
   }));
 
+  // download counts: build.py bakes them in; refresh from the GitHub API (60 requests/hour per
+  // visitor IP without a token). On any failure the baked numbers stay.
+  const counted = document.querySelectorAll('.dl-n[data-v], .rel-dl[data-v]');
+  if (counted.length && window.fetch) {
+    const api = 'https://api.github.com/repos/minhyukseol/crewdeck-releases/releases?per_page=100';
+    fetch(api, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => {
+        const by = new Map();
+        for (const rel of list) {
+          const files = new Map();
+          for (const a of rel.assets || []) if (!a.name.endsWith('.sha256')) files.set(a.name, a.download_count);
+          by.set(rel.tag_name, files);
+        }
+        counted.forEach((el) => {
+          const files = by.get(el.dataset.v);
+          if (!files) return;
+          const n = el.dataset.a ? files.get(el.dataset.a) : [...files.values()].reduce((x, y) => x + y, 0);
+          if (typeof n !== 'number') return;
+          el.querySelector('.n').textContent = String(n);
+          el.hidden = false;
+        });
+      })
+      .catch(() => {});
+  }
+
   // highlight the download for this device and open its install guide
   const ua = navigator.userAgent;
   const os = /Mac/.test(ua) && !/iPhone|iPad/.test(ua) ? 'mac' : /Windows/.test(ua) ? 'win' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : null;

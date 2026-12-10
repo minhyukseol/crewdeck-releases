@@ -173,6 +173,9 @@ blockquote { margin: 16px 0; padding: 10px 16px; border-left: 4px solid var(--am
 .rel-v { font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--ink); }
 .rel-meta { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.45; padding-top: 3px; }
 .rel-kind { font-weight: 600; color: var(--ink); }
+.rel-dl, .dl-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.rel-files .dl-n, .note-files .dl-n { display: block; font-size: 0.82rem; }
+.dl-n[hidden], .rel-dl[hidden] { display: none; }
 .rel-glance { margin: 0; padding: 0; list-style: none; font-size: 0.95rem; color: #2c3a47; }
 .rel-glance li + li { margin-top: 2px; }
 
