@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.13.5 — 릴리즈 노트</title>
+<meta name="description" content="질문이 마음에 안 들면 그냥 새 메시지를 보내면 됩니다 / 대화창에서 바로 중지">
+<meta property="og:title" content="Crewdeck Editor v1.13.5 — 릴리즈 노트">
+<meta property="og:description" content="질문이 마음에 안 들면 그냥 새 메시지를 보내면 됩니다 / 대화창에서 바로 중지">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.13.5 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.13.5</h1><p><span class="rel-kind">버그 수정</span> <time>2026-12-10</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_arm64.dmg">crewdeck_1.13.5_arm64.dmg</a><span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_arm64.dmg" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.13.5">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>질문이 마음에 안 들면 그냥 새 메시지를 보내면 됩니다:</strong> 에이전트가 띄운 선택지 질문에 답하지 않고 입력창에 새 메시지를 보내면 질문이 취소되고, 에이전트가 그 메시지를 바로 읽습니다.</li>
+<li><strong>대화창에서 바로 중지:</strong> 대화 아래 진행 줄(「생각하는 중」, 「내 답을 기다리는 중」 …) 끝의 「■ 중지」로 턴을 멈춥니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>대화창 중지 버튼 (#205)</strong></li>
+<li>턴이 도는 동안 대화 아래에 보이는 진행 줄(하는 일 · 경과 시간) 끝에 「■ 중지」가 생겼습니다. 입력창의 중지 버튼·Esc와 같은 동작입니다.</li>
+<li>누르면 「멈추는 중…」으로 바뀝니다. Claude Desktop 등 다른 앱에서 일하는 가져온 세션은 그 앱에서 멈춥니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>질문 중 새 메시지 (#205)</strong></li>
+<li>선택지 질문이 떠 있을 때 고르지 않고 새 메시지를 보내면, 메시지는 질문 답을 기다리고 질문은 계속 열려 있어 「내 답을 기다리는 중 (승인·질문)」에서 멈췄습니다.</li>
+<li>이제 새 메시지를 보내면 열린 질문이 「사용자가 새 메시지를 보냄」으로 취소되고 메시지가 바로 전달됩니다.</li>
+<li>실행 승인·계획 승인은 안전을 위해 그대로 남습니다(직접 허용·거부). 서브에이전트의 질문도 그대로입니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.13.5_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.13.5_x64.exe</code></td>
+<td>아직 build하지 않음 (Windows에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.13.5_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음 (Windows에서 <code>tools/release.sh --linux-docker</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong> 실제 Claude 턴에서 질문이 취소된 직후 새 메시지를 그 턴 안에서 읽는지(가짜 엔진으로 확인). iOS·Windows 화면.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.13.4.html">이전 버전 v1.13.4</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
