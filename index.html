@@ -17,7 +17,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.html#about"><img src="media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
-    <a class="top-dl" href="index.html#install">v1.13.5 받기</a>
+    <a class="top-dl" href="index.html#install">v1.14.0 받기</a>
   </div>
   <nav class="tabs" role="tablist" aria-label="페이지 구역"><div class="tabs-in"><a class="tab" role="tab" id="tab-about" href="#about" aria-controls="panel-about" aria-selected="true" tabindex="0">소개</a><a class="tab" role="tab" id="tab-features" href="#features" aria-controls="panel-features" aria-selected="false" tabindex="-1">기능</a><a class="tab" role="tab" id="tab-install" href="#install" aria-controls="panel-install" aria-selected="false" tabindex="-1">설치</a><a class="tab" role="tab" id="tab-releases" href="#releases" aria-controls="panel-releases" aria-selected="false" tabindex="-1">릴리즈 노트</a><a class="tab" role="tab" id="tab-faq" href="#faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">자주 묻는 질문</a></div></nav>
 </header>
@@ -32,7 +32,7 @@
         <a class="btn primary" href="#install">설치 파일 받기</a>
         <a class="btn" href="#features">기능 보기</a>
       </div>
-      <p class="hero-meta">최신 버전 v1.13.5. macOS와 Windows는 데스크톱 앱, Linux는 서버와 웹 UI로 씁니다.</p>
+      <p class="hero-meta">최신 버전 v1.14.0. macOS와 Windows는 데스크톱 앱, Linux는 서버와 웹 UI로 씁니다.</p>
     </div>
     <figure class="monitor">
       <a href="media/crewdeck-demo.mp4" class="monitor-link" aria-label="데모 영상(mp4) 크게 보기">
@@ -44,7 +44,7 @@
   <div class="intro"><p>주로 보는 것이 코드가 아니라 <strong>에이전트</strong>인 바이브코딩용 관제실 겸 IDE입니다. 지금 무엇을 하고 있는지, 누가 누구를 불렀는지, 무엇을 승인해야 하는지를 한눈에 보고, 대화 안에서 승인하고 답하고, 바뀐 코드를 리뷰해 다시 지시합니다. 엔진·파일·git·터미널은 이 장비의 daemon(Rust 단일 실행 파일)이 맡고, 화면은 데스크톱 앱(macOS·Windows)이나 브라우저·iPad로 봅니다.</p></div>
   <h2 class="sec">다섯 가지 핵심</h2>
   <ul class="rack"><li class="strip"><div class="strip-body"><h3>관제실</h3><p class="strip-sub">에이전트가 지금 무엇을 하는지 그래프로</p><p>메인 에이전트와 서브에이전트를 그래프로 그리고, 노드마다 지금 쓰는 도구와 이유를 보여 줍니다. 창은 개수 제한 없이 나눌 수 있고, 세션마다 context 사용량과 압축, 타임라인·작업보드 패널을 함께 봅니다. 오른쪽 패널은 「자세히 · 대화 · 코드 리뷰 · 아티팩트」 탭이고, 그래프 카드 크기는 80–160%로 바꿀 수 있습니다. 모든 옆 패널은 경계를 끌어 원하는 만큼 넓힙니다. 에이전트끼리 주고받은 메시지는 그래프의 「전달」 선으로 보입니다.</p></div></li><li class="strip"><div class="strip-body"><h3>Claude Code + Codex를 한곳에서</h3><p class="strip-sub">같은 목록, 같은 화면</p><p>Claude Code CLI(stream-json)와 Codex app-server를 같은 세션 목록과 같은 화면으로 다룹니다. 같은 일을 두 엔진에 맡긴 뒤 hunk 단위로 섞는 <strong>비교</strong>도 있습니다. 세션 목록은 작업·폴더·출처·날짜로 묶어 보고, 다 쓴 세션은 보관함에서 골라 지웁니다(백업 뒤 삭제).</p>
-<p>터미널 <code>claude</code>, Claude Desktop, Codex처럼 <strong>바깥에서 시작한 세션</strong>도 가져와(adopt) 관제실에서 이어서 지시하고, 그 앱에서 나눈 이전 대화도 대화 화면에서 읽습니다. 설정에서 「외부 Claude 세션 상태 받기」를 켜면 바깥 세션이 권한·질문 답을 기다리는지 「당신 차례」에 함께 모입니다.</p></div></li><li class="strip"><div class="strip-body"><h3>대화 안에서 승인과 질문</h3><p class="strip-sub">멈춘 곳을 놓치지 않게</p><p>실행 허가·가드 차단·엔진의 선택지 질문이 대화 안에 버튼으로 나옵니다. 위험한 명령은 「당신 차례」로 모여 사람이 답할 때까지 기다립니다. 버튼으로 답하든 직접 써서 답하든, 무엇을 답했는지가 대화에 남습니다.</p></div></li><li class="strip"><div class="strip-body"><h3>🌿 worktree</h3><p class="strip-sub">메인끼리 같은 폴더를 덮어쓰지 않게</p><p>입력창의 🌿 worktree를 켜고 보내면 새 메인이 저장소 옆 폴더의 새 브랜치(예: <code>wt/1208-read-readme-md</code>)에서 일합니다. 여러 메인을 같은 저장소에 동시에 맡겨도 서로의 파일을 건드리지 않고, 다 쓴 worktree는 흐름 화면에서 지웁니다(브랜치는 남음).</p></div></li><li class="strip"><div class="strip-body"><h3>코드 리뷰</h3><p class="strip-sub">줄 단위 의견을 그대로 세션에</p><p>세션이 바꾼 코드에 줄 단위 의견을 달아 그 세션에 보내고, 고른 엔진(Claude/Codex)의 AI 리뷰를 초안으로 가져옵니다. 관제실 오른쪽 「코드 리뷰」 탭에서 바로 리뷰하고, 「크게 보기 ↗」로 넓은 화면에서 이어 갑니다. 작업 폴더 아래 <strong>여러 git 저장소</strong>, ssh로 연결한 <strong>원격 장비</strong>의 세션도 리뷰합니다.</p></div></li></ul>
+<p>터미널 <code>claude</code>, Claude Desktop, Codex처럼 <strong>바깥에서 시작한 세션</strong>도 가져와(adopt) 관제실에서 이어서 지시하고, 그 앱에서 나눈 이전 대화도 대화 화면에서 읽습니다. 설정에서 「외부 Claude 세션 상태 받기」를 켜면 바깥 세션이 권한·질문 답을 기다리는지 「당신 차례」에 함께 모입니다.</p></div></li><li class="strip"><div class="strip-body"><h3>대화 안에서 승인과 질문</h3><p class="strip-sub">멈춘 곳을 놓치지 않게</p><p>실행 허가·가드 차단·엔진의 선택지 질문이 대화 안에 버튼으로 나옵니다. 위험한 명령은 「당신 차례」로 모여 사람이 답할 때까지 기다립니다. 버튼으로 답하든 직접 써서 답하든, 무엇을 답했는지가 대화에 남습니다.</p></div></li><li class="strip"><div class="strip-body"><h3>🌿 worktree</h3><p class="strip-sub">메인끼리 같은 폴더를 덮어쓰지 않게</p><p>입력창의 🌿 worktree를 켜고 보내면 새 메인이 저장소 옆 폴더의 새 브랜치(예: <code>wt/1208-read-readme-md</code>)에서 일합니다. 여러 메인을 같은 저장소에 동시에 맡겨도 서로의 파일을 건드리지 않고, 다 쓴 worktree는 흐름 화면에서 지웁니다(브랜치는 남음).</p></div></li><li class="strip"><div class="strip-body"><h3>오케스트레이션</h3><p class="strip-sub">메인 에이전트가 작업자를 띄우고 결과를 받음</p><p>메인 에이전트(Claude·Codex)가 Crewdeck 도구(<code>start_agent</code>·<code>read_agent</code>·<code>review_diff</code>·<code>plan_*</code> …)로 같은 작업에 작업자 세션을 띄우고(🌿 worktree 선택), 작업자의 턴이 끝나면 그 결과가 부모 대화에 알림으로 돌아옵니다. 작업자는 그래프와 사이드바에 「↳ 세션 N의 작업자」로 보이고, 작업자를 띄우거나 메시지를 보내는 도구는 「자동」이 아니면 사람에게 먼저 묻습니다. 설정 › 에이전트 지시에서 안내 지시를 끄거나 <code>crewdeck-orchestration</code> skill을 설치합니다.</p></div></li><li class="strip"><div class="strip-body"><h3>코드 리뷰</h3><p class="strip-sub">줄 단위 의견을 그대로 세션에</p><p>세션이 바꾼 코드에 줄 단위 의견을 달아 그 세션에 보내고, 고른 엔진(Claude/Codex)의 AI 리뷰를 초안으로 가져옵니다. 관제실 오른쪽 「코드 리뷰」 탭에서 바로 리뷰하고, 「크게 보기 ↗」로 넓은 화면에서 이어 갑니다. 작업 폴더 아래 <strong>여러 git 저장소</strong>, ssh로 연결한 <strong>원격 장비</strong>의 세션도 리뷰합니다.</p></div></li></ul>
 </section>
 
 <section class="panel" id="panel-features" role="tabpanel" aria-labelledby="tab-features" hidden>
@@ -92,27 +92,27 @@
 </section>
 
 <section class="panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install" hidden>
-  <h2 class="sec first">v1.13.5 설치 파일</h2>
+  <h2 class="sec first">v1.14.0 설치 파일</h2>
   <p class="note">설치 파일은 공증·코드 서명을 하지 않았습니다. 처음 열 때 경고가 나오면 아래 OS별 안내를 따르세요. 예전 버전은 <a href="#releases">릴리즈 노트</a>에서 버전마다 받습니다.</p>
-  
+  <p class="note">Windows, Linux용 v1.14.0 설치 파일은 아직 만들지 않아, 그 OS는 가장 최근에 만든 버전을 받습니다.</p>
   <ul class="rack dls"><li class="strip dl" data-os="mac">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>macOS</h3><p>Apple Silicon · 데스크톱 앱</p></div>
-    <div class="dl-file"><code>crewdeck_1.13.5_arm64.dmg</code><span>v1.13.5 · 8.8 MB<span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_arm64.dmg"> · <span class="n">1</span>회 받음</span></span></div>
-    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_arm64.dmg">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_arm64.dmg.sha256" title="SHA-256 34348566ae34d69c9e76ae16657b715206e0a6530ab42f61be7d8882ef962494">SHA-256</a></div>
+    <div class="dl-file"><code>crewdeck_1.14.0_arm64.dmg</code><span>v1.14.0 · 8.8 MB<span class="dl-n" data-v="v1.14.0" data-a="crewdeck_1.14.0_arm64.dmg" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.14.0/crewdeck_1.14.0_arm64.dmg">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.14.0/crewdeck_1.14.0_arm64.dmg.sha256" title="SHA-256 f35858ec7ef74bd6842b422c2288644942f67c2b234c43369fbcddb7dc260164">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li><li class="strip dl" data-os="win">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Windows</h3><p>x64 · 데스크톱 앱</p></div>
-    <div class="dl-file"><code>crewdeck_1.13.5_x64.exe</code><span>v1.13.5 · 6.7 MB<span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x64.exe" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-file"><code>crewdeck_1.13.5_x64.exe</code><span>v1.13.5 · 6.7 MB<span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x64.exe"> · <span class="n">0</span>회 받음</span></span></div>
     <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x64.exe">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x64.exe.sha256" title="SHA-256 3c4c3fae1f54da832e813c6cddee17b3e8461e7d6db4f30f217ab0c8adfb4440">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li><li class="strip dl" data-os="linux">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Linux</h3><p>x86_64 · 서버 + 웹 UI</p></div>
-    <div class="dl-file"><code>crewdeck_1.13.5_x86_64.tar.gz</code><span>v1.13.5 · 7.5 MB<span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x86_64.tar.gz" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-file"><code>crewdeck_1.13.5_x86_64.tar.gz</code><span>v1.13.5 · 7.5 MB<span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x86_64.tar.gz"> · <span class="n">0</span>회 받음</span></span></div>
     <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x86_64.tar.gz">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x86_64.tar.gz.sha256" title="SHA-256 7cac36f7967dc2fb430049950651205c905c1d1540564ba84875f1d3bd79510e">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
@@ -153,16 +153,16 @@
 <li>Windows SmartScreen은 「추가 정보 › 실행」으로 엽니다.</li>
 </ul>
 <p>먼저 확인합니다(선택).</p>
-<pre><code class="language-bash">sha256sum -c crewdeck_1.13.5_x86_64.tar.gz.sha256      # macOS: shasum -a 256 -c …
+<pre><code class="language-bash">sha256sum -c crewdeck_1.14.0_x86_64.tar.gz.sha256      # macOS: shasum -a 256 -c …
 </code></pre>
-<pre><code class="language-powershell">Get-FileHash .\crewdeck_1.13.5_x64.exe -Algorithm SHA256    # .sha256 파일의 값과 비교
+<pre><code class="language-powershell">Get-FileHash .\crewdeck_1.14.0_x64.exe -Algorithm SHA256    # .sha256 파일의 값과 비교
 </code></pre></div>
   <div class="subtabs" role="tablist" aria-label="운영체제"><button class="subtab" role="tab" id="t-os-mac" aria-controls="os-mac" aria-selected="true" tabindex="0">macOS</button><button class="subtab" role="tab" id="t-os-win" aria-controls="os-win" aria-selected="false" tabindex="-1">Windows</button><button class="subtab" role="tab" id="t-os-linux" aria-controls="os-linux" aria-selected="false" tabindex="-1">Linux 서버</button></div>
   <div class="subpanel prose" id="os-mac" role="tabpanel" aria-labelledby="t-os-mac"><p>dmg를 열고 <code>Crewdeck Editor</code>를 Applications로 끌어 놓습니다. 데이터는 <code>~/.crewdeck</code>입니다.</p>
 <ul>
 <li>새 버전으로 바꿀 때는 앱을 끝내고(Cmd+Q) 예전 <code>.app</code>을 먼저 지운 뒤 복사합니다. 있는 bundle 위에 덮어쓰면 예전 파일이 남아 <code>codesign --verify --deep --strict</code>가 실패합니다.</li>
 </ul></div><div class="subpanel prose" id="os-win" role="tabpanel" aria-labelledby="t-os-win" hidden><p>파일을 실행합니다. 조용히 설치하려면 PowerShell에서:</p>
-<pre><code class="language-powershell">Start-Process .\crewdeck_1.13.5_x64.exe -ArgumentList '/S' -Wait
+<pre><code class="language-powershell">Start-Process .\crewdeck_1.14.0_x64.exe -ArgumentList '/S' -Wait
 </code></pre>
 <ul>
 <li>설치 위치는 <code>%LOCALAPPDATA%\Crewdeck Editor</code>(관리자 권한 불필요), 데이터는 <code>%LOCALAPPDATA%\Crewdeck</code>입니다.</li>
@@ -172,8 +172,8 @@
 </ul></div><div class="subpanel prose" id="os-linux" role="tabpanel" aria-labelledby="t-os-linux" hidden><p>Linux는 데스크톱 앱이 아니라 서버입니다. <code>crewdeck-server</code> 하나가 웹 UI와 daemon을 함께 서비스하고, 내 PC의 브라우저로 접속합니다. 서버에는 Rust·cargo·Node가 없어도 됩니다. <strong>일반 계정에서</strong> 설치·실행합니다(root로는 시작을 거부합니다: <code>refusing to run as root</code>).</p>
 <h3>1. 풀기</h3>
 <pre><code class="language-bash">mkdir -p ~/.local/share/crewdeck-server
-tar -xzf crewdeck_1.13.5_x86_64.tar.gz -C ~/.local/share/crewdeck-server
-ldd ~/.local/share/crewdeck-server/crewdeck-server-1.13.5/bin/crewdeck-server | grep 'not found' || echo OK
+tar -xzf crewdeck_1.14.0_x86_64.tar.gz -C ~/.local/share/crewdeck-server
+ldd ~/.local/share/crewdeck-server/crewdeck-server-1.14.0/bin/crewdeck-server | grep 'not found' || echo OK
 </code></pre>
 <p><code>OK</code>가 나오면 이 서버에서 실행할 수 있습니다(glibc 2.28 이상: RHEL·Rocky·Alma 8, 9 등).</p>
 <ul>
@@ -181,7 +181,7 @@ ldd ~/.local/share/crewdeck-server/crewdeck-server-1.13.5/bin/crewdeck-server | 
 <li>엔진도 이 서버에 있어야 합니다(쓰는 것만): <code>claude --version</code>, <code>codex --version</code>. 없으면 <code>npm config set prefix ~/.local &amp;&amp; npm install -g @anthropic-ai/claude-code @openai/codex</code>.</li>
 </ul>
 <h3>2-A. 바로 실행 (가장 간단)</h3>
-<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.13.5
+<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.14.0
 CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/proj-a ./bin/crewdeck-server
 </code></pre>
 <table>
@@ -213,7 +213,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li>데이터는 <code>~/.crewdeck</code>에 쌓이고, 새 버전으로 실행해도 이어집니다.</li>
 </ul>
 <h3>2-B. 서비스로 등록 (로그아웃·재부팅해도 계속)</h3>
-<pre><code class="language-bash">ln -sfn crewdeck-server-1.13.5 ~/.local/share/crewdeck-server/current
+<pre><code class="language-bash">ln -sfn crewdeck-server-1.14.0 ~/.local/share/crewdeck-server/current
 ~/.local/share/crewdeck-server/current/server/install-linux.sh --port 7341 --workspaces &quot;$HOME/work/proj-a:$HOME/work/proj-b&quot;
 loginctl enable-linger &quot;$USER&quot;                           # 한 번
 journalctl --user -u crewdeck-server | grep 'pair a browser' | tail -1     # 연결 코드
@@ -242,7 +242,7 @@ journalctl --user -u crewdeck-server | grep 'pair a browser' | tail -1     # 연
 </ul>
 <h3>3-B. 사내망 IP로 바로 접속 (0.0.0.0 bind)</h3>
 <p>SSH 터널 없이 <code>http://&lt;서버 IP&gt;:7341</code>로 접속하려면 서버를 모든 주소(<code>0.0.0.0</code>)나 사내 IP로 엽니다. 기본으로는 막혀 있어서(시작 거부, exit 78) 두 가지를 더 줍니다.</p>
-<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.13.5
+<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.14.0
 CREWDECK_HOST=0.0.0.0 CREWDECK_ALLOW_PUBLIC_BIND=1 \
 CREWDECK_ORIGINS=http://&lt;서버 IP&gt;:7341,http://&lt;서버 이름&gt;:7341 \
 CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/proj-a \
@@ -321,15 +321,95 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
   <div class="rel-head">
     <h2 class="sec first">릴리즈 노트</h2>
     <div class="filters" role="group" aria-label="종류로 거르기">
-      <button class="chip" aria-pressed="true" data-f="all">전체 55</button>
-      <button class="chip" aria-pressed="false" data-f="minor">새 기능 13</button>
+      <button class="chip" aria-pressed="true" data-f="all">전체 56</button>
+      <button class="chip" aria-pressed="false" data-f="minor">새 기능 14</button>
       <button class="chip" aria-pressed="false" data-f="patch">버그 수정 41</button>
       <button class="chip" aria-pressed="false" data-f="major">큰 변경 1</button>
     </div>
   </div>
   <p class="note">버전을 누르면 그 자리에서 릴리즈 노트가 펼쳐집니다. 바뀐 것, 올릴 때 할 일, 그 버전의 설치 파일이 들어 있습니다. 「받음」은 GitHub이 센 설치 파일 다운로드 횟수로, 같은 사람이 여러 번 받거나 자동으로 받아 간 것도 들어갑니다.</p>
-  <ul class="rack rels"><li class="strip rel k-patch" data-kind="patch">
-  <details class="rel-fold" id="v1.13.5" open>
+  <ul class="rack rels"><li class="strip rel k-minor" data-kind="minor">
+  <details class="rel-fold" id="v1.14.0" open>
+    <summary class="strip-body rel-body">
+      <span class="rel-v">v1.14.0</span>
+      <span class="rel-meta"><span class="rel-kind">새 기능</span><time>2026-12-10</time><span class="rel-dl" data-v="v1.14.0" hidden><span class="n"></span>회 받음</span></span>
+      <ul class="rel-glance"><li>메인 에이전트가 작업자를 띄웁니다(오케스트레이션)</li><li>Codex에서도 MCP 도구</li><li>알림 팝업 새 모양</li></ul>
+      <span class="rel-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="rel-note">
+      <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>메인 에이전트가 작업자를 띄웁니다(오케스트레이션):</strong> Claude나 Codex 메인 에이전트가 같은 작업에 작업자 세션을 띄워 일을 나누고, 작업자가 끝나면 그 결과를 부모 대화에서 바로 받습니다.</li>
+<li><strong>Codex에서도 MCP 도구:</strong> Codex 세션이 Crewdeck 도구와 다른 MCP 서버의 도구를 쓸 수 있게 됐습니다. 전에는 Codex가 MCP 도구를 부를 때마다 거절되었습니다.</li>
+<li><strong>알림 팝업 새 모양:</strong> 위쪽 가운데에 둥근 유리 바탕으로 내려옵니다.</li>
+<li><strong>코드 리뷰 의견이 고른 엔진으로:</strong> 리뷰에서 고른 엔진이 리뷰 중인 세션과 다르면 그 엔진의 새 세션으로 보냅니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>오케스트레이션 (#210)</strong></li>
+<li>메인 에이전트가 Crewdeck 도구로 작업자 세션을 띄웁니다(<code>start_agent</code>, 🌿 worktree 선택 가능). 작업자의 턴이 끝나거나 실패하면 「[Crewdeck] 작업자 …가 턴을 끝냈습니다」 알림이 부모 대화에 들어가, 부모가 기다리거나 다시 묻지 않아도 결과를 받습니다.</li>
+<li>그 밖의 도구: 작업자 대화 읽기(<code>read_agent</code>), 멈추기(<code>stop_agent</code>), 바뀐 코드 보기(<code>review_diff</code>), 상태(<code>crewdeck_status</code>), 작업마다 할 일 보드(<code>plan_*</code>, 관제실 작업보드에 카드로 보임).</li>
+<li>작업자는 관제실 그래프의 세션 틀과 사이드바에 「↳ 세션 N의 작업자」로 보입니다.</li>
+<li>안전: 작업자를 띄우거나 메시지를 보내거나 멈추는 도구는 권한이 「자동」·「권한 무시」가 아니면 승인 카드로 먼저 묻습니다. 읽기·할 일 도구는 묻지 않습니다. 한 번에 실행 중인 작업자 4개, 깊이 2, 작업마다 세션 12개까지입니다.</li>
+<li>설정 › 에이전트 지시: 「작업자 세션 띄우기(오케스트레이션) 안내」 스위치(기본 켜짐)와 <code>crewdeck-orchestration</code> skill 설치·지우기 버튼(<code>~/.claude/skills</code>, <code>~/.agents/skills</code>).</li>
+<li><strong>Codex 세션의 Crewdeck 도구 (#210)</strong></li>
+<li>Codex 세션도 <code>list_agents</code>·<code>send_message</code>와 위 도구를 씁니다. Codex가 띄우는 다리가 이 장비 안(loopback)에서만, 세션마다 다른 token으로 daemon을 부릅니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>알림 팝업 (#208):</strong> 왼쪽 색 띠 대신 둥근 유리 바탕과 그림자, 종류는 색 점과 옅은 테두리로 구분합니다. 위에서 내려오며 나타나고, 긴 알림은 둥근 카드로 보입니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>Codex의 MCP 도구 승인 (#210):</strong> Codex가 MCP 도구를 부르기 전에 묻는 승인을 Crewdeck이 모두 바로 거절해, Codex 세션에서는 어떤 MCP 도구도 쓸 수 없었습니다. 이제 Crewdeck 승인 카드로 묻습니다(Crewdeck 읽기 도구는 묻지 않음).</li>
+<li><strong>코드 리뷰 「의견 보내기」·「바로 보내기」 (#209):</strong> 고른 엔진을 따릅니다. 리뷰 중인 세션과 다른 엔진(예: Claude 세션에서 Codex)을 고르면 같은 작업·폴더에 그 엔진의 새 세션을 시작해 보내고, 다음에는 그 세션으로 이어서 보냅니다. 전에는 엔진을 골라도 늘 리뷰 중인 세션으로 갔습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. 설정의 에이전트 지시에 「오케스트레이션 안내」가 새로 생기고 기본으로 켜집니다. 원하지 않으면 설정 › 에이전트 지시에서 끕니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.14.0_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code> (아직 build 전)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.14.0_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (아직 build 전)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.14.0_x86_64.tar.gz</code></td>
+<td><code>tools/release.sh --linux-docker</code> (아직 build 전)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong> Windows 데스크톱 앱에서 Codex가 Crewdeck 다리(<code>&lt;앱&gt; mcp</code>)를 띄울 때의 동작. iOS·Windows 화면.</li>
+<li><strong>작업자 알림:</strong> 작업자 턴 끝 알림 연결은 메모리에만 있어, daemon을 다시 시작하면 그 전에 띄운 작업자의 알림은 부모에게 가지 않습니다(<code>read_agent</code>로 읽을 수 있음).</li>
+<li><strong>Codex 승인 「이 세션 동안 허용」:</strong> 지금은 한 번 허용으로 보냅니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+      <aside class="rel-files"><h3>v1.14.0 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.14.0/crewdeck_1.14.0_arm64.dmg">crewdeck_1.14.0_arm64.dmg</a><span class="dl-n" data-v="v1.14.0" data-a="crewdeck_1.14.0_arm64.dmg" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="releases/v1.14.0.html">이 노트만 따로 보기</a></p></aside>
+    </div>
+  </details>
+</li><li class="strip rel k-patch" data-kind="patch">
+  <details class="rel-fold" id="v1.13.5">
     <summary class="strip-body rel-body">
       <span class="rel-v">v1.13.5</span>
       <span class="rel-meta"><span class="rel-kind">버그 수정</span><time>2026-12-10</time><span class="rel-dl" data-v="v1.13.5"><span class="n">1</span>회 받음</span></span>
@@ -394,7 +474,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li><strong>확인하지 못한 것:</strong> 실제 Claude 턴에서 질문이 취소된 직후 새 메시지를 그 턴 안에서 읽는지(가짜 엔진으로 확인). iOS·Windows 화면.</li>
 <li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
 </ul></div>
-      <aside class="rel-files"><h3>v1.13.5 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x86_64.tar.gz">crewdeck_1.13.5_x86_64.tar.gz</a><span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_arm64.dmg">crewdeck_1.13.5_arm64.dmg</a><span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_arm64.dmg"><span class="n">1</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x64.exe">crewdeck_1.13.5_x64.exe</a><span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="releases/v1.13.5.html">이 노트만 따로 보기</a></p></aside>
+      <aside class="rel-files"><h3>v1.13.5 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x86_64.tar.gz">crewdeck_1.13.5_x86_64.tar.gz</a><span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x86_64.tar.gz"><span class="n">0</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_arm64.dmg">crewdeck_1.13.5_arm64.dmg</a><span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_arm64.dmg"><span class="n">1</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.13.5/crewdeck_1.13.5_x64.exe">crewdeck_1.13.5_x64.exe</a><span class="dl-n" data-v="v1.13.5" data-a="crewdeck_1.13.5_x64.exe"><span class="n">0</span>회 받음</span></li></ul><p><a href="releases/v1.13.5.html">이 노트만 따로 보기</a></p></aside>
     </div>
   </details>
 </li><li class="strip rel k-patch" data-kind="patch">

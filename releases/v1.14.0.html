@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.14.0 — 릴리즈 노트</title>
+<meta name="description" content="메인 에이전트가 작업자를 띄웁니다(오케스트레이션) / Codex에서도 MCP 도구 / 알림 팝업 새 모양">
+<meta property="og:title" content="Crewdeck Editor v1.14.0 — 릴리즈 노트">
+<meta property="og:description" content="메인 에이전트가 작업자를 띄웁니다(오케스트레이션) / Codex에서도 MCP 도구 / 알림 팝업 새 모양">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.14.0 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-minor">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.14.0</h1><p><span class="rel-kind">새 기능</span> <time>2026-12-10</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.14.0/crewdeck_1.14.0_arm64.dmg">crewdeck_1.14.0_arm64.dmg</a><span class="dl-n" data-v="v1.14.0" data-a="crewdeck_1.14.0_arm64.dmg" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.14.0">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>메인 에이전트가 작업자를 띄웁니다(오케스트레이션):</strong> Claude나 Codex 메인 에이전트가 같은 작업에 작업자 세션을 띄워 일을 나누고, 작업자가 끝나면 그 결과를 부모 대화에서 바로 받습니다.</li>
+<li><strong>Codex에서도 MCP 도구:</strong> Codex 세션이 Crewdeck 도구와 다른 MCP 서버의 도구를 쓸 수 있게 됐습니다. 전에는 Codex가 MCP 도구를 부를 때마다 거절되었습니다.</li>
+<li><strong>알림 팝업 새 모양:</strong> 위쪽 가운데에 둥근 유리 바탕으로 내려옵니다.</li>
+<li><strong>코드 리뷰 의견이 고른 엔진으로:</strong> 리뷰에서 고른 엔진이 리뷰 중인 세션과 다르면 그 엔진의 새 세션으로 보냅니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>오케스트레이션 (#210)</strong></li>
+<li>메인 에이전트가 Crewdeck 도구로 작업자 세션을 띄웁니다(<code>start_agent</code>, 🌿 worktree 선택 가능). 작업자의 턴이 끝나거나 실패하면 「[Crewdeck] 작업자 …가 턴을 끝냈습니다」 알림이 부모 대화에 들어가, 부모가 기다리거나 다시 묻지 않아도 결과를 받습니다.</li>
+<li>그 밖의 도구: 작업자 대화 읽기(<code>read_agent</code>), 멈추기(<code>stop_agent</code>), 바뀐 코드 보기(<code>review_diff</code>), 상태(<code>crewdeck_status</code>), 작업마다 할 일 보드(<code>plan_*</code>, 관제실 작업보드에 카드로 보임).</li>
+<li>작업자는 관제실 그래프의 세션 틀과 사이드바에 「↳ 세션 N의 작업자」로 보입니다.</li>
+<li>안전: 작업자를 띄우거나 메시지를 보내거나 멈추는 도구는 권한이 「자동」·「권한 무시」가 아니면 승인 카드로 먼저 묻습니다. 읽기·할 일 도구는 묻지 않습니다. 한 번에 실행 중인 작업자 4개, 깊이 2, 작업마다 세션 12개까지입니다.</li>
+<li>설정 › 에이전트 지시: 「작업자 세션 띄우기(오케스트레이션) 안내」 스위치(기본 켜짐)와 <code>crewdeck-orchestration</code> skill 설치·지우기 버튼(<code>~/.claude/skills</code>, <code>~/.agents/skills</code>).</li>
+<li><strong>Codex 세션의 Crewdeck 도구 (#210)</strong></li>
+<li>Codex 세션도 <code>list_agents</code>·<code>send_message</code>와 위 도구를 씁니다. Codex가 띄우는 다리가 이 장비 안(loopback)에서만, 세션마다 다른 token으로 daemon을 부릅니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>알림 팝업 (#208):</strong> 왼쪽 색 띠 대신 둥근 유리 바탕과 그림자, 종류는 색 점과 옅은 테두리로 구분합니다. 위에서 내려오며 나타나고, 긴 알림은 둥근 카드로 보입니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>Codex의 MCP 도구 승인 (#210):</strong> Codex가 MCP 도구를 부르기 전에 묻는 승인을 Crewdeck이 모두 바로 거절해, Codex 세션에서는 어떤 MCP 도구도 쓸 수 없었습니다. 이제 Crewdeck 승인 카드로 묻습니다(Crewdeck 읽기 도구는 묻지 않음).</li>
+<li><strong>코드 리뷰 「의견 보내기」·「바로 보내기」 (#209):</strong> 고른 엔진을 따릅니다. 리뷰 중인 세션과 다른 엔진(예: Claude 세션에서 Codex)을 고르면 같은 작업·폴더에 그 엔진의 새 세션을 시작해 보내고, 다음에는 그 세션으로 이어서 보냅니다. 전에는 엔진을 골라도 늘 리뷰 중인 세션으로 갔습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. 설정의 에이전트 지시에 「오케스트레이션 안내」가 새로 생기고 기본으로 켜집니다. 원하지 않으면 설정 › 에이전트 지시에서 끕니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.14.0_arm64.dmg</code></td>
+<td>Mac에서 <code>tools/release.sh</code> (아직 build 전)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.14.0_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (아직 build 전)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.14.0_x86_64.tar.gz</code></td>
+<td><code>tools/release.sh --linux-docker</code> (아직 build 전)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong> Windows 데스크톱 앱에서 Codex가 Crewdeck 다리(<code>&lt;앱&gt; mcp</code>)를 띄울 때의 동작. iOS·Windows 화면.</li>
+<li><strong>작업자 알림:</strong> 작업자 턴 끝 알림 연결은 메모리에만 있어, daemon을 다시 시작하면 그 전에 띄운 작업자의 알림은 부모에게 가지 않습니다(<code>read_agent</code>로 읽을 수 있음).</li>
+<li><strong>Codex 승인 「이 세션 동안 허용」:</strong> 지금은 한 번 허용으로 보냅니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.13.5.html">이전 버전 v1.13.5</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
