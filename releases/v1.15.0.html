@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.15.0 — 릴리즈 노트</title>
+<meta name="description" content="새 모델이 바로 보입니다 / 없는 모델은 거부합니다 / 고른 에이전트를 따라갑니다">
+<meta property="og:title" content="Crewdeck Editor v1.15.0 — 릴리즈 노트">
+<meta property="og:description" content="새 모델이 바로 보입니다 / 없는 모델은 거부합니다 / 고른 에이전트를 따라갑니다">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.15.0 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-minor">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.15.0</h1><p><span class="rel-kind">새 기능</span> <time>2026-12-14</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.15.0/crewdeck_1.15.0_x86_64.tar.gz">crewdeck_1.15.0_x86_64.tar.gz</a><span class="dl-n" data-v="v1.15.0" data-a="crewdeck_1.15.0_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.15.0/crewdeck_1.15.0_x64.exe">crewdeck_1.15.0_x64.exe</a><span class="dl-n" data-v="v1.15.0" data-a="crewdeck_1.15.0_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.15.0">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>새 모델이 바로 보입니다:</strong> 모델 메뉴가 열 때마다 Claude·Codex에서 목록을 다시 받습니다. 「↻ 목록 새로고침」도 있어서, 새 모델이 나와도 앱을 새로 낼 필요가 없습니다.</li>
+<li><strong>없는 모델은 거부합니다:</strong> 모델 이름을 직접 칠 때 그 엔진 목록에 없는 이름(예: <code>aaa</code>)은 고르지 않습니다.</li>
+<li><strong>고른 에이전트를 따라갑니다:</strong> 관제실에서 에이전트를 고르면 입력창의 엔진·모델 칩과 상단 사용량·컨텍스트가 그 에이전트의 것으로 바뀝니다.</li>
+<li><strong>누가 보낸 메시지인지 보입니다:</strong> 다른 에이전트가 보낸 메시지와 Crewdeck 알림이 대화에서 내 「나」 말풍선과 구별됩니다.</li>
+<li><strong>서브에이전트의 「대화 전체 ↗」:</strong> 대화를 그 서브에이전트 줄에서 열고, 받은 「지시」부터 보여 줍니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>모델 목록 새로고침 (#217)</strong></li>
+<li>모델 메뉴를 열 때마다 목록을 다시 묻고, 「↻ 목록 새로고침」으로 바로 다시 받습니다.</li>
+<li>Claude·Codex CLI를 새 버전으로 바꾸면 목록을 바로 다시 받습니다. 그 밖에는 1시간마다 다시 받습니다(전에는 6시간).</li>
+<li>Claude: alias(Fable·Opus·Sonnet·Haiku)가 가리키지 않는 버전 이름도 목록에 보입니다(예: Opus 4.8).</li>
+<li>Codex: 모델 목록을 끝 페이지까지 모두 읽습니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>입력창 엔진·모델 칩 (#217):</strong> 관제실 그래프에서 에이전트를 고르면 칩이 그 세션의 엔진(Claude/Codex)과 모델로 바뀝니다. 기기에 저장한 엔진 선택은 그대로 두고, 고르는 동안에만 따라갑니다.</li>
+<li><strong>상단 사용량·컨텍스트 (#217):</strong> 에이전트를 고르면 그 세션 엔진의 5시간·7일 사용량과 그 에이전트의 context를 보입니다.</li>
+<li><strong>서브에이전트의 「대화 전체 ↗」 (#215):</strong> 관제실 자세히의 「마지막 답변」 옆 「대화 전체 ↗」가 대화 탭을 그 서브에이전트 줄에서 엽니다. 그 줄로 스크롤하고, 펼쳐서 「지시」부터 보이며, 테두리로 표시합니다. 「대화」 탭 버튼은 지금처럼 맨 아래에서 엽니다.</li>
+<li><strong>「폴더 추가…」 (#216):</strong> 설정 › 신뢰한 폴더, 처음 설정, 트레이의 「폴더 신뢰하기…」 버튼 이름이 「폴더 추가…」로 바뀌었습니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>없는 모델 이름 (#217):</strong> 모델 이름 직접 입력이 목록에 없는 이름도 골랐습니다. 이제 「목록에 없는 모델입니다 — 「목록 새로고침」 뒤 다시 고르세요」를 보이고 고르지 않습니다. daemon도 엔진에서 받은 목록이 있으면 세션 시작·모델 바꾸기·미리 켜기에서 거부합니다.</li>
+<li><strong>새 모델이 메뉴에 안 보이던 것 (#217):</strong> 캐시가 여러 겹이고, Claude 버전 이름을 버리고, Codex 목록의 다음 페이지를 읽지 않아서였습니다.</li>
+<li><strong>다른 에이전트가 보낸 메시지 (#218):</strong> 다른 에이전트가 <code>send_message</code>로 보낸 메시지, <code>start_agent</code> 작업자의 첫 지시, 작업자 끝 알림이 받는 세션의 대화에 내가 쓴 「나」 말풍선으로 보였습니다.</li>
+<li>이제 「Claude (세션 1) → 보낸 메시지」(그 세션 링크)와 「Crewdeck 알림」 줄로 구별됩니다. 본문에는 보낸 글만 보입니다.</li>
+<li>보낸 쪽 대화의 도구 줄은 「Codex에게 보냄」·「작업자 띄움 (codex)」로 보입니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음. 프로토콜은 더하기만 했습니다(<code>user.message</code>의 <code>from</code>·<code>body</code>, <code>session.models</code>의 <code>refresh</code>, <code>session.models.changed</code>).</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.15.0_arm64.dmg</code></td>
+<td>아직 build하지 않음 (Mac에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.15.0_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.15.0_x86_64.tar.gz</code></td>
+<td>Windows에서 <code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong></li>
+<li>실제 CLI가 새 모델을 알려 줄 때의 메뉴. 가짜 엔진으로만 확인했습니다.</li>
+<li>상단 context 값이 고른 에이전트로 바뀌는 화면. 가짜 엔진에는 context 값이 없어 시험으로만 확인했습니다.</li>
+<li>다른 에이전트 메시지 줄의 화면. 시험으로만 확인했습니다.</li>
+<li>iOS 화면.</li>
+<li><strong>모델 목록:</strong> CLI 경로가 npm <code>.cmd</code> shim이면 CLI를 올려도 바로 다시 받지 않을 수 있습니다. 1시간 뒤나 「목록 새로고침」으로 받습니다.</li>
+<li><strong>다른 에이전트 메시지:</strong> 대기열에 있는 동안의 줄과, 바깥에서 한 예전 대화 기록에는 보낸 쪽 표시가 없습니다.</li>
+<li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.14.0.html">이전 버전 v1.14.0</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
