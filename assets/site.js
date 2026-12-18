@@ -81,7 +81,7 @@
         const by = new Map();
         for (const rel of list) {
           const files = new Map();
-          for (const a of rel.assets || []) if (!a.name.endsWith('.sha256')) files.set(a.name, a.download_count);
+          for (const a of rel.assets || []) if (!/\.(sha256|sig)$/.test(a.name)) files.set(a.name, a.download_count);
           by.set(rel.tag_name, files);
         }
         counted.forEach((el) => {

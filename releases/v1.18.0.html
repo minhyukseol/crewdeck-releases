@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.18.0 — 릴리즈 노트</title>
+<meta name="description" content="앱 안 업데이트 / 코드 리뷰를 파일 하나씩 / 팀 탭에서 만든 역할이 Claude 팀원으로 실제로 뜹니다">
+<meta property="og:title" content="Crewdeck Editor v1.18.0 — 릴리즈 노트">
+<meta property="og:description" content="앱 안 업데이트 / 코드 리뷰를 파일 하나씩 / 팀 탭에서 만든 역할이 Claude 팀원으로 실제로 뜹니다">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.18.0 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-minor">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.18.0</h1><p><span class="rel-kind">새 기능</span> <time>2026-12-18</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz">crewdeck_1.18.0_x86_64.tar.gz</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe">crewdeck_1.18.0_x64.exe</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.18.0">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>앱 안 업데이트:</strong> 데스크톱 앱이 시작 30초 뒤와 6시간마다 새 버전을 확인해 트레이에 「업데이트 설치 (vX)…」로 알립니다. 누를 때만 받아서 서명을 확인하고 설치한 뒤 다시 시작합니다.</li>
+<li><strong>코드 리뷰를 파일 하나씩:</strong> 「바뀐 파일」 목록에서 고른 파일 하나의 diff만 오른쪽에 보입니다. 모든 파일의 diff가 줄줄이 펼쳐지지 않습니다.</li>
+<li><strong>팀 탭에서 만든 역할이 Claude 팀원으로 실제로 뜹니다:</strong> 「agent type not found」나 general-purpose로 끝나던 것을 고쳤습니다.</li>
+<li><strong>Codex 세션에 팀을 고르면 미리 알려 줍니다:</strong> 팀원이 생기지 않는데 조용히 보내지던 것을 막습니다.</li>
+<li><strong>작업자의 모델을 고를 수 있습니다:</strong> <code>start_agent</code>에 <code>model</code> 인자가 생겼습니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>앱 안 업데이트 (#267)</strong></li>
+<li>공개 사이트의 <code>latest.json</code>을 확인해, 새 버전이 있으면 트레이 항목이 「업데이트 설치 (vX)…」로 바뀝니다. 창이나 알림을 띄우지 않고, 설치는 누를 때만 합니다.</li>
+<li>누르면 바뀐 점을 보여 주고, 「설치하고 다시 시작」을 누르면 받기 → 서명(minisign) 확인 → daemon 닫기 → 설치 → 다시 시작 순서로 진행합니다.</li>
+<li>트레이 「업데이트 확인…」·설정 › 연결 「지금 확인」으로 바로 확인합니다. 확인하지 못하면 이유와 「직접 받는 방법」을 보여 줍니다.</li>
+<li>트레이 「업데이트 자동 확인」·설정 › 연결 스위치로 자동 확인을 끕니다(기본 켜짐).</li>
+<li>Linux 데스크톱 앱은 AppImage로 실행할 때만 앱 안 업데이트가 됩니다.</li>
+<li><strong>작업자 모델 고르기 (#266):</strong> 메인 에이전트가 <code>start_agent</code>로 작업자를 띄울 때 <code>model</code>(Claude 별칭·전체 이름, Codex 모델 이름)을 줄 수 있습니다. 빼면 지금처럼 엔진 기본입니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>코드 리뷰 (#265)</strong></li>
+<li>저장소를 고르면(하나면 처음부터) 가운데 「바뀐 파일」 목록(「파일 찾기」 검색)과 오른쪽 <strong>고른 파일 하나의 diff</strong>로 나뉩니다. diff 머리의 ↑/↓나 j/k로 이전·다음 파일로 갑니다. 저장소마다 고른 파일을 기억합니다.</li>
+<li>좁은 화면과 관제실 패널은 목록 → 파일 → 「← 목록」 순서로 봅니다.</li>
+<li>쓰던 의견은 다른 파일로 옮기거나 화면을 떠나도 파일마다 남습니다. 목록에 「작성 중」이 붙고, 돌아오면 같은 줄에 다시 열립니다. 그 줄이 사라지면 「위치를 잃은 의견」에 「작성 중」 카드로 남습니다.</li>
+<li><strong>설정 › 에이전트 지시 「작업자·팀 한도」 설명 (#264):</strong> 작업자(메인이 <code>start_agent</code>로 띄우는 별도 세션)와 팀원(메인 세션 안의 서브에이전트)의 차이를 앞에 적었습니다. 한도 이름 옆 「?」를 누르면 그 한도가 무엇을 막는지와 예를 보여 줍니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>팀 탭에서 만든 역할 (#266):</strong> 만든 역할이 Claude에 subagent로 등록되지 않아, 팀·팀원 요청이 「agent type not found」나 general-purpose로 끝나고 역할의 「하는 일」이 쓰이지 않았습니다. 이제 Claude를 띄울 때마다 만든 역할을 <code>--agents</code>로 넘깁니다. 역할을 바꾸면 쉬는 Claude 세션은 다음 메시지 때 대화를 이어서 다시 시작해 새 역할 목록을 받습니다. <code>~/.claude/agents</code>에는 쓰지 않습니다.</li>
+<li><strong>Codex 세션의 팀 (#266):</strong> 입력창에서 팀을 고른 채 Codex나 「둘 다」를 고르면 경고와 「Claude로 바꾸기」·「혼자로」를 보이고 새 세션을 띄우지 않습니다. 관제실의 맡기기·다시 띄우기·팀원 추가도 같은 이유로 거절합니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. <code>desktop.json</code>에 <code>autoUpdateCheck</code>, 데이터 폴더에 <code>menus/claude-agents.json</code>이 생길 수 있고, 예전 파일은 그대로 읽힙니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong>v1.17.2까지의 앱은 이 버전을 한 번 직접 설치해야 합니다.</strong> 그 다음 버전부터 앱 안에서 올라갑니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.18.0_arm64.dmg</code></td>
+<td>아직 build하지 않음 (Mac에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.18.0_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.18.0_x86_64.tar.gz</code></td>
+<td>Windows에서 <code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>Windows·Linux의 앱 안 업데이트 파일:</strong> 이번 Windows·Linux 파일은 updater 서명 키 없이 build해 update용 <code>.sig</code>가 없습니다. 그래서 공개 <code>latest.json</code>에 Windows·Linux가 들어가지 않고, 이 두 OS에서는 「이 OS용 파일이 아직 없음」으로 나옵니다. 키가 있는 장비에서 다시 build해 올리면 바로 뜹니다. 설치 파일 자체는 그대로 씁니다.</li>
+<li><strong>확인하지 못한 것:</strong> 실제 설치된 앱에서 이전 버전 → 새 버전으로 앱 안 업데이트가 끝까지 되는 모습(다음 버전부터 확인 가능), 실제 Claude 세션에서 만든 역할이 팀원으로 뜨는 모습. 가짜 엔진과 시험용 update endpoint로 확인했습니다.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.17.2.html">이전 버전 v1.17.2</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

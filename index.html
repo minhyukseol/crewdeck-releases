@@ -17,7 +17,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.html#about"><img src="media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
-    <a class="top-dl" href="index.html#install">v1.17.2 받기</a>
+    <a class="top-dl" href="index.html#install">v1.18.0 받기</a>
   </div>
   <nav class="tabs" role="tablist" aria-label="페이지 구역"><div class="tabs-in"><a class="tab" role="tab" id="tab-about" href="#about" aria-controls="panel-about" aria-selected="true" tabindex="0">소개</a><a class="tab" role="tab" id="tab-features" href="#features" aria-controls="panel-features" aria-selected="false" tabindex="-1">기능</a><a class="tab" role="tab" id="tab-install" href="#install" aria-controls="panel-install" aria-selected="false" tabindex="-1">설치</a><a class="tab" role="tab" id="tab-releases" href="#releases" aria-controls="panel-releases" aria-selected="false" tabindex="-1">릴리즈 노트</a><a class="tab" role="tab" id="tab-faq" href="#faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">자주 묻는 질문</a></div></nav>
 </header>
@@ -32,7 +32,7 @@
         <a class="btn primary" href="#install">설치 파일 받기</a>
         <a class="btn" href="#features">기능 보기</a>
       </div>
-      <p class="hero-meta">최신 버전 v1.17.2. macOS와 Windows는 데스크톱 앱, Linux는 서버와 웹 UI로 씁니다.</p>
+      <p class="hero-meta">최신 버전 v1.18.0. macOS와 Windows는 데스크톱 앱, Linux는 서버와 웹 UI로 씁니다.</p>
     </div>
     <figure class="monitor">
       <a href="media/crewdeck-demo.mp4" class="monitor-link" aria-label="데모 영상(mp4) 크게 보기">
@@ -75,6 +75,7 @@
 <li><strong>줄 단위 의견</strong>: 바뀐 줄에 의견을 달아 그 세션에 한 번에 보냅니다.</li>
 <li><strong>AI 리뷰 초안</strong>: 고른 엔진(Claude/Codex)이 쓴 리뷰를 초안으로 가져와 고쳐 보냅니다. 엔진마다 리뷰 세션을 따로 둡니다.</li>
 <li><strong>관제실 안에서</strong>: 오른쪽 패널 「코드 리뷰」 탭, 「크게 보기 ↗」로 <code>#/review</code>.</li>
+<li><strong>파일 목록 + 한 파일 diff</strong>: 저장소를 고르면 「바뀐 파일」 목록(검색)과 고른 파일 하나의 diff로 나눠 봅니다. ↑/↓·j/k로 다음 파일, 쓰던 의견은 파일마다 남습니다.</li>
 <li><strong>여러 저장소</strong>: 작업 폴더 아래 git 저장소를 골라 diff를 봅니다. 원격 장비도 같습니다.</li>
 </ul></div></details><details class="fold"><summary>iPad·다른 기기</summary><div class="fold-body"><ul>
 <li><strong>짝 맺기</strong>: 6자리 1회용 코드로 기기를 등록합니다.</li>
@@ -92,9 +93,9 @@
 </section>
 
 <section class="panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install" hidden>
-  <h2 class="sec first">v1.17.2 설치 파일</h2>
+  <h2 class="sec first">v1.18.0 설치 파일</h2>
   <p class="note">설치 파일은 공증·코드 서명을 하지 않았습니다. 처음 열 때 경고가 나오면 아래 OS별 안내를 따르세요. 예전 버전은 <a href="#releases">릴리즈 노트</a>에서 버전마다 받습니다.</p>
-  
+  <p class="note">macOS용 v1.18.0 설치 파일은 아직 만들지 않아, 그 OS는 가장 최근에 만든 버전을 받습니다.</p>
   <ul class="rack dls"><li class="strip dl" data-os="mac">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>macOS</h3><p>Apple Silicon · 데스크톱 앱</p></div>
@@ -105,15 +106,15 @@
 </li><li class="strip dl" data-os="win">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Windows</h3><p>x64 · 데스크톱 앱</p></div>
-    <div class="dl-file"><code>crewdeck_1.17.2_x64.exe</code><span>v1.17.2 · 6.9 MB<span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x64.exe" hidden> · <span class="n"></span>회 받음</span></span></div>
-    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x64.exe">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x64.exe.sha256" title="SHA-256 546eb67638427a1b5bf707245c67d1de43e019200356aeb2944b7614780d8d0c">SHA-256</a></div>
+    <div class="dl-file"><code>crewdeck_1.18.0_x64.exe</code><span>v1.18.0 · 6.9 MB<span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x64.exe" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe.sha256" title="SHA-256 b362f7e5b8b417a354aaf57c36a6519607f68aa1fb913c35be8d8f06561dbf01">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li><li class="strip dl" data-os="linux">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Linux</h3><p>x86_64 · 서버 + 웹 UI</p></div>
-    <div class="dl-file"><code>crewdeck_1.17.2_x86_64.tar.gz</code><span>v1.17.2 · 7.7 MB<span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x86_64.tar.gz" hidden> · <span class="n"></span>회 받음</span></span></div>
-    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x86_64.tar.gz">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x86_64.tar.gz.sha256" title="SHA-256 54946b0b63d62c523ed50752e51da933c3a8c5bd13c250cef2e917c79154351b">SHA-256</a></div>
+    <div class="dl-file"><code>crewdeck_1.18.0_x86_64.tar.gz</code><span>v1.18.0 · 7.7 MB<span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x86_64.tar.gz" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz.sha256" title="SHA-256 3a0ba9d25149b0c420dce0b0b0d45be558c5792afdd93ff0011bde68019af44a">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li></ul>
@@ -153,16 +154,16 @@
 <li>Windows SmartScreen은 「추가 정보 › 실행」으로 엽니다.</li>
 </ul>
 <p>먼저 확인합니다(선택).</p>
-<pre><code class="language-bash">sha256sum -c crewdeck_1.17.2_x86_64.tar.gz.sha256      # macOS: shasum -a 256 -c …
+<pre><code class="language-bash">sha256sum -c crewdeck_1.18.0_x86_64.tar.gz.sha256      # macOS: shasum -a 256 -c …
 </code></pre>
-<pre><code class="language-powershell">Get-FileHash .\crewdeck_1.17.2_x64.exe -Algorithm SHA256    # .sha256 파일의 값과 비교
+<pre><code class="language-powershell">Get-FileHash .\crewdeck_1.18.0_x64.exe -Algorithm SHA256    # .sha256 파일의 값과 비교
 </code></pre></div>
   <div class="subtabs" role="tablist" aria-label="운영체제"><button class="subtab" role="tab" id="t-os-mac" aria-controls="os-mac" aria-selected="true" tabindex="0">macOS</button><button class="subtab" role="tab" id="t-os-win" aria-controls="os-win" aria-selected="false" tabindex="-1">Windows</button><button class="subtab" role="tab" id="t-os-linux" aria-controls="os-linux" aria-selected="false" tabindex="-1">Linux 서버</button></div>
   <div class="subpanel prose" id="os-mac" role="tabpanel" aria-labelledby="t-os-mac"><p>dmg를 열고 <code>Crewdeck Editor</code>를 Applications로 끌어 놓습니다. 데이터는 <code>~/.crewdeck</code>입니다.</p>
 <ul>
 <li>새 버전으로 바꿀 때는 앱을 끝내고(Cmd+Q) 예전 <code>.app</code>을 먼저 지운 뒤 복사합니다. 있는 bundle 위에 덮어쓰면 예전 파일이 남아 <code>codesign --verify --deep --strict</code>가 실패합니다.</li>
 </ul></div><div class="subpanel prose" id="os-win" role="tabpanel" aria-labelledby="t-os-win" hidden><p>파일을 실행합니다. 조용히 설치하려면 PowerShell에서:</p>
-<pre><code class="language-powershell">Start-Process .\crewdeck_1.17.2_x64.exe -ArgumentList '/S' -Wait
+<pre><code class="language-powershell">Start-Process .\crewdeck_1.18.0_x64.exe -ArgumentList '/S' -Wait
 </code></pre>
 <ul>
 <li>설치 위치는 <code>%LOCALAPPDATA%\Crewdeck Editor</code>(관리자 권한 불필요), 데이터는 <code>%LOCALAPPDATA%\Crewdeck</code>입니다.</li>
@@ -172,8 +173,8 @@
 </ul></div><div class="subpanel prose" id="os-linux" role="tabpanel" aria-labelledby="t-os-linux" hidden><p>Linux는 데스크톱 앱이 아니라 서버입니다. <code>crewdeck-server</code> 하나가 웹 UI와 daemon을 함께 서비스하고, 내 PC의 브라우저로 접속합니다. 서버에는 Rust·cargo·Node가 없어도 됩니다. <strong>일반 계정에서</strong> 설치·실행합니다(root로는 시작을 거부합니다: <code>refusing to run as root</code>).</p>
 <h3>1. 풀기</h3>
 <pre><code class="language-bash">mkdir -p ~/.local/share/crewdeck-server
-tar -xzf crewdeck_1.17.2_x86_64.tar.gz -C ~/.local/share/crewdeck-server
-ldd ~/.local/share/crewdeck-server/crewdeck-server-1.17.2/bin/crewdeck-server | grep 'not found' || echo OK
+tar -xzf crewdeck_1.18.0_x86_64.tar.gz -C ~/.local/share/crewdeck-server
+ldd ~/.local/share/crewdeck-server/crewdeck-server-1.18.0/bin/crewdeck-server | grep 'not found' || echo OK
 </code></pre>
 <p><code>OK</code>가 나오면 이 서버에서 실행할 수 있습니다(glibc 2.28 이상: RHEL·Rocky·Alma 8, 9 등).</p>
 <ul>
@@ -181,7 +182,7 @@ ldd ~/.local/share/crewdeck-server/crewdeck-server-1.17.2/bin/crewdeck-server | 
 <li>엔진도 이 서버에 있어야 합니다(쓰는 것만): <code>claude --version</code>, <code>codex --version</code>. 없으면 <code>npm config set prefix ~/.local &amp;&amp; npm install -g @anthropic-ai/claude-code @openai/codex</code>.</li>
 </ul>
 <h3>2-A. 바로 실행 (가장 간단)</h3>
-<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.17.2
+<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.18.0
 CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/proj-a ./bin/crewdeck-server
 </code></pre>
 <table>
@@ -213,7 +214,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li>데이터는 <code>~/.crewdeck</code>에 쌓이고, 새 버전으로 실행해도 이어집니다.</li>
 </ul>
 <h3>2-B. 서비스로 등록 (로그아웃·재부팅해도 계속)</h3>
-<pre><code class="language-bash">ln -sfn crewdeck-server-1.17.2 ~/.local/share/crewdeck-server/current
+<pre><code class="language-bash">ln -sfn crewdeck-server-1.18.0 ~/.local/share/crewdeck-server/current
 ~/.local/share/crewdeck-server/current/server/install-linux.sh --port 7341 --workspaces &quot;$HOME/work/proj-a:$HOME/work/proj-b&quot;
 loginctl enable-linger &quot;$USER&quot;                           # 한 번
 journalctl --user -u crewdeck-server | grep 'pair a browser' | tail -1     # 연결 코드
@@ -242,7 +243,7 @@ journalctl --user -u crewdeck-server | grep 'pair a browser' | tail -1     # 연
 </ul>
 <h3>3-B. 사내망 IP로 바로 접속 (0.0.0.0 bind)</h3>
 <p>SSH 터널 없이 <code>http://&lt;서버 IP&gt;:7341</code>로 접속하려면 서버를 모든 주소(<code>0.0.0.0</code>)나 사내 IP로 엽니다. 기본으로는 막혀 있어서(시작 거부, exit 78) 두 가지를 더 줍니다.</p>
-<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.17.2
+<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.18.0
 CREWDECK_HOST=0.0.0.0 CREWDECK_ALLOW_PUBLIC_BIND=1 \
 CREWDECK_ORIGINS=http://&lt;서버 IP&gt;:7341,http://&lt;서버 이름&gt;:7341 \
 CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/proj-a \
@@ -321,15 +322,98 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
   <div class="rel-head">
     <h2 class="sec first">릴리즈 노트</h2>
     <div class="filters" role="group" aria-label="종류로 거르기">
-      <button class="chip" aria-pressed="true" data-f="all">전체 67</button>
-      <button class="chip" aria-pressed="false" data-f="minor">새 기능 17</button>
+      <button class="chip" aria-pressed="true" data-f="all">전체 68</button>
+      <button class="chip" aria-pressed="false" data-f="minor">새 기능 18</button>
       <button class="chip" aria-pressed="false" data-f="patch">버그 수정 49</button>
       <button class="chip" aria-pressed="false" data-f="major">큰 변경 1</button>
     </div>
   </div>
   <p class="note">버전을 누르면 그 자리에서 릴리즈 노트가 펼쳐집니다. 바뀐 것, 올릴 때 할 일, 그 버전의 설치 파일이 들어 있습니다. 「받음」은 GitHub이 센 설치 파일 다운로드 횟수로, 같은 사람이 여러 번 받거나 자동으로 받아 간 것도 들어갑니다.</p>
-  <ul class="rack rels"><li class="strip rel k-patch" data-kind="patch">
-  <details class="rel-fold" id="v1.17.2" open>
+  <ul class="rack rels"><li class="strip rel k-minor" data-kind="minor">
+  <details class="rel-fold" id="v1.18.0" open>
+    <summary class="strip-body rel-body">
+      <span class="rel-v">v1.18.0</span>
+      <span class="rel-meta"><span class="rel-kind">새 기능</span><time>2026-12-18</time><span class="rel-dl" data-v="v1.18.0" hidden><span class="n"></span>회 받음</span></span>
+      <ul class="rel-glance"><li>앱 안 업데이트</li><li>코드 리뷰를 파일 하나씩</li><li>팀 탭에서 만든 역할이 Claude 팀원으로 실제로 뜹니다</li></ul>
+      <span class="rel-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="rel-note">
+      <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>앱 안 업데이트:</strong> 데스크톱 앱이 시작 30초 뒤와 6시간마다 새 버전을 확인해 트레이에 「업데이트 설치 (vX)…」로 알립니다. 누를 때만 받아서 서명을 확인하고 설치한 뒤 다시 시작합니다.</li>
+<li><strong>코드 리뷰를 파일 하나씩:</strong> 「바뀐 파일」 목록에서 고른 파일 하나의 diff만 오른쪽에 보입니다. 모든 파일의 diff가 줄줄이 펼쳐지지 않습니다.</li>
+<li><strong>팀 탭에서 만든 역할이 Claude 팀원으로 실제로 뜹니다:</strong> 「agent type not found」나 general-purpose로 끝나던 것을 고쳤습니다.</li>
+<li><strong>Codex 세션에 팀을 고르면 미리 알려 줍니다:</strong> 팀원이 생기지 않는데 조용히 보내지던 것을 막습니다.</li>
+<li><strong>작업자의 모델을 고를 수 있습니다:</strong> <code>start_agent</code>에 <code>model</code> 인자가 생겼습니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>앱 안 업데이트 (#267)</strong></li>
+<li>공개 사이트의 <code>latest.json</code>을 확인해, 새 버전이 있으면 트레이 항목이 「업데이트 설치 (vX)…」로 바뀝니다. 창이나 알림을 띄우지 않고, 설치는 누를 때만 합니다.</li>
+<li>누르면 바뀐 점을 보여 주고, 「설치하고 다시 시작」을 누르면 받기 → 서명(minisign) 확인 → daemon 닫기 → 설치 → 다시 시작 순서로 진행합니다.</li>
+<li>트레이 「업데이트 확인…」·설정 › 연결 「지금 확인」으로 바로 확인합니다. 확인하지 못하면 이유와 「직접 받는 방법」을 보여 줍니다.</li>
+<li>트레이 「업데이트 자동 확인」·설정 › 연결 스위치로 자동 확인을 끕니다(기본 켜짐).</li>
+<li>Linux 데스크톱 앱은 AppImage로 실행할 때만 앱 안 업데이트가 됩니다.</li>
+<li><strong>작업자 모델 고르기 (#266):</strong> 메인 에이전트가 <code>start_agent</code>로 작업자를 띄울 때 <code>model</code>(Claude 별칭·전체 이름, Codex 모델 이름)을 줄 수 있습니다. 빼면 지금처럼 엔진 기본입니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>코드 리뷰 (#265)</strong></li>
+<li>저장소를 고르면(하나면 처음부터) 가운데 「바뀐 파일」 목록(「파일 찾기」 검색)과 오른쪽 <strong>고른 파일 하나의 diff</strong>로 나뉩니다. diff 머리의 ↑/↓나 j/k로 이전·다음 파일로 갑니다. 저장소마다 고른 파일을 기억합니다.</li>
+<li>좁은 화면과 관제실 패널은 목록 → 파일 → 「← 목록」 순서로 봅니다.</li>
+<li>쓰던 의견은 다른 파일로 옮기거나 화면을 떠나도 파일마다 남습니다. 목록에 「작성 중」이 붙고, 돌아오면 같은 줄에 다시 열립니다. 그 줄이 사라지면 「위치를 잃은 의견」에 「작성 중」 카드로 남습니다.</li>
+<li><strong>설정 › 에이전트 지시 「작업자·팀 한도」 설명 (#264):</strong> 작업자(메인이 <code>start_agent</code>로 띄우는 별도 세션)와 팀원(메인 세션 안의 서브에이전트)의 차이를 앞에 적었습니다. 한도 이름 옆 「?」를 누르면 그 한도가 무엇을 막는지와 예를 보여 줍니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>팀 탭에서 만든 역할 (#266):</strong> 만든 역할이 Claude에 subagent로 등록되지 않아, 팀·팀원 요청이 「agent type not found」나 general-purpose로 끝나고 역할의 「하는 일」이 쓰이지 않았습니다. 이제 Claude를 띄울 때마다 만든 역할을 <code>--agents</code>로 넘깁니다. 역할을 바꾸면 쉬는 Claude 세션은 다음 메시지 때 대화를 이어서 다시 시작해 새 역할 목록을 받습니다. <code>~/.claude/agents</code>에는 쓰지 않습니다.</li>
+<li><strong>Codex 세션의 팀 (#266):</strong> 입력창에서 팀을 고른 채 Codex나 「둘 다」를 고르면 경고와 「Claude로 바꾸기」·「혼자로」를 보이고 새 세션을 띄우지 않습니다. 관제실의 맡기기·다시 띄우기·팀원 추가도 같은 이유로 거절합니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. <code>desktop.json</code>에 <code>autoUpdateCheck</code>, 데이터 폴더에 <code>menus/claude-agents.json</code>이 생길 수 있고, 예전 파일은 그대로 읽힙니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong>v1.17.2까지의 앱은 이 버전을 한 번 직접 설치해야 합니다.</strong> 그 다음 버전부터 앱 안에서 올라갑니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.18.0_arm64.dmg</code></td>
+<td>아직 build하지 않음 (Mac에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.18.0_x64.exe</code></td>
+<td>Windows에서 <code>tools/release.sh</code> (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.18.0_x86_64.tar.gz</code></td>
+<td>Windows에서 <code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>Windows·Linux의 앱 안 업데이트 파일:</strong> 이번 Windows·Linux 파일은 updater 서명 키 없이 build해 update용 <code>.sig</code>가 없습니다. 그래서 공개 <code>latest.json</code>에 Windows·Linux가 들어가지 않고, 이 두 OS에서는 「이 OS용 파일이 아직 없음」으로 나옵니다. 키가 있는 장비에서 다시 build해 올리면 바로 뜹니다. 설치 파일 자체는 그대로 씁니다.</li>
+<li><strong>확인하지 못한 것:</strong> 실제 설치된 앱에서 이전 버전 → 새 버전으로 앱 안 업데이트가 끝까지 되는 모습(다음 버전부터 확인 가능), 실제 Claude 세션에서 만든 역할이 팀원으로 뜨는 모습. 가짜 엔진과 시험용 update endpoint로 확인했습니다.</li>
+</ul></div>
+      <aside class="rel-files"><h3>v1.18.0 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz">crewdeck_1.18.0_x86_64.tar.gz</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe">crewdeck_1.18.0_x64.exe</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="releases/v1.18.0.html">이 노트만 따로 보기</a></p></aside>
+    </div>
+  </details>
+</li><li class="strip rel k-patch" data-kind="patch">
+  <details class="rel-fold" id="v1.17.2">
     <summary class="strip-body rel-body">
       <span class="rel-v">v1.17.2</span>
       <span class="rel-meta"><span class="rel-kind">버그 수정</span><time>2026-12-17</time><span class="rel-dl" data-v="v1.17.2"><span class="n">2</span>회 받음</span></span>
@@ -400,7 +484,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li><strong>새 기능이 들어간 PATCH:</strong> 이 버전은 소유자 결정으로 v1.17.2로 냅니다(새 기능은 보통 MINOR).</li>
 <li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
 </ul></div>
-      <aside class="rel-files"><h3>v1.17.2 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x86_64.tar.gz">crewdeck_1.17.2_x86_64.tar.gz</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_arm64.dmg">crewdeck_1.17.2_arm64.dmg</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_arm64.dmg"><span class="n">2</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x64.exe">crewdeck_1.17.2_x64.exe</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="releases/v1.17.2.html">이 노트만 따로 보기</a></p></aside>
+      <aside class="rel-files"><h3>v1.17.2 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x86_64.tar.gz">crewdeck_1.17.2_x86_64.tar.gz</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x86_64.tar.gz"><span class="n">0</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_arm64.dmg">crewdeck_1.17.2_arm64.dmg</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_arm64.dmg"><span class="n">2</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x64.exe">crewdeck_1.17.2_x64.exe</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x64.exe"><span class="n">0</span>회 받음</span></li></ul><p><a href="releases/v1.17.2.html">이 노트만 따로 보기</a></p></aside>
     </div>
   </details>
 </li><li class="strip rel k-patch" data-kind="patch">
