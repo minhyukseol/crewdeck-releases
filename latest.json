@@ -1,11 +1,11 @@
 {
-  "version": "1.18.1",
-  "notes": "• Windows 앱 안 업데이트를 위한 정리 버전입니다: Windows 설치 파일을 Windows 전용 updater 키로 서명합니다. 기능은 v1.18.0과 같습니다.\n• v1.18.0을 처음 올렸던 Windows 파일로 설치했다면, 이 버전을 한 번 직접 설치해 주세요. 그 뒤로는 앱 안에서 올라갑니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.18.1.html",
+  "version": "1.18.2",
+  "notes": "• 그래프 캐릭터가 하는 일에 따라 움직입니다: 타이핑·문서 훑기·톱니·돋보기·종이비행기, 대기 중엔 졸고, 결정을 기다리면 손을 들고, 끝나면 만세. 몸 색은 역할 색 그대로라 팀 구분이 그대로입니다.\n• 캐릭터 숨기기: 그래프 툴바 「캐릭터」로 끄면 카드가 작아지고, 역할은 왼쪽 색 띠, 상태는 기호와 글자로 보입니다.\n• 백그라운드 스크립트가 그래프에 보입니다: 에이전트가 백그라운드로 돌린 스크립트가 끝날 때까지 「백그라운드 스크립트」 카드로 남아, 「다음 지시 대기」만 보고 끝난 줄 아는 일이 없습니다.\n• 사용량 ↻: 메시지를 보내지 않아도 상단 사용량을 바로 다시 읽습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.18.2.html",
   "pub_date": "2026-12-18T00:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXemdnQ211U3pUWEJlUlVzaW9vSHA2R3ArYmJRRmZTQ0UxRmtiRjJSN3dWeHBrVmRWa3dpRXRORTlvN1g4YzZrV2lBdkxML2x3VkNDaHU1NXBIeXR3NEFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTU3MjY2CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMTguMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xOC4xCmd6UGZzV2Fzb3V2ZU1tUVJwVnpJRFJ3c0RuZE9qeDM0T0dkeVlxWDdWckJHeVZpdS9mRzUzYWdJcDVHaERvbjdvMVdWaVM1TnVxTlFWT0xFTjRwa0NnPT0K",
-      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.1/crewdeck_1.18.1_x64.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXem9HLytTaURPa1VVVTQ5bUJXK1dwbTdwaXJtQW5XMkRJcEdwb1N6eHpWekVWM1lyNStiNXpUMUVyWUwrcUxBY1dEOVhDK2RKK25BWjBZWW5jd3dyU1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTYyNjQ4CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMTguMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xOC4yCjhsajdDN1BTYzVYSXhtVEZpMDFjRzJ5ejBtK2grWmpiRDNnalVLMmV2VmdHZFlwZmZMdW12Sks5bkZFQ1NLVWQrczZGUHVqN1BJYWJ3ZTlGeDNVTUFRPT0K",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.2/crewdeck_1.18.2_x64.exe"
     }
   }
 }
