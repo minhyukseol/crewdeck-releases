@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.18.1 — 릴리즈 노트</title>
+<meta name="description" content="Windows 앱 안 업데이트를 위한 정리 버전입니다 / v1.18.0을 처음 올렸던 Windows 파일로 설치했다면, 이 버전을 한 번 직접 설치해 주세요.">
+<meta property="og:title" content="Crewdeck Editor v1.18.1 — 릴리즈 노트">
+<meta property="og:description" content="Windows 앱 안 업데이트를 위한 정리 버전입니다 / v1.18.0을 처음 올렸던 Windows 파일로 설치했다면, 이 버전을 한 번 직접 설치해 주세요.">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.18.1 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.18.1</h1><p><span class="rel-kind">버그 수정</span> <time>2026-12-18</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.1/crewdeck_1.18.1_x86_64.tar.gz">crewdeck_1.18.1_x86_64.tar.gz</a><span class="dl-n" data-v="v1.18.1" data-a="crewdeck_1.18.1_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.1/crewdeck_1.18.1_x64.exe">crewdeck_1.18.1_x64.exe</a><span class="dl-n" data-v="v1.18.1" data-a="crewdeck_1.18.1_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.18.1">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>Windows 앱 안 업데이트를 위한 정리 버전입니다:</strong> Windows 설치 파일을 Windows 전용 updater 키로 서명합니다. 기능은 v1.18.0과 같습니다.</li>
+<li><strong>v1.18.0을 처음 올렸던 Windows 파일로 설치했다면, 이 버전을 한 번 직접 설치해 주세요.</strong> 그 뒤로는 앱 안에서 올라갑니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>앱 안 업데이트 서명 (#269):</strong> Windows는 Windows PC에서 따로 만든 updater 키로 서명합니다. 앱에는 그 공개키가 들어 있고(<code>tauri.windows.conf.json</code>), macOS는 지금 키 그대로입니다. Mac에서는 Windows 설치 파일을 만들 수 없어, 개인키를 장비 사이에 옮기지 않으려는 것입니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong>Windows:</strong> v1.17.2 이하, 또는 처음 올린 v1.18.0 Windows 파일(sha256 <code>b362f7e5…</code>)로 설치했다면 이 버전을 직접 설치합니다. 다시 올린 v1.18.0 Windows 파일(<code>c3ede40c…</code>)로 설치했다면 앱 안 「업데이트 설치 (v1.18.1)…」로 올라갑니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.18.1_arm64.dmg</code></td>
+<td>아직 build하지 않음 (Mac에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.18.1_x64.exe</code> (+ <code>.sig</code>)</td>
+<td>Windows에서 <code>tools/release.sh</code>, Windows 키로 서명 (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.18.1_x86_64.tar.gz</code></td>
+<td>Windows에서 <code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다. 새 버전은 풀고 <code>current</code> 링크를 바꾼 뒤 다시 시작합니다(INSTALL 5절).</li>
+<li><strong>macOS:</strong> 이 버전의 dmg는 아직 없습니다. Mac에서 기존 updater 키로 build·publish하면 <code>latest.json</code>에 macOS가 더해집니다.</li>
+<li><strong>확인하지 못한 것:</strong> 설치된 v1.18.0 Windows 앱에서 v1.18.1로 앱 안 업데이트가 끝까지 되는 모습(올린 뒤 설치된 앱에서 확인).</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.18.0.html">이전 버전 v1.18.0</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
