@@ -59,6 +59,88 @@
 <li><strong>카드 크기</strong>: 툴바의 「카드 − 100% +」로 80–160%.</li>
 <li><strong>바깥 세션</strong>: 터미널·Claude Desktop·Codex에서 시작한 세션을 가져와 같은 그래프로 봅니다.</li>
 <li><strong>패널 너비</strong>: 사이드바·오른쪽 패널을 끌어 원하는 만큼 넓힙니다(두 번 누르면 기본 너비).</li>
+</ul></div></details><details class="fold"><summary>에이전트 캐릭터 동작</summary><div class="fold-body"><p>관제실·팀 화면의 캐릭터는 몸 색이 역할 색(구현, 탐색, 설계 …)이고, 동작이 지금 상태를 보여 줍니다. 작업 중일 때는 지금 쓰는 도구에 따라 동작이 바뀝니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">동작</th>
+<th>이름</th>
+<th>언제</th>
+<th style="text-align: center;">캐릭터를 숨겼을 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/type.gif" alt="타이핑" width="84" height="70"></td>
+<td><strong>타이핑</strong></td>
+<td>작업 중 · 파일을 고치거나 쓸 때 (Edit · Write)</td>
+<td style="text-align: center;"><code>✎</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/read.gif" alt="문서 훑기" width="84" height="70"></td>
+<td><strong>문서 훑기</strong></td>
+<td>작업 중 · 파일을 읽거나 찾을 때 (Read · Grep · Glob)</td>
+<td style="text-align: center;"><code>≡</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/gear.gif" alt="톱니" width="84" height="70"></td>
+<td><strong>톱니</strong></td>
+<td>작업 중 · 명령을 실행할 때 (Bash · PowerShell, 원격 ssh 포함)</td>
+<td style="text-align: center;"><code>⚙</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/search.gif" alt="돋보기" width="84" height="70"></td>
+<td><strong>돋보기</strong></td>
+<td>작업 중 · 웹을 찾거나 읽을 때 (WebSearch · WebFetch)</td>
+<td style="text-align: center;"><code>⌕</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/plane.gif" alt="종이비행기" width="84" height="70"></td>
+<td><strong>종이비행기</strong></td>
+<td>작업 중 · 다른 에이전트에게 일을 맡길 때 (Agent · Task)</td>
+<td style="text-align: center;"><code>➚</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/think.gif" alt="생각 중" width="84" height="70"></td>
+<td><strong>생각 중</strong></td>
+<td>작업 중 · 그 밖의 도구를 쓰거나 생각할 때</td>
+<td style="text-align: center;"><code>…</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/doze.gif" alt="졸기" width="84" height="70"></td>
+<td><strong>졸기</strong></td>
+<td>다음 지시 대기 · 턴을 마치고 메시지를 기다릴 때</td>
+<td style="text-align: center;"><code>z</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/ask.gif" alt="손 들기" width="84" height="70"></td>
+<td><strong>손 들기</strong></td>
+<td>결정 대기 · 실행 허락이나 질문의 답을 기다릴 때 (「당신 차례」)</td>
+<td style="text-align: center;"><code>?</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/cheer.gif" alt="만세" width="84" height="70"></td>
+<td><strong>만세</strong></td>
+<td>끝남 · 맡은 일을 마쳤을 때 (두 번 뛰고 멈춤)</td>
+<td style="text-align: center;"><code>✓</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/smoke.gif" alt="연기" width="84" height="70"></td>
+<td><strong>연기</strong></td>
+<td>실패 · 오류로 끝났을 때</td>
+<td style="text-align: center;"><code>✕</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img src="media/sprites/new.gif" alt="방금 생김" width="84" height="70"></td>
+<td><strong>방금 생김</strong></td>
+<td>막 생겨서 아직 도구를 부르지 않았을 때</td>
+<td style="text-align: center;"><code>•</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>그래프 툴바 「캐릭터」로 캐릭터를 숨기면 카드가 작아지고, 역할은 왼쪽 색 띠, 상태는 위 표의 기호와 글자로 보입니다.</li>
+<li>「움직임 줄이기」를 켜면 각 동작의 멈춘 자세로 보입니다.</li>
 </ul></div></details><details class="fold"><summary>대화와 입력창</summary><div class="fold-body"><ul>
 <li><strong>승인·질문</strong>: 실행 허가, 가드 차단, 선택지 질문이 대화 안에 버튼으로 나옵니다.</li>
 <li><strong>권한 모드</strong>: 계획만(plan) 모드 포함. 계획 승인 뒤 실행으로 넘어갑니다.</li>
@@ -99,7 +181,7 @@
   <ul class="rack dls"><li class="strip dl" data-os="mac">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>macOS</h3><p>Apple Silicon · 데스크톱 앱</p></div>
-    <div class="dl-file"><code>crewdeck_1.19.0_arm64.dmg</code><span>v1.19.0 · 9.0 MB<span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_arm64.dmg" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-file"><code>crewdeck_1.19.0_arm64.dmg</code><span>v1.19.0 · 9.0 MB<span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_arm64.dmg"> · <span class="n">0</span>회 받음</span></span></div>
     <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_arm64.dmg">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_arm64.dmg.sha256" title="SHA-256 b176e60edc80b659f2d21e1f8f10538324e0f9e8a3ae2197bc76f01e6d9d7dda">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
@@ -400,7 +482,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li><strong>그래프 선:</strong> 두 번째 열 이후로 가는 선은 첫 열 카드 뒤로 지나가 길어집니다.</li>
 <li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다.</li>
 </ul></div>
-      <aside class="rel-files"><h3>v1.19.0 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_x86_64.tar.gz">crewdeck_1.19.0_x86_64.tar.gz</a><span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_x86_64.tar.gz"><span class="n">1</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_arm64.dmg">crewdeck_1.19.0_arm64.dmg</a><span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_arm64.dmg" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_x64.exe">crewdeck_1.19.0_x64.exe</a><span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_x64.exe"><span class="n">2</span>회 받음</span></li></ul><p><a href="releases/v1.19.0.html">이 노트만 따로 보기</a></p></aside>
+      <aside class="rel-files"><h3>v1.19.0 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_x86_64.tar.gz">crewdeck_1.19.0_x86_64.tar.gz</a><span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_x86_64.tar.gz"><span class="n">1</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_arm64.dmg">crewdeck_1.19.0_arm64.dmg</a><span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_arm64.dmg"><span class="n">0</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_x64.exe">crewdeck_1.19.0_x64.exe</a><span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_x64.exe"><span class="n">2</span>회 받음</span></li></ul><p><a href="releases/v1.19.0.html">이 노트만 따로 보기</a></p></aside>
     </div>
   </details>
 </li><li class="strip rel k-patch" data-kind="patch">
