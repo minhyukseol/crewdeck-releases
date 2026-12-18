@@ -1,0 +1,11 @@
+{
+  "version": "1.18.0",
+  "notes": "• 앱 안 업데이트: 데스크톱 앱이 시작 30초 뒤와 6시간마다 새 버전을 확인해 트레이에 「업데이트 설치 (vX)…」로 알립니다. 누를 때만 받아서 서명을 확인하고 설치한 뒤 다시 시작합니다.\n• 코드 리뷰를 파일 하나씩: 「바뀐 파일」 목록에서 고른 파일 하나의 diff만 오른쪽에 보입니다. 모든 파일의 diff가 줄줄이 펼쳐지지 않습니다.\n• 팀 탭에서 만든 역할이 Claude 팀원으로 실제로 뜹니다: 「agent type not found」나 general-purpose로 끝나던 것을 고쳤습니다.\n• Codex 세션에 팀을 고르면 미리 알려 줍니다: 팀원이 생기지 않는데 조용히 보내지던 것을 막습니다.\n• 작업자의 모델을 고를 수 있습니다: start_agent에 model 인자가 생겼습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.18.0.html",
+  "pub_date": "2026-12-18T00:00:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXemp1YUcxQTliOVdMd0UycW9ObGhORGF1ckJ4NklQLzZ3UWJSc0Y4QWFOYzFVeHhwdTg1VDJFMndKZ0hOL0NPeEdRMFlDc3d3aCs5MGpWTXoxTUExNndjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTU1MDExCWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMTguMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xOC4wCitScThFYy80U2gyQjl1dDFpRGFKLzlkVDBhaCtIN0ZvSXNHMm9zMXoxbFltY0N4WWpQbFdiM2l1R3pueGFGREVlWVByUDU0R2JsbjM1OEp5azlhRUF3PT0K",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe"
+    }
+  }
+}

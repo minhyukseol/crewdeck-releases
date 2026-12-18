@@ -106,14 +106,14 @@
 </li><li class="strip dl" data-os="win">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Windows</h3><p>x64 · 데스크톱 앱</p></div>
-    <div class="dl-file"><code>crewdeck_1.18.0_x64.exe</code><span>v1.18.0 · 6.9 MB<span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x64.exe" hidden> · <span class="n"></span>회 받음</span></span></div>
-    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe.sha256" title="SHA-256 b362f7e5b8b417a354aaf57c36a6519607f68aa1fb913c35be8d8f06561dbf01">SHA-256</a></div>
+    <div class="dl-file"><code>crewdeck_1.18.0_x64.exe</code><span>v1.18.0 · 6.9 MB<span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x64.exe"> · <span class="n">0</span>회 받음</span></span></div>
+    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe.sha256" title="SHA-256 c3ede40c6a2b94d7b82d46ffa3f48004347d97fb1afe99b42ea960e5e966cd65">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li><li class="strip dl" data-os="linux">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>Linux</h3><p>x86_64 · 서버 + 웹 UI</p></div>
-    <div class="dl-file"><code>crewdeck_1.18.0_x86_64.tar.gz</code><span>v1.18.0 · 7.7 MB<span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x86_64.tar.gz" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-file"><code>crewdeck_1.18.0_x86_64.tar.gz</code><span>v1.18.0 · 7.7 MB<span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x86_64.tar.gz"> · <span class="n">1</span>회 받음</span></span></div>
     <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz.sha256" title="SHA-256 3a0ba9d25149b0c420dce0b0b0d45be558c5792afdd93ff0011bde68019af44a">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
@@ -333,7 +333,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
   <details class="rel-fold" id="v1.18.0" open>
     <summary class="strip-body rel-body">
       <span class="rel-v">v1.18.0</span>
-      <span class="rel-meta"><span class="rel-kind">새 기능</span><time>2026-12-18</time><span class="rel-dl" data-v="v1.18.0" hidden><span class="n"></span>회 받음</span></span>
+      <span class="rel-meta"><span class="rel-kind">새 기능</span><time>2026-12-18</time><span class="rel-dl" data-v="v1.18.0"><span class="n">1</span>회 받음</span></span>
       <ul class="rel-glance"><li>앱 안 업데이트</li><li>코드 리뷰를 파일 하나씩</li><li>팀 탭에서 만든 역할이 Claude 팀원으로 실제로 뜹니다</li></ul>
       <span class="rel-toggle" aria-hidden="true"></span>
     </summary>
@@ -406,17 +406,19 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
 <h2>알려진 문제</h2>
 <ul>
-<li><strong>Windows·Linux의 앱 안 업데이트 파일:</strong> 이번 Windows·Linux 파일은 updater 서명 키 없이 build해 update용 <code>.sig</code>가 없습니다. 그래서 공개 <code>latest.json</code>에 Windows·Linux가 들어가지 않고, 이 두 OS에서는 「이 OS용 파일이 아직 없음」으로 나옵니다. 키가 있는 장비에서 다시 build해 올리면 바로 뜹니다. 설치 파일 자체는 그대로 씁니다.</li>
+<li><strong>Windows 설치 파일을 한 번 바꿔 올렸습니다 (2026-12-18):</strong> Windows는 이제 따로 만든 updater 키로 서명합니다(#269). 처음 올린 v1.18.0 Windows 파일(sha256 <code>b362f7e5…</code>)로 설치했다면, 지금 파일(sha256 <code>c3ede40c…</code>, <code>.sig</code> 포함)로 한 번 더 설치해야 다음 버전부터 앱 안에서 올라갑니다.</li>
+<li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다. 새 버전은 지금처럼 풀고 <code>current</code> 링크를 바꾼 뒤 다시 시작합니다(INSTALL 5절).</li>
+<li><strong>macOS:</strong> 이 버전의 dmg는 아직 없습니다. Mac에서 기존 updater 키로 build하면 <code>latest.json</code>에 macOS가 더해집니다.</li>
 <li><strong>확인하지 못한 것:</strong> 실제 설치된 앱에서 이전 버전 → 새 버전으로 앱 안 업데이트가 끝까지 되는 모습(다음 버전부터 확인 가능), 실제 Claude 세션에서 만든 역할이 팀원으로 뜨는 모습. 가짜 엔진과 시험용 update endpoint로 확인했습니다.</li>
 </ul></div>
-      <aside class="rel-files"><h3>v1.18.0 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz">crewdeck_1.18.0_x86_64.tar.gz</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe">crewdeck_1.18.0_x64.exe</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="releases/v1.18.0.html">이 노트만 따로 보기</a></p></aside>
+      <aside class="rel-files"><h3>v1.18.0 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x86_64.tar.gz">crewdeck_1.18.0_x86_64.tar.gz</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x86_64.tar.gz"><span class="n">1</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.18.0/crewdeck_1.18.0_x64.exe">crewdeck_1.18.0_x64.exe</a><span class="dl-n" data-v="v1.18.0" data-a="crewdeck_1.18.0_x64.exe"><span class="n">0</span>회 받음</span></li></ul><p><a href="releases/v1.18.0.html">이 노트만 따로 보기</a></p></aside>
     </div>
   </details>
 </li><li class="strip rel k-patch" data-kind="patch">
   <details class="rel-fold" id="v1.17.2">
     <summary class="strip-body rel-body">
       <span class="rel-v">v1.17.2</span>
-      <span class="rel-meta"><span class="rel-kind">버그 수정</span><time>2026-12-17</time><span class="rel-dl" data-v="v1.17.2"><span class="n">2</span>회 받음</span></span>
+      <span class="rel-meta"><span class="rel-kind">버그 수정</span><time>2026-12-17</time><span class="rel-dl" data-v="v1.17.2"><span class="n">4</span>회 받음</span></span>
       <ul class="rel-glance"><li>작업자·팀 한도를 설정에서 정합니다</li><li>원격 장비에서도 🌿 새 worktree</li><li>오케스트레이션 skill 안내가 알기 쉬워졌습니다</li></ul>
       <span class="rel-toggle" aria-hidden="true"></span>
     </summary>
@@ -484,7 +486,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li><strong>새 기능이 들어간 PATCH:</strong> 이 버전은 소유자 결정으로 v1.17.2로 냅니다(새 기능은 보통 MINOR).</li>
 <li><strong>자동 업데이트:</strong> GitHub Release에 updater용 <code>latest.json</code>이 없고 저장소가 private이라, 앱의 자동 업데이트는 동작하지 않습니다. 새 설치 파일로 설치하세요.</li>
 </ul></div>
-      <aside class="rel-files"><h3>v1.17.2 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x86_64.tar.gz">crewdeck_1.17.2_x86_64.tar.gz</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x86_64.tar.gz"><span class="n">0</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_arm64.dmg">crewdeck_1.17.2_arm64.dmg</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_arm64.dmg"><span class="n">2</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x64.exe">crewdeck_1.17.2_x64.exe</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x64.exe"><span class="n">0</span>회 받음</span></li></ul><p><a href="releases/v1.17.2.html">이 노트만 따로 보기</a></p></aside>
+      <aside class="rel-files"><h3>v1.17.2 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x86_64.tar.gz">crewdeck_1.17.2_x86_64.tar.gz</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x86_64.tar.gz"><span class="n">1</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_arm64.dmg">crewdeck_1.17.2_arm64.dmg</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_arm64.dmg"><span class="n">2</span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.17.2/crewdeck_1.17.2_x64.exe">crewdeck_1.17.2_x64.exe</a><span class="dl-n" data-v="v1.17.2" data-a="crewdeck_1.17.2_x64.exe"><span class="n">1</span>회 받음</span></li></ul><p><a href="releases/v1.17.2.html">이 노트만 따로 보기</a></p></aside>
     </div>
   </details>
 </li><li class="strip rel k-patch" data-kind="patch">
