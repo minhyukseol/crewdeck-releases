@@ -3,6 +3,10 @@
   "notes": "• 서브에이전트가 많아도 그래프가 세로로만 길어지지 않습니다: 화면 비율에 맞춰 여러 열로 나뉘고, 동작 중인 것이 먼저, 끝난 것이 뒤에 옵니다.\n• 백그라운드 스크립트가 무엇을 하는지 보입니다: 카드에 설명과 출력 마지막 줄, 「자세히」에 상태(exit code)·명령·출력이 나옵니다.\n• 「자세히」에 시간: 노드마다 시작 시각과 걸린 시간(「13:21 시작 · 3분째」).\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.19.0.html",
   "pub_date": "2026-12-18T00:00:00Z",
   "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUanlqWmpsczBFcVc3RG9SNU50NSt5dGhLKzFzQ3p1YnNsY0lpa2hhQnJKWEphbWs2L2RoeExtU2lsTFc4aC9TT21KcVFWU3B5RldEMmt3cFpIaUhzRWVTUitCMmpXeHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTc2NTUyCWZpbGU6Q3Jld2RlY2sgRWRpdG9yLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjE5LjAKRW03OVE1bHNzakVDbWZwV1FybDdKdEJRM2lQNWwxdUpZUFUwdExiVFdoNHhoQ0JoUnFJc2FtQlZIL1cxRmVjTSt3K092M1A0UHVOUWpzYUg1K0s2RGc9PQo=",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_arm64.app.tar.gz"
+    },
     "windows-x86_64": {
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXenJPSEQrODRqSkxnbTc4MFlKZUFHWGJQaHBHOUVwOVpualk2NmRvUjFaR3Z2NXd1Z3NUb0FlUkRoQzZDeVB1Qlpxa0Z5RGhFU08rS2lrOEdHTkVNRFFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NTczMjk0CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMTkuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xOS4wCm5KaExMOGU4QTE3cmZtblh0bXVobXV5R0ViS3FXamVDNHkyRHkzcmgrOUR4MXF1bmZoTExHd1l6ZW9qR05DL0I0eHV0ejR2dnVPa3VicDFrakpFZ0NRPT0K",
       "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_x64.exe"
