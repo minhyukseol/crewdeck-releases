@@ -1,15 +1,11 @@
 {
-  "version": "1.20.1",
-  "notes": "• 파일 링크를 눌러도 코드 화면이 멈추지 않습니다: 다른 화면에서 파일 링크를 누르면 React error #185로 코드 화면이 멈추던 것을 고쳤습니다.\n• context를 무엇이 차지하는지 보입니다: 상단 「context」 게이지를 누르면 메시지, 시스템 도구, Skills, MCP 도구 같은 항목별 사용량이 나옵니다.\n• Windows·Linux는 v1.20.0의 기능도 함께 받습니다: v1.20.0은 macOS 설치 파일만 나왔습니다. 자동 계속, 그래프의 백그라운드 명령·메인 복제, 「앱을 보고 있어도 알림」은 v1.20.0 릴리즈 노트에 있습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.20.1.html",
+  "version": "1.20.2",
+  "notes": "• 설치한 그대로 써도 알림이 옵니다: 데스크톱 앱의 「데스크톱 알림」이 처음부터 켜져 있습니다. 끄면 같은 알림을 앱 위쪽 팝업으로 보여 줍니다.\n• context 도넛이 지금 값을 보여 줍니다: 긴 턴 중에도 따라가고, 눌렀을 때 나오는 값과 같아집니다.\n• 「Claude 세션이 읽을 설정」이 실제로 적용됩니다: 「저장소 설정만」을 고르면 내 전역 skill·plugin 없이 더 가벼운 context로 시작합니다.\n• 「생각」이 펼쳐져 있습니다: 에이전트가 무엇을 생각했는지 누르지 않아도 보입니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.20.2.html",
   "pub_date": "2026-12-21T00:00:00Z",
   "platforms": {
-    "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUanlqWmpsczBFcVdiL2JjQlBncllpU1c4SldZNUI5TWhoayt2WlB2VjJCYmVkL2J6N1M2bjhtb2sySmJFVjlCMEdSWFl3NUxGUXluV3djMklPQ3I5dmRndjBERGhGL3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE4Njc0CWZpbGU6Q3Jld2RlY2sgRWRpdG9yLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjIwLjEKUW9waGlvb2x5UzYyQUxWakVEeU1jNjFIUDJxMkJpanFYWU5abE94eWlGTVlaVmtKQllDbVNNQzJ0dmlKb3NVYWJUT21tK2lrZmNXNHBGNFA0VXp4REE9PQo=",
-      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.1/crewdeck_1.20.1_arm64.app.tar.gz"
-    },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXemdxbzh1TElyV2F6Y21iQlppVWdsWVZRbTJ2TWh3d3M2QWFaMVBwa1ROQXJmRWFIby9SVWtHeFVlc2FleW1YOFAyeFB2ZEJ1STNYNnZZeXdYZTVNYkFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE2NzUxCWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjAuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMC4xCnlkVmpqRkhJMEl0TFVEeFpMKy9pY01IQjd4U2MzcEp0QTVhbTgraUR3SlZBV0p1RHMzTWoyTG1ObEZ6azlDbmpFYzhtTzZGaW1Zb2ljWVppKytvVEFRPT0K",
-      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.1/crewdeck_1.20.1_x64.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXempoMldjVFZuV2FseWdzd1N5ZE5ob1dmZ3g4cmJQMnNTZ2tob2ovQWhPbkdYU2pkODdJWEtzYVBoVTJLY1ZkMml2K1FZR0liMU5DQnE5YVdJc3ZMeEFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODI4MjY4CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjAuMl94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMC4yCnBYY2xDWFAyTmJ1ZmtLOUJiNzJaRGhvTUdVWlNONEdwSXN1b1Nick8yQ29DV0dtMWVYS3NYTnNyTm9RZEZjOE9FMTJKVHY5OVBDUTkwZkZvUzhrVENRPT0K",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.2/crewdeck_1.20.2_x64.exe"
     }
   }
 }

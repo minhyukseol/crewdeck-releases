@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.20.2 — 릴리즈 노트</title>
+<meta name="description" content="설치한 그대로 써도 알림이 옵니다 / context 도넛이 지금 값을 보여 줍니다 / 「Claude 세션이 읽을 설정」이 실제로 적용됩니다">
+<meta property="og:title" content="Crewdeck Editor v1.20.2 — 릴리즈 노트">
+<meta property="og:description" content="설치한 그대로 써도 알림이 옵니다 / context 도넛이 지금 값을 보여 줍니다 / 「Claude 세션이 읽을 설정」이 실제로 적용됩니다">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.20.2 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.20.2</h1><p><span class="rel-kind">버그 수정</span> <time>2026-12-21</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.2/crewdeck_1.20.2_x86_64.tar.gz">crewdeck_1.20.2_x86_64.tar.gz</a><span class="dl-n" data-v="v1.20.2" data-a="crewdeck_1.20.2_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.2/crewdeck_1.20.2_x64.exe">crewdeck_1.20.2_x64.exe</a><span class="dl-n" data-v="v1.20.2" data-a="crewdeck_1.20.2_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.20.2">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>설치한 그대로 써도 알림이 옵니다:</strong> 데스크톱 앱의 「데스크톱 알림」이 처음부터 켜져 있습니다. 끄면 같은 알림을 앱 위쪽 팝업으로 보여 줍니다.</li>
+<li><strong>context 도넛이 지금 값을 보여 줍니다:</strong> 긴 턴 중에도 따라가고, 눌렀을 때 나오는 값과 같아집니다.</li>
+<li><strong>「Claude 세션이 읽을 설정」이 실제로 적용됩니다:</strong> 「저장소 설정만」을 고르면 내 전역 skill·plugin 없이 더 가벼운 context로 시작합니다.</li>
+<li><strong>「생각」이 펼쳐져 있습니다:</strong> 에이전트가 무엇을 생각했는지 누르지 않아도 보입니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>알림 (#291)</strong></li>
+<li>데스크톱 앱의 「데스크톱 알림」 기본값이 켜짐입니다. 브라우저는 권한을 직접 허락해야 해서 기본 꺼짐 그대로입니다.</li>
+<li>「데스크톱/브라우저 알림」을 끄면 결정 대기, 위급·경고, 턴 완료를 앱 위쪽 팝업으로 보여 줍니다. 「열기」를 누르면 그 세션이나 결정으로 갑니다. 켜져 있으면 위쪽 팝업은 뜨지 않습니다.</li>
+<li>데스크톱 알림은 창이 뒤에 있을 때 뜹니다. 앱을 보고 있을 때도 받으려면 알림 종 › 알림 설정에서 「앱을 보고 있어도 알림」을 켜세요. 지금 보고 있는 세션의 턴 완료는 알리지 않습니다.</li>
+<li><strong>대화 화면 · 「생각」 (#291):</strong> 처음부터 펼쳐져 있고, 누르면 접힙니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>상단 context 도넛 (#293):</strong> 턴이 끝날 때만 갱신돼, 긴 턴 중에는 눌렀을 때 나오는 값과 달랐습니다(예: 67%와 75%). 이제 턴 중에도 1%p 바뀔 때마다 따라가고, 눌러서 읽은 값도 도넛에 바로 반영됩니다.</li>
+<li><strong>설정 · 「Claude 세션이 읽을 설정」 (#292):</strong> 고른 값이 저장만 되고 Claude에 전달되지 않아, 「저장소 설정만」을 골라도 전역 설정·skill·plugin을 모두 읽었습니다. 이제 고른 대로 읽습니다. 실제와 다르던 「턴마다 약 85k tokens」 문구도 고쳤습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>「저장소 설정만」을 골라 둔 경우:</strong> 올린 뒤부터 실제로 적용됩니다. 내 전역 CLAUDE.md·skill·plugin·hook·권한 설정이 Claude 세션에서 빠집니다. 계속 쓰려면 설정 › 「Claude 세션이 읽을 설정」에서 「모두 읽기」를 고르세요.</li>
+<li><strong>데스크톱 알림을 직접 꺼 둔 경우:</strong> 예전 버전은 직접 끈 것과 기본값을 구분해 저장하지 않아, 올린 뒤 한 번 다시 켜집니다. 다시 끄면 그대로 유지됩니다.</li>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong>앱 안 업데이트:</strong> Windows v1.18.1 이상이면 앱 안 「업데이트 설치 (v1.20.2)…」로 올라갑니다. macOS는 아래 macOS 설치 파일이 올라온 뒤부터 됩니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.20.2_arm64.dmg</code> (+ 앱 안 업데이트 파일)</td>
+<td>아직 build하지 않음 (Mac에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.20.2_x64.exe</code> (+ <code>.sig</code>)</td>
+<td>Windows에서 <code>tools/release.sh</code>, Windows 키로 서명 (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.20.2_x86_64.tar.gz</code></td>
+<td>Windows에서 <code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>context 도넛:</strong> Claude를 새로 띄운 뒤 첫 턴이 끝나기 전에는 전체 크기를 몰라, 턴이 끝나거나 도넛을 눌렀을 때 갱신됩니다.</li>
+<li><strong>확인하지 못한 것:</strong> 실제 Claude 세션의 긴 턴에서 도넛이 움직이는 모습(가짜 Claude로 확인), 설치된 앱에서 실제로 오는 데스크톱 알림.</li>
+<li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.20.1.html">이전 버전 v1.20.1</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
