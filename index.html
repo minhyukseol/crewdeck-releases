@@ -17,7 +17,7 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="index.html#about"><img src="media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
-    <a class="top-dl" href="index.html#install">v1.19.0 받기</a>
+    <a class="top-dl" href="index.html#install">v1.20.0 받기</a>
   </div>
   <nav class="tabs" role="tablist" aria-label="페이지 구역"><div class="tabs-in"><a class="tab" role="tab" id="tab-about" href="#about" aria-controls="panel-about" aria-selected="true" tabindex="0">소개</a><a class="tab" role="tab" id="tab-features" href="#features" aria-controls="panel-features" aria-selected="false" tabindex="-1">기능</a><a class="tab" role="tab" id="tab-install" href="#install" aria-controls="panel-install" aria-selected="false" tabindex="-1">설치</a><a class="tab" role="tab" id="tab-releases" href="#releases" aria-controls="panel-releases" aria-selected="false" tabindex="-1">릴리즈 노트</a><a class="tab" role="tab" id="tab-faq" href="#faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">자주 묻는 질문</a></div></nav>
 </header>
@@ -32,7 +32,7 @@
         <a class="btn primary" href="#install">설치 파일 받기</a>
         <a class="btn" href="#features">기능 보기</a>
       </div>
-      <p class="hero-meta">최신 버전 v1.19.0. macOS와 Windows는 데스크톱 앱, Linux는 서버와 웹 UI로 씁니다.</p>
+      <p class="hero-meta">최신 버전 v1.20.0. macOS와 Windows는 데스크톱 앱, Linux는 서버와 웹 UI로 씁니다.</p>
     </div>
     <figure class="monitor">
       <a href="media/crewdeck-demo.mp4" class="monitor-link" aria-label="데모 영상(mp4) 크게 보기">
@@ -43,13 +43,13 @@
   </div>
   <div class="intro"><p>주로 보는 것이 코드가 아니라 <strong>에이전트</strong>인 바이브코딩용 관제실 겸 IDE입니다. 지금 무엇을 하고 있는지, 누가 누구를 불렀는지, 무엇을 승인해야 하는지를 한눈에 보고, 대화 안에서 승인하고 답하고, 바뀐 코드를 리뷰해 다시 지시합니다. 엔진·파일·git·터미널은 이 장비의 daemon(Rust 단일 실행 파일)이 맡고, 화면은 데스크톱 앱(macOS·Windows)이나 브라우저·iPad로 봅니다.</p></div>
   <h2 class="sec">다섯 가지 핵심</h2>
-  <ul class="rack"><li class="strip"><div class="strip-body"><h3>관제실</h3><p class="strip-sub">에이전트가 지금 무엇을 하는지 그래프로</p><p>메인 에이전트와 서브에이전트를 그래프로 그리고, 노드마다 지금 쓰는 도구와 이유를 보여 줍니다. 캐릭터는 역할 색 그대로, 하는 일에 따라 움직입니다(타이핑·문서 훑기·톱니·돋보기·종이비행기, 대기 졸기, 결정 대기 손 들기, 끝남 만세, 실패 연기). 툴바 「캐릭터」로 숨기면 카드가 작아집니다. 서브에이전트가 많으면 화면 비율에 맞춰 여러 열로 나뉘고, 동작 중인 것이 먼저, 끝난 것이 뒤에 옵니다. 에이전트가 백그라운드로 돌린 스크립트도 끝날 때까지 카드로 보이고, 「자세히」에서 명령·출력·exit code를 봅니다. 창은 개수 제한 없이 나눌 수 있고, 세션마다 context 사용량과 압축, 타임라인·작업보드 패널을 함께 봅니다. 오른쪽 패널은 「자세히 · 대화 · 코드 리뷰 · 아티팩트」 탭이고, 그래프 카드 크기는 80–160%로 바꿀 수 있습니다. 모든 옆 패널은 경계를 끌어 원하는 만큼 넓힙니다. 에이전트끼리 주고받은 메시지는 그래프의 「전달」 선으로 보입니다.</p></div></li><li class="strip"><div class="strip-body"><h3>Claude Code + Codex를 한곳에서</h3><p class="strip-sub">같은 목록, 같은 화면</p><p>Claude Code CLI(stream-json)와 Codex app-server를 같은 세션 목록과 같은 화면으로 다룹니다. 같은 일을 두 엔진에 맡긴 뒤 hunk 단위로 섞는 <strong>비교</strong>도 있습니다. 세션 목록은 작업·폴더·출처·날짜로 묶어 보고, 다 쓴 세션은 보관함에서 골라 지웁니다(백업 뒤 삭제).</p>
+  <ul class="rack"><li class="strip"><div class="strip-body"><h3>관제실</h3><p class="strip-sub">에이전트가 지금 무엇을 하는지 그래프로</p><p>메인 에이전트와 서브에이전트를 그래프로 그리고, 노드마다 지금 쓰는 도구와 이유를 보여 줍니다. 캐릭터는 역할 색 그대로, 하는 일에 따라 움직입니다(타이핑·문서 훑기·톱니·돋보기·종이비행기, 대기 졸기, 결정 대기 손 들기, 끝남 만세, 실패 연기). 툴바 「캐릭터」로 숨기면 카드가 작아집니다. 서브에이전트가 많으면 화면 비율에 맞춰 여러 열로 나뉘고, 동작 중인 것이 먼저, 끝난 것이 뒤에 옵니다. 에이전트가 백그라운드로 돌린 명령은 서브에이전트처럼 따로 카드를 만들지 않고, 띄운 에이전트 카드 안에 「백그라운드 명령 · … · 실행 중 / 끝남 / 실패」 줄로 보이며, 누르면 「자세히」에서 명령·출력·exit code를 봅니다. 메인 대화를 복제해 옆일을 시키는 fork는 점선 테두리의 「메인 복제」 카드로 팀원과 구분됩니다. 창은 개수 제한 없이 나눌 수 있고, 세션마다 context 사용량과 압축, 타임라인·작업보드 패널을 함께 봅니다. 오른쪽 패널은 「자세히 · 대화 · 코드 리뷰 · 아티팩트」 탭이고, 그래프 카드 크기는 80–160%로 바꿀 수 있습니다. 모든 옆 패널은 경계를 끌어 원하는 만큼 넓힙니다. 에이전트끼리 주고받은 메시지는 그래프의 「전달」 선으로 보입니다.</p></div></li><li class="strip"><div class="strip-body"><h3>Claude Code + Codex를 한곳에서</h3><p class="strip-sub">같은 목록, 같은 화면</p><p>Claude Code CLI(stream-json)와 Codex app-server를 같은 세션 목록과 같은 화면으로 다룹니다. 같은 일을 두 엔진에 맡긴 뒤 hunk 단위로 섞는 <strong>비교</strong>도 있습니다. 세션 목록은 작업·폴더·출처·날짜로 묶어 보고, 다 쓴 세션은 보관함에서 골라 지웁니다(백업 뒤 삭제).</p>
 <p>터미널 <code>claude</code>, Claude Desktop, Codex처럼 <strong>바깥에서 시작한 세션</strong>도 가져와(adopt) 관제실에서 이어서 지시하고, 그 앱에서 나눈 이전 대화도 대화 화면에서 읽습니다. 설정에서 「외부 Claude 세션 상태 받기」를 켜면 바깥 세션이 권한·질문 답을 기다리는지 「당신 차례」에 함께 모입니다.</p></div></li><li class="strip"><div class="strip-body"><h3>대화 안에서 승인과 질문</h3><p class="strip-sub">멈춘 곳을 놓치지 않게</p><p>실행 허가·가드 차단·엔진의 선택지 질문이 대화 안에 버튼으로 나옵니다. 위험한 명령은 「당신 차례」로 모여 사람이 답할 때까지 기다립니다. 버튼으로 답하든 직접 써서 답하든, 무엇을 답했는지가 대화에 남습니다.</p></div></li><li class="strip"><div class="strip-body"><h3>🌿 worktree</h3><p class="strip-sub">메인끼리 같은 폴더를 덮어쓰지 않게</p><p>입력창의 🌿 worktree를 켜고 보내면 새 메인이 저장소 옆 폴더의 새 브랜치(예: <code>wt/1208-read-readme-md</code>)에서 일합니다. 여러 메인을 같은 저장소에 동시에 맡겨도 서로의 파일을 건드리지 않고, 다 쓴 worktree는 흐름 화면에서 지웁니다(브랜치는 남음). ⇢ 작업 대상이 원격(ssh) 장비여도 그 장비의 저장소 옆에 만들어 씁니다.</p></div></li><li class="strip"><div class="strip-body"><h3>오케스트레이션</h3><p class="strip-sub">메인 에이전트가 작업자를 띄우고 결과를 받음</p><p>메인 에이전트(Claude·Codex)가 Crewdeck 도구(<code>start_agent</code>·<code>read_agent</code>·<code>review_diff</code>·<code>plan_*</code> …)로 같은 작업에 작업자 세션을 띄우고(🌿 worktree 선택), 작업자의 턴이 끝나면 그 결과가 부모 대화에 알림으로 돌아옵니다. 작업자는 그래프와 사이드바에 「↳ 세션 N의 작업자」로 보이고, 작업자를 띄우거나 메시지를 보내는 도구는 「자동」이 아니면 사람에게 먼저 묻습니다. 설정 › 에이전트 지시에서 안내 지시를 끄거나 <code>crewdeck-orchestration</code> skill을 설치하고, 「작업자·팀 한도」(동시 작업자 4 · 단계 2 · 한 작업 세션 12 · 메시지 10분당 20 · 팀 인원 8)를 한도마다 기본 / 무제한 / 직접 지정으로 바꿉니다.</p></div></li><li class="strip"><div class="strip-body"><h3>코드 리뷰</h3><p class="strip-sub">줄 단위 의견을 그대로 세션에</p><p>세션이 바꾼 코드에 줄 단위 의견을 달아 그 세션에 보내고, 고른 엔진(Claude/Codex)의 AI 리뷰를 초안으로 가져옵니다. 관제실 오른쪽 「코드 리뷰」 탭에서 바로 리뷰하고, 「크게 보기 ↗」로 넓은 화면에서 이어 갑니다. 작업 폴더 아래 <strong>여러 git 저장소</strong>, ssh로 연결한 <strong>원격 장비</strong>의 세션도 리뷰합니다.</p></div></li></ul>
 </section>
 
 <section class="panel" id="panel-features" role="tabpanel" aria-labelledby="tab-features" hidden>
   <h2 class="sec first">화면마다 할 수 있는 것</h2>
-  <dl class="feats"><div class="feat"><dt><span class="feat-ico" aria-hidden="true">⌨️</span>입력창</dt><dd><p>맨 위 「어디서 · 누가」 띠(폴더·작업 대상·worktree·팀, 바꾼 값은 색과 ×), 칩(엔진 · 모델 · 보낼 에이전트 · 권한; 관제실에서 고른 에이전트의 엔진·모델을 따름, 모델 목록은 엔진에서 받아 「↻ 목록 새로고침」, 목록에 없는 이름은 거부), 폴더를 고르면 그 폴더의 메인에게 보냄, 파일 첨부, 모델 「이번 작업만」, 턴 중 메시지 대기열, 다시 보내기·고쳐 보내기·되감기. <code>/remote-control</code>(<code>/rc</code>)로 같은 Claude 세션을 휴대폰 Claude 앱·claude.ai/code에서 이어 하기. 관제실·흐름·대화가 같은 입력창을 씁니다.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📊</span>보드</dt><dd><p>전체 대시보드(작업 중·당신 차례·오늘 끝남·사용량, 진행 중 세션 카드, 겹치는 파일)와 세션 하나의 보드. 「카드 추가」로 hub 카드 28개를 골라 넣음.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">🖼️</span>아티팩트</dt><dd><p>Claude <code>Artifact</code> 도구로 올린 페이지와 로컬 HTML을 대화 안 카드와 미리보기 패널로.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📈</span>사용량</dt><dd><p>보낼 때 Claude·Codex CLI 새 버전이 있으면 업그레이드할지 묻고 이 장비에서 올림(설정 › 계정에도 버튼). 원격(ssh) 장비의 claude CLI도 설정 › 계정에서 버전·로그인을 확인하고 업그레이드·로그인. 상단 막대에 Claude·Codex 사용량(모델별 주간 한도 포함, 관제실에서 고른 에이전트의 엔진·context를 따름), 마지막으로 읽은 때와 못 읽은 이유, 「다시 로그인」·「다시 읽기」 안내.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📝</span>편집기</dt><dd><p>CodeMirror(vim 키), LSP·ctags 정의 이동, 디스크 충돌 병합, 미니맵, git 변경 표시(눌러서 이전·이후 peek, 오른쪽 스크롤 막대 표시), 파일 트리 변경 표시(worktree가 아래에 있는 폴더 포함), 하위 폴더를 작업 공간으로 열기, Markdown 미리보기의 줄 메모(블록 아래 펼치기, 오른쪽 메모 목록), ⌘F/Ctrl+F는 포커스된 칸 안에서만 찾기(미리보기 포함).</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">🖥️</span>터미널</dt><dd><p>작업 폴더에서 바로 열기. 원격 장비 세션이면 ssh로 엽니다. 키보드·오른쪽 클릭으로 복사·붙여넣기(Windows·Linux 포함).</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📱</span>iPad·원격</dt><dd><p>6자리 1회용 코드로 기기를 짝짓고, Tailscale HTTPS로 iPad PWA나 다른 브라우저에서 씁니다. 끊겼다 붙으면 놓친 이벤트를 replay로 받습니다.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">💻</span>데스크톱 앱</dt><dd><p>daemon을 앱 안에서 돌리는 Tauri 앱(macOS·Windows). 트레이, 로그인 시 자동 시작, 한 번만 실행(single instance), Node 불필요.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">⚙️</span>daemon</dt><dd><p>Rust 단일 실행 파일 <code>crewdeck-server</code>. 이벤트 저장(SQLite WAL), 재시작 복구, loopback·Tailscale에만 bind. Linux 서버에서도 돕니다.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">🧩</span>확장</dt><dd><p>skills·plugins·MCP 관리(「로그인 필요」 MCP 서버를 앱 안에서 로그인, iPad 포함), 팀·역할, 루틴, min-hub 메뉴 20개.</p></dd></div></dl>
+  <dl class="feats"><div class="feat"><dt><span class="feat-ico" aria-hidden="true">⌨️</span>입력창</dt><dd><p>맨 위 「어디서 · 누가」 띠(폴더·작업 대상·worktree·팀, 바꾼 값은 색과 ×), 칩(엔진 · 모델 · 보낼 에이전트 · 권한; 관제실에서 고른 에이전트의 엔진·모델을 따름, 모델 목록은 엔진에서 받아 「↻ 목록 새로고침」, 목록에 없는 이름은 거부), 폴더를 고르면 그 폴더의 메인에게 보냄, 파일 첨부, 모델 「이번 작업만」, 턴 중 메시지 대기열, 다시 보내기·고쳐 보내기·되감기. <code>/remote-control</code>(<code>/rc</code>)로 같은 Claude 세션을 휴대폰 Claude 앱·claude.ai/code에서 이어 하기. 관제실·흐름·대화가 같은 입력창을 씁니다.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📊</span>보드</dt><dd><p>전체 대시보드(작업 중·당신 차례·오늘 끝남·사용량, 진행 중 세션 카드, 겹치는 파일)와 세션 하나의 보드. 「카드 추가」로 hub 카드 28개를 골라 넣음.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">🖼️</span>아티팩트</dt><dd><p>Claude <code>Artifact</code> 도구로 올린 페이지와 로컬 HTML을 대화 안 카드와 미리보기 패널로.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📈</span>사용량</dt><dd><p>보낼 때 Claude·Codex CLI 새 버전이 있으면 업그레이드할지 묻고 이 장비에서 올림(설정 › 계정에도 버튼). 원격(ssh) 장비의 claude CLI도 설정 › 계정에서 버전·로그인을 확인하고 업그레이드·로그인. 상단 막대에 Claude·Codex 사용량(모델별 주간 한도 포함, 관제실에서 고른 에이전트의 엔진·context를 따름), 마지막으로 읽은 때와 못 읽은 이유, 「다시 로그인」·「다시 읽기」 안내. Claude 세션이 사용 한도에 닿아 멈추면 한도가 풀린 뒤 「계속」을 자동으로 보냄(설정 › 사용량에서 끄기, 세션 위 띠에서 「지금 보내기」·「자동 계속 취소」).</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📝</span>편집기</dt><dd><p>CodeMirror(vim 키), LSP·ctags 정의 이동, 디스크 충돌 병합, 미니맵, git 변경 표시(눌러서 이전·이후 peek, 오른쪽 스크롤 막대 표시), 파일 트리 변경 표시(worktree가 아래에 있는 폴더 포함), 하위 폴더를 작업 공간으로 열기, Markdown 미리보기의 줄 메모(블록 아래 펼치기, 오른쪽 메모 목록), ⌘F/Ctrl+F는 포커스된 칸 안에서만 찾기(미리보기 포함).</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">🖥️</span>터미널</dt><dd><p>작업 폴더에서 바로 열기. 원격 장비 세션이면 ssh로 엽니다. 키보드·오른쪽 클릭으로 복사·붙여넣기(Windows·Linux 포함).</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">📱</span>iPad·원격</dt><dd><p>6자리 1회용 코드로 기기를 짝짓고, Tailscale HTTPS로 iPad PWA나 다른 브라우저에서 씁니다. 끊겼다 붙으면 놓친 이벤트를 replay로 받습니다.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">💻</span>데스크톱 앱</dt><dd><p>daemon을 앱 안에서 돌리는 Tauri 앱(macOS·Windows). 트레이, 로그인 시 자동 시작, 한 번만 실행(single instance), Node 불필요.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">⚙️</span>daemon</dt><dd><p>Rust 단일 실행 파일 <code>crewdeck-server</code>. 이벤트 저장(SQLite WAL), 재시작 복구, loopback·Tailscale에만 bind. Linux 서버에서도 돕니다.</p></dd></div><div class="feat"><dt><span class="feat-ico" aria-hidden="true">🧩</span>확장</dt><dd><p>skills·plugins·MCP 관리(「로그인 필요」 MCP 서버를 앱 안에서 로그인, iPad 포함), 팀·역할, 루틴, 메뉴 20개(할 일 목록·알림·세션 보관함·통계·가드·원격 …).</p></dd></div></dl>
   <h2 class="sec">화면별 사용법</h2>
   <div class="folds"><details class="fold"><summary>관제실</summary><div class="fold-body"><ul>
 <li><strong>그래프</strong>: 메인 에이전트와 서브에이전트, 노드마다 지금 쓰는 도구와 이유.</li>
@@ -175,14 +175,14 @@
 </section>
 
 <section class="panel" id="panel-install" role="tabpanel" aria-labelledby="tab-install" hidden>
-  <h2 class="sec first">v1.19.0 설치 파일</h2>
+  <h2 class="sec first">v1.20.0 설치 파일</h2>
   <p class="note">설치 파일은 공증·코드 서명을 하지 않았습니다. 처음 열 때 경고가 나오면 아래 OS별 안내를 따르세요. 예전 버전은 <a href="#releases">릴리즈 노트</a>에서 버전마다 받습니다.</p>
-  
+  <p class="note">Windows, Linux용 v1.20.0 설치 파일은 아직 만들지 않아, 그 OS는 가장 최근에 만든 버전을 받습니다.</p>
   <ul class="rack dls"><li class="strip dl" data-os="mac">
   <div class="strip-body dl-body">
     <div class="dl-os"><h3>macOS</h3><p>Apple Silicon · 데스크톱 앱</p></div>
-    <div class="dl-file"><code>crewdeck_1.19.0_arm64.dmg</code><span>v1.19.0 · 9.0 MB<span class="dl-n" data-v="v1.19.0" data-a="crewdeck_1.19.0_arm64.dmg"> · <span class="n">0</span>회 받음</span></span></div>
-    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_arm64.dmg">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.19.0/crewdeck_1.19.0_arm64.dmg.sha256" title="SHA-256 b176e60edc80b659f2d21e1f8f10538324e0f9e8a3ae2197bc76f01e6d9d7dda">SHA-256</a></div>
+    <div class="dl-file"><code>crewdeck_1.20.0_arm64.dmg</code><span>v1.20.0 · 9.1 MB<span class="dl-n" data-v="v1.20.0" data-a="crewdeck_1.20.0_arm64.dmg" hidden> · <span class="n"></span>회 받음</span></span></div>
+    <div class="dl-act"><a class="btn primary" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.0/crewdeck_1.20.0_arm64.dmg">받기</a><a class="sha" href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.0/crewdeck_1.20.0_arm64.dmg.sha256" title="SHA-256 c7d8fe098c094df5e79b0eb38b162bcd2eb4190c13898e2a426fca132017ecd5">SHA-256</a></div>
   </div>
   <span class="dl-yours" hidden>이 기기</span>
 </li><li class="strip dl" data-os="win">
@@ -236,16 +236,16 @@
 <li>Windows SmartScreen은 「추가 정보 › 실행」으로 엽니다.</li>
 </ul>
 <p>먼저 확인합니다(선택).</p>
-<pre><code class="language-bash">sha256sum -c crewdeck_1.19.0_x86_64.tar.gz.sha256      # macOS: shasum -a 256 -c …
+<pre><code class="language-bash">sha256sum -c crewdeck_1.20.0_x86_64.tar.gz.sha256      # macOS: shasum -a 256 -c …
 </code></pre>
-<pre><code class="language-powershell">Get-FileHash .\crewdeck_1.19.0_x64.exe -Algorithm SHA256    # .sha256 파일의 값과 비교
+<pre><code class="language-powershell">Get-FileHash .\crewdeck_1.20.0_x64.exe -Algorithm SHA256    # .sha256 파일의 값과 비교
 </code></pre></div>
   <div class="subtabs" role="tablist" aria-label="운영체제"><button class="subtab" role="tab" id="t-os-mac" aria-controls="os-mac" aria-selected="true" tabindex="0">macOS</button><button class="subtab" role="tab" id="t-os-win" aria-controls="os-win" aria-selected="false" tabindex="-1">Windows</button><button class="subtab" role="tab" id="t-os-linux" aria-controls="os-linux" aria-selected="false" tabindex="-1">Linux 서버</button></div>
   <div class="subpanel prose" id="os-mac" role="tabpanel" aria-labelledby="t-os-mac"><p>dmg를 열고 <code>Crewdeck Editor</code>를 Applications로 끌어 놓습니다. 데이터는 <code>~/.crewdeck</code>입니다.</p>
 <ul>
 <li>새 버전으로 바꿀 때는 앱을 끝내고(Cmd+Q) 예전 <code>.app</code>을 먼저 지운 뒤 복사합니다. 있는 bundle 위에 덮어쓰면 예전 파일이 남아 <code>codesign --verify --deep --strict</code>가 실패합니다.</li>
 </ul></div><div class="subpanel prose" id="os-win" role="tabpanel" aria-labelledby="t-os-win" hidden><p>파일을 실행합니다. 조용히 설치하려면 PowerShell에서:</p>
-<pre><code class="language-powershell">Start-Process .\crewdeck_1.19.0_x64.exe -ArgumentList '/S' -Wait
+<pre><code class="language-powershell">Start-Process .\crewdeck_1.20.0_x64.exe -ArgumentList '/S' -Wait
 </code></pre>
 <ul>
 <li>설치 위치는 <code>%LOCALAPPDATA%\Crewdeck Editor</code>(관리자 권한 불필요), 데이터는 <code>%LOCALAPPDATA%\Crewdeck</code>입니다.</li>
@@ -255,8 +255,8 @@
 </ul></div><div class="subpanel prose" id="os-linux" role="tabpanel" aria-labelledby="t-os-linux" hidden><p>Linux는 데스크톱 앱이 아니라 서버입니다. <code>crewdeck-server</code> 하나가 웹 UI와 daemon을 함께 서비스하고, 내 PC의 브라우저로 접속합니다. 서버에는 Rust·cargo·Node가 없어도 됩니다. <strong>일반 계정에서</strong> 설치·실행합니다(root로는 시작을 거부합니다: <code>refusing to run as root</code>).</p>
 <h3>1. 풀기</h3>
 <pre><code class="language-bash">mkdir -p ~/.local/share/crewdeck-server
-tar -xzf crewdeck_1.19.0_x86_64.tar.gz -C ~/.local/share/crewdeck-server
-ldd ~/.local/share/crewdeck-server/crewdeck-server-1.19.0/bin/crewdeck-server | grep 'not found' || echo OK
+tar -xzf crewdeck_1.20.0_x86_64.tar.gz -C ~/.local/share/crewdeck-server
+ldd ~/.local/share/crewdeck-server/crewdeck-server-1.20.0/bin/crewdeck-server | grep 'not found' || echo OK
 </code></pre>
 <p><code>OK</code>가 나오면 이 서버에서 실행할 수 있습니다(glibc 2.28 이상: RHEL·Rocky·Alma 8, 9 등).</p>
 <ul>
@@ -264,7 +264,7 @@ ldd ~/.local/share/crewdeck-server/crewdeck-server-1.19.0/bin/crewdeck-server | 
 <li>엔진도 이 서버에 있어야 합니다(쓰는 것만): <code>claude --version</code>, <code>codex --version</code>. 없으면 <code>npm config set prefix ~/.local &amp;&amp; npm install -g @anthropic-ai/claude-code @openai/codex</code>.</li>
 </ul>
 <h3>2-A. 바로 실행 (가장 간단)</h3>
-<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.19.0
+<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.20.0
 CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/proj-a ./bin/crewdeck-server
 </code></pre>
 <table>
@@ -296,7 +296,7 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
 <li>데이터는 <code>~/.crewdeck</code>에 쌓이고, 새 버전으로 실행해도 이어집니다.</li>
 </ul>
 <h3>2-B. 서비스로 등록 (로그아웃·재부팅해도 계속)</h3>
-<pre><code class="language-bash">ln -sfn crewdeck-server-1.19.0 ~/.local/share/crewdeck-server/current
+<pre><code class="language-bash">ln -sfn crewdeck-server-1.20.0 ~/.local/share/crewdeck-server/current
 ~/.local/share/crewdeck-server/current/server/install-linux.sh --port 7341 --workspaces &quot;$HOME/work/proj-a:$HOME/work/proj-b&quot;
 loginctl enable-linger &quot;$USER&quot;                           # 한 번
 journalctl --user -u crewdeck-server | grep 'pair a browser' | tail -1     # 연결 코드
@@ -325,7 +325,7 @@ journalctl --user -u crewdeck-server | grep 'pair a browser' | tail -1     # 연
 </ul>
 <h3>3-B. 사내망 IP로 바로 접속 (0.0.0.0 bind)</h3>
 <p>SSH 터널 없이 <code>http://&lt;서버 IP&gt;:7341</code>로 접속하려면 서버를 모든 주소(<code>0.0.0.0</code>)나 사내 IP로 엽니다. 기본으로는 막혀 있어서(시작 거부, exit 78) 두 가지를 더 줍니다.</p>
-<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.19.0
+<pre><code class="language-bash">cd ~/.local/share/crewdeck-server/crewdeck-server-1.20.0
 CREWDECK_HOST=0.0.0.0 CREWDECK_ALLOW_PUBLIC_BIND=1 \
 CREWDECK_ORIGINS=http://&lt;서버 IP&gt;:7341,http://&lt;서버 이름&gt;:7341 \
 CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/proj-a \
@@ -404,18 +404,111 @@ CREWDECK_PORT=7341 CREWDECK_WEB_ROOT=$PWD/web CREWDECK_WORKSPACES=$HOME/work/pro
   <div class="rel-head">
     <h2 class="sec first">릴리즈 노트</h2>
     <div class="filters" role="group" aria-label="종류로 거르기">
-      <button class="chip" aria-pressed="true" data-f="all">전체 71</button>
-      <button class="chip" aria-pressed="false" data-f="minor">새 기능 19</button>
+      <button class="chip" aria-pressed="true" data-f="all">전체 72</button>
+      <button class="chip" aria-pressed="false" data-f="minor">새 기능 20</button>
       <button class="chip" aria-pressed="false" data-f="patch">버그 수정 51</button>
       <button class="chip" aria-pressed="false" data-f="major">큰 변경 1</button>
     </div>
   </div>
   <p class="note">버전을 누르면 그 자리에서 릴리즈 노트가 펼쳐집니다. 바뀐 것, 올릴 때 할 일, 그 버전의 설치 파일이 들어 있습니다. 「받음」은 GitHub이 센 설치 파일 다운로드 횟수로, 같은 사람이 여러 번 받거나 자동으로 받아 간 것도 들어갑니다.</p>
   <ul class="rack rels"><li class="strip rel k-minor" data-kind="minor">
-  <details class="rel-fold" id="v1.19.0" open>
+  <details class="rel-fold" id="v1.20.0" open>
+    <summary class="strip-body rel-body">
+      <span class="rel-v">v1.20.0</span>
+      <span class="rel-meta"><span class="rel-kind">새 기능</span><time>2026-12-21</time><span class="rel-dl" data-v="v1.20.0" hidden><span class="n"></span>회 받음</span></span>
+      <ul class="rel-glance"><li>한도가 풀리면 자동으로 계속합니다</li><li>그래프에서 진짜 서브에이전트만 카드로 보입니다</li><li>「앱을 보고 있어도 알림」</li></ul>
+      <span class="rel-toggle" aria-hidden="true"></span>
+    </summary>
+    <div class="rel-note">
+      <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>한도가 풀리면 자동으로 계속합니다:</strong> Claude 세션이 사용 한도에 닿아 멈추면, 한도가 풀린 1분 뒤에 Crewdeck이 「계속」을 보냅니다. 앱을 닫아 두어도 동작합니다.</li>
+<li><strong>그래프에서 진짜 서브에이전트만 카드로 보입니다:</strong> 백그라운드 명령은 띄운 에이전트 카드 안의 한 줄로, fork는 점선 테두리의 「메인 복제」 카드로 바뀌었습니다.</li>
+<li><strong>「앱을 보고 있어도 알림」:</strong> 켜면 창이 앞에 있을 때도 데스크톱·브라우저 알림이 뜹니다. macOS에서도 배너로 뜹니다.</li>
+<li><strong>R4 「구현」 팀원이 plugin 없이 뜹니다:</strong> Crewdeck이 직접 등록하는 <code>crewdeck-implement</code> 역할을 씁니다.</li>
+<li><strong>「수정 N회」를 누르면 그 세션의 코드 리뷰로 갑니다:</strong> 밖에서 띄운 세션에서 「없는 작업입니다」가 나오던 것을 고쳤습니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>자동 계속 (#285)</strong></li>
+<li>Claude 세션이 사용 한도에 닿아 멈추면 세션 위에 띠가 뜹니다: 「사용 한도에 닿아 멈췄습니다 · 오후 3:00에 한도가 풀리면 「계속」을 자동으로 보냅니다」.</li>
+<li>한도가 풀린 1분 뒤 daemon이 그 세션에 「계속」을 보냅니다. 앱을 닫거나 daemon을 다시 띄워도 예약은 남습니다.</li>
+<li>띠의 「지금 보내기」로 바로 보내고, 「자동 계속 취소」로 이번 예약을 취소합니다. 직접 메시지를 보내거나 세션을 멈추면 예약은 저절로 취소됩니다.</li>
+<li>여러 세션이 함께 멈췄으면 30초 간격으로 나눠 보냅니다. 이어 간 턴이 다시 한도에 닿으면 연속 3번까지만 다시 보냅니다.</li>
+<li>한도가 풀리는 시각을 알 수 없으면 짐작해서 보내지 않고, 띠에 「지금 보내기」만 둡니다.</li>
+<li>설정 › 사용량 「한도가 풀리면 자동으로 계속」으로 끕니다(기본 켜짐). Codex 세션은 아직 지원하지 않습니다.</li>
+<li><strong>알림 · 「앱을 보고 있어도 알림」 (#280, #281)</strong></li>
+<li>알림 종 › 알림 설정, 또는 설정 › 알림에서 켭니다(기기마다, 기본 꺼짐).</li>
+<li>「데스크톱/브라우저 알림」이 켜져 있어야 하고, 조용한 시간에는 띄우지 않습니다. 지금 보고 있는 세션의 턴 완료는 예전처럼 알리지 않습니다.</li>
+<li>macOS 데스크톱 앱은 앱이 앞에 있으면 알림이 알림 센터 목록에만 쌓이고 배너가 뜨지 않았는데, 이제 배너로 뜹니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>관제실·캔버스 그래프 · 백그라운드 명령과 fork (#284)</strong></li>
+<li>백그라운드 명령(「스크립트-N」 카드)은 더 이상 서브에이전트 같은 카드로 나오지 않습니다. 띄운 에이전트 카드 안에 「백그라운드 명령 · npm test · 실행 중 / 끝남 / 실패」 줄로 보입니다. 세 개까지 보이고, 넘으면 「+N개」입니다.</li>
+<li>줄을 누르면 예전과 같은 「자세히」(상태·명령·출력, 중지)가 열립니다. 이름은 「명령-N」입니다.</li>
+<li>fork(「분신-N」)는 점선 테두리에 「복제」 태그가 붙은 「메인 복제」 카드입니다. 메인 대화를 복사해 옆일을 시키는 것이라 팀 역할이 아니라는 설명이 tooltip에 나옵니다.</li>
+<li>「서브 N」, 전체 현황의 서브에이전트 수, 사이드바 트리, 대화 목록의 「서브에이전트 N개 작업 중」에서 명령과 메인 복제를 뺐습니다.</li>
+<li><strong>팀 · R4 「구현」 역할 (#283)</strong></li>
+<li>기본 「구현」 역할이 <code>min-hub:implement</code>에서 Crewdeck이 직접 Claude에 등록하는 <code>crewdeck-implement</code>로 바뀌었습니다. min-hub plugin이 없어도 R4 팀원이 뜹니다.</li>
+<li>예전에 저장한 팀과 예전 대화의 <code>&lt;plugin&gt;:implement</code>도 그대로 「구현」으로 보입니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>관제실 결과 칩 「수정 N회」 (#283):</strong> Crewdeck이 띄우지 않은 세션에서 누르면 흐름 화면이 「없는 작업입니다」를 보였습니다. 이제 흐름에 없는 작업이면 그 세션의 코드 리뷰로 가고, 갈 곳이 없으면 링크 없이 글자만 보입니다. 칩에 무엇을 센 숫자인지(성공한 Edit·Write 횟수) 설명이 붙었습니다.</li>
+<li><strong>세션 보관함 「요약 저장」 (#283):</strong> 저장한 요약이 보관함·기간별 회고에 보이지 않던 것. Crewdeck 데이터 폴더에 쓰게 고쳤습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. 예전 팀 데이터의 <code>min-hub:implement</code>는 읽을 때 새 이름으로 보이고, 다음에 팀을 저장할 때 파일에 새 이름이 들어갑니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong>쉬고 있던 Claude 세션:</strong> 올린 뒤 처음 메시지를 보낼 때 한 번 resume으로 다시 시작합니다(등록하는 역할이 바뀌어서). 대화는 그대로 이어집니다.</li>
+<li><strong>앱 안 업데이트:</strong> macOS v1.19.0, Windows v1.18.1 이상이면 앱 안 「업데이트 설치 (v1.20.0)…」로 올라갑니다. 그보다 오래된 macOS 앱은 dmg로 한 번 직접 설치합니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.20.0_arm64.dmg</code> (+ 앱 안 업데이트 파일)</td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.20.0_x64.exe</code> (+ <code>.sig</code>)</td>
+<td>아직 build하지 않음 (Windows에서 <code>tools\release.cmd</code>)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.20.0_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음 (<code>tools/release.sh --linux-docker</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>실제 Claude로 확인하지 못한 것:</strong> 사용 한도에 닿았을 때의 실제 출력 형식(알려진 네 가지 형식을 받게 했지만, 다르면 띠가 뜨지 않거나 시각 없이 뜹니다), 실제 세션의 fork·백그라운드 명령 화면, <code>crewdeck-implement</code> 팀원 실행. 모두 가짜 엔진과 시험으로 확인했습니다.</li>
+<li><strong>macOS 배너:</strong> 앱이 앞에 있을 때 배너가 뜨는 것은 실제 알림 권한을 받은 앱에서 아직 보지 못했습니다.</li>
+<li><strong>코드 리뷰로 가는 「수정 N회」:</strong> 밖에서 띄운 세션은 시작 기준이 없어, 그 세션의 변경만이 아니라 폴더의 커밋하지 않은 변경 전부가 보일 수 있습니다.</li>
+<li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다.</li>
+</ul></div>
+      <aside class="rel-files"><h3>v1.20.0 설치 파일</h3><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.0/crewdeck_1.20.0_arm64.dmg">crewdeck_1.20.0_arm64.dmg</a><span class="dl-n" data-v="v1.20.0" data-a="crewdeck_1.20.0_arm64.dmg" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="releases/v1.20.0.html">이 노트만 따로 보기</a></p></aside>
+    </div>
+  </details>
+</li><li class="strip rel k-minor" data-kind="minor">
+  <details class="rel-fold" id="v1.19.0">
     <summary class="strip-body rel-body">
       <span class="rel-v">v1.19.0</span>
-      <span class="rel-meta"><span class="rel-kind">새 기능</span><time>2026-12-18</time><span class="rel-dl" data-v="v1.19.0"><span class="n">3</span>회 받음</span></span>
+      <span class="rel-meta"><span class="rel-kind">새 기능</span><time>2026-12-18</time><span class="rel-dl" data-v="v1.19.0"><span class="n">4</span>회 받음</span></span>
       <ul class="rel-glance"><li>서브에이전트가 많아도 그래프가 세로로만 길어지지 않습니다</li><li>백그라운드 스크립트가 무엇을 하는지 보입니다</li><li>「자세히」에 시간</li></ul>
       <span class="rel-toggle" aria-hidden="true"></span>
     </summary>

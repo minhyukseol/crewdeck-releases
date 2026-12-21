@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.20.0 — 릴리즈 노트</title>
+<meta name="description" content="한도가 풀리면 자동으로 계속합니다 / 그래프에서 진짜 서브에이전트만 카드로 보입니다 / 「앱을 보고 있어도 알림」">
+<meta property="og:title" content="Crewdeck Editor v1.20.0 — 릴리즈 노트">
+<meta property="og:description" content="한도가 풀리면 자동으로 계속합니다 / 그래프에서 진짜 서브에이전트만 카드로 보입니다 / 「앱을 보고 있어도 알림」">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.20.0 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-minor">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.20.0</h1><p><span class="rel-kind">새 기능</span> <time>2026-12-21</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.0/crewdeck_1.20.0_arm64.dmg">crewdeck_1.20.0_arm64.dmg</a><span class="dl-n" data-v="v1.20.0" data-a="crewdeck_1.20.0_arm64.dmg" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.20.0">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>한도가 풀리면 자동으로 계속합니다:</strong> Claude 세션이 사용 한도에 닿아 멈추면, 한도가 풀린 1분 뒤에 Crewdeck이 「계속」을 보냅니다. 앱을 닫아 두어도 동작합니다.</li>
+<li><strong>그래프에서 진짜 서브에이전트만 카드로 보입니다:</strong> 백그라운드 명령은 띄운 에이전트 카드 안의 한 줄로, fork는 점선 테두리의 「메인 복제」 카드로 바뀌었습니다.</li>
+<li><strong>「앱을 보고 있어도 알림」:</strong> 켜면 창이 앞에 있을 때도 데스크톱·브라우저 알림이 뜹니다. macOS에서도 배너로 뜹니다.</li>
+<li><strong>R4 「구현」 팀원이 plugin 없이 뜹니다:</strong> Crewdeck이 직접 등록하는 <code>crewdeck-implement</code> 역할을 씁니다.</li>
+<li><strong>「수정 N회」를 누르면 그 세션의 코드 리뷰로 갑니다:</strong> 밖에서 띄운 세션에서 「없는 작업입니다」가 나오던 것을 고쳤습니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>자동 계속 (#285)</strong></li>
+<li>Claude 세션이 사용 한도에 닿아 멈추면 세션 위에 띠가 뜹니다: 「사용 한도에 닿아 멈췄습니다 · 오후 3:00에 한도가 풀리면 「계속」을 자동으로 보냅니다」.</li>
+<li>한도가 풀린 1분 뒤 daemon이 그 세션에 「계속」을 보냅니다. 앱을 닫거나 daemon을 다시 띄워도 예약은 남습니다.</li>
+<li>띠의 「지금 보내기」로 바로 보내고, 「자동 계속 취소」로 이번 예약을 취소합니다. 직접 메시지를 보내거나 세션을 멈추면 예약은 저절로 취소됩니다.</li>
+<li>여러 세션이 함께 멈췄으면 30초 간격으로 나눠 보냅니다. 이어 간 턴이 다시 한도에 닿으면 연속 3번까지만 다시 보냅니다.</li>
+<li>한도가 풀리는 시각을 알 수 없으면 짐작해서 보내지 않고, 띠에 「지금 보내기」만 둡니다.</li>
+<li>설정 › 사용량 「한도가 풀리면 자동으로 계속」으로 끕니다(기본 켜짐). Codex 세션은 아직 지원하지 않습니다.</li>
+<li><strong>알림 · 「앱을 보고 있어도 알림」 (#280, #281)</strong></li>
+<li>알림 종 › 알림 설정, 또는 설정 › 알림에서 켭니다(기기마다, 기본 꺼짐).</li>
+<li>「데스크톱/브라우저 알림」이 켜져 있어야 하고, 조용한 시간에는 띄우지 않습니다. 지금 보고 있는 세션의 턴 완료는 예전처럼 알리지 않습니다.</li>
+<li>macOS 데스크톱 앱은 앱이 앞에 있으면 알림이 알림 센터 목록에만 쌓이고 배너가 뜨지 않았는데, 이제 배너로 뜹니다.</li>
+</ul>
+<h2>바뀐 것</h2>
+<ul>
+<li><strong>관제실·캔버스 그래프 · 백그라운드 명령과 fork (#284)</strong></li>
+<li>백그라운드 명령(「스크립트-N」 카드)은 더 이상 서브에이전트 같은 카드로 나오지 않습니다. 띄운 에이전트 카드 안에 「백그라운드 명령 · npm test · 실행 중 / 끝남 / 실패」 줄로 보입니다. 세 개까지 보이고, 넘으면 「+N개」입니다.</li>
+<li>줄을 누르면 예전과 같은 「자세히」(상태·명령·출력, 중지)가 열립니다. 이름은 「명령-N」입니다.</li>
+<li>fork(「분신-N」)는 점선 테두리에 「복제」 태그가 붙은 「메인 복제」 카드입니다. 메인 대화를 복사해 옆일을 시키는 것이라 팀 역할이 아니라는 설명이 tooltip에 나옵니다.</li>
+<li>「서브 N」, 전체 현황의 서브에이전트 수, 사이드바 트리, 대화 목록의 「서브에이전트 N개 작업 중」에서 명령과 메인 복제를 뺐습니다.</li>
+<li><strong>팀 · R4 「구현」 역할 (#283)</strong></li>
+<li>기본 「구현」 역할이 <code>min-hub:implement</code>에서 Crewdeck이 직접 Claude에 등록하는 <code>crewdeck-implement</code>로 바뀌었습니다. min-hub plugin이 없어도 R4 팀원이 뜹니다.</li>
+<li>예전에 저장한 팀과 예전 대화의 <code>&lt;plugin&gt;:implement</code>도 그대로 「구현」으로 보입니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>관제실 결과 칩 「수정 N회」 (#283):</strong> Crewdeck이 띄우지 않은 세션에서 누르면 흐름 화면이 「없는 작업입니다」를 보였습니다. 이제 흐름에 없는 작업이면 그 세션의 코드 리뷰로 가고, 갈 곳이 없으면 링크 없이 글자만 보입니다. 칩에 무엇을 센 숫자인지(성공한 Edit·Write 횟수) 설명이 붙었습니다.</li>
+<li><strong>세션 보관함 「요약 저장」 (#283):</strong> 저장한 요약이 보관함·기간별 회고에 보이지 않던 것. Crewdeck 데이터 폴더에 쓰게 고쳤습니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음. 예전 팀 데이터의 <code>min-hub:implement</code>는 읽을 때 새 이름으로 보이고, 다음에 팀을 저장할 때 파일에 새 이름이 들어갑니다.</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong>쉬고 있던 Claude 세션:</strong> 올린 뒤 처음 메시지를 보낼 때 한 번 resume으로 다시 시작합니다(등록하는 역할이 바뀌어서). 대화는 그대로 이어집니다.</li>
+<li><strong>앱 안 업데이트:</strong> macOS v1.19.0, Windows v1.18.1 이상이면 앱 안 「업데이트 설치 (v1.20.0)…」로 올라갑니다. 그보다 오래된 macOS 앱은 dmg로 한 번 직접 설치합니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.20.0_arm64.dmg</code> (+ 앱 안 업데이트 파일)</td>
+<td>Mac에서 <code>tools/release.sh</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.20.0_x64.exe</code> (+ <code>.sig</code>)</td>
+<td>아직 build하지 않음 (Windows에서 <code>tools\release.cmd</code>)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.20.0_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음 (<code>tools/release.sh --linux-docker</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>실제 Claude로 확인하지 못한 것:</strong> 사용 한도에 닿았을 때의 실제 출력 형식(알려진 네 가지 형식을 받게 했지만, 다르면 띠가 뜨지 않거나 시각 없이 뜹니다), 실제 세션의 fork·백그라운드 명령 화면, <code>crewdeck-implement</code> 팀원 실행. 모두 가짜 엔진과 시험으로 확인했습니다.</li>
+<li><strong>macOS 배너:</strong> 앱이 앞에 있을 때 배너가 뜨는 것은 실제 알림 권한을 받은 앱에서 아직 보지 못했습니다.</li>
+<li><strong>코드 리뷰로 가는 「수정 N회」:</strong> 밖에서 띄운 세션은 시작 기준이 없어, 그 세션의 변경만이 아니라 폴더의 커밋하지 않은 변경 전부가 보일 수 있습니다.</li>
+<li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.19.0.html">이전 버전 v1.19.0</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
