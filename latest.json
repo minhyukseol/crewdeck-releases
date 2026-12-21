@@ -1,11 +1,11 @@
 {
-  "version": "1.20.0",
-  "notes": "• 한도가 풀리면 자동으로 계속합니다: Claude 세션이 사용 한도에 닿아 멈추면, 한도가 풀린 1분 뒤에 Crewdeck이 「계속」을 보냅니다. 앱을 닫아 두어도 동작합니다.\n• 그래프에서 진짜 서브에이전트만 카드로 보입니다: 백그라운드 명령은 띄운 에이전트 카드 안의 한 줄로, fork는 점선 테두리의 「메인 복제」 카드로 바뀌었습니다.\n• 「앱을 보고 있어도 알림」: 켜면 창이 앞에 있을 때도 데스크톱·브라우저 알림이 뜹니다. macOS에서도 배너로 뜹니다.\n• R4 「구현」 팀원이 plugin 없이 뜹니다: Crewdeck이 직접 등록하는 crewdeck-implement 역할을 씁니다.\n• 「수정 N회」를 누르면 그 세션의 코드 리뷰로 갑니다: 밖에서 띄운 세션에서 「없는 작업입니다」가 나오던 것을 고쳤습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.20.0.html",
+  "version": "1.20.1",
+  "notes": "• 파일 링크를 눌러도 코드 화면이 멈추지 않습니다: 다른 화면에서 파일 링크를 누르면 React error #185로 코드 화면이 멈추던 것을 고쳤습니다.\n• context를 무엇이 차지하는지 보입니다: 상단 「context」 게이지를 누르면 메시지, 시스템 도구, Skills, MCP 도구 같은 항목별 사용량이 나옵니다.\n• Windows·Linux는 v1.20.0의 기능도 함께 받습니다: v1.20.0은 macOS 설치 파일만 나왔습니다. 자동 계속, 그래프의 백그라운드 명령·메인 복제, 「앱을 보고 있어도 알림」은 v1.20.0 릴리즈 노트에 있습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.20.1.html",
   "pub_date": "2026-12-21T00:00:00Z",
   "platforms": {
-    "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUanlqWmpsczBFcVRmTDg3aXgzUllYcFgwS0swOWhiKzFuVUl0OHhTVmtFWHV2aitjeldlcTkyL0paNE1xdVNoSW5Pbjdrd3FkV1NHdEZjbUgzTVgyQmV2YzRZMnp0dmdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODExOTI3CWZpbGU6Q3Jld2RlY2sgRWRpdG9yLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjIwLjAKODFReUVUQVhMQUdjRGhOWSt4TnlaZkxrclFPQlNObDBoVUVkdUdtZVJTRDRNQnVMMjRISXhtOWs4OU9xd3FEeE0wakFZdGhZdGdNUGZydjlxUnI0QVE9PQo=",
-      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.0/crewdeck_1.20.0_arm64.app.tar.gz"
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXemdxbzh1TElyV2F6Y21iQlppVWdsWVZRbTJ2TWh3d3M2QWFaMVBwa1ROQXJmRWFIby9SVWtHeFVlc2FleW1YOFAyeFB2ZEJ1STNYNnZZeXdYZTVNYkFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODE2NzUxCWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjAuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMC4xCnlkVmpqRkhJMEl0TFVEeFpMKy9pY01IQjd4U2MzcEp0QTVhbTgraUR3SlZBV0p1RHMzTWoyTG1ObEZ6azlDbmpFYzhtTzZGaW1Zb2ljWVppKytvVEFRPT0K",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.1/crewdeck_1.20.1_x64.exe"
     }
   }
 }
