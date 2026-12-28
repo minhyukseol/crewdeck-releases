@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.20.4 — 릴리즈 노트</title>
+<meta name="description" content="그래프가 갑자기 비던 버그를 고쳤습니다 / 그래프를 불러오지 못하면 알려 줍니다">
+<meta property="og:title" content="Crewdeck Editor v1.20.4 — 릴리즈 노트">
+<meta property="og:description" content="그래프가 갑자기 비던 버그를 고쳤습니다 / 그래프를 불러오지 못하면 알려 줍니다">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.20.4 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-patch">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.20.4</h1><p><span class="rel-kind">버그 수정</span> <time>2026-12-28</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.4/crewdeck_1.20.4_x86_64.tar.gz">crewdeck_1.20.4_x86_64.tar.gz</a><span class="dl-n" data-v="v1.20.4" data-a="crewdeck_1.20.4_x86_64.tar.gz" hidden><span class="n"></span>회 받음</span></li><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.4/crewdeck_1.20.4_x64.exe">crewdeck_1.20.4_x64.exe</a><span class="dl-n" data-v="v1.20.4" data-a="crewdeck_1.20.4_x64.exe" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.20.4">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>그래프가 갑자기 비던 버그를 고쳤습니다:</strong> 대화는 진행되는데 관제실 그래프에 「나」만 남고 에이전트가 보이지 않던 문제입니다. 이미 그렇게 된 세션도 올리면 그래프가 돌아옵니다.</li>
+<li><strong>그래프를 불러오지 못하면 알려 줍니다:</strong> 빈 화면 대신 안내와 「다시 시도」가 뜹니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>관제실 그래프 (#297)</strong></li>
+<li>그래프 데이터에는 도구 출력의 끝부분을 잘라 넣습니다. 자르는 위치가 이모지 한가운데면 반쪽 문자가 남았고, 그 글자 하나 때문에 그래프 데이터 전체가 버려졌습니다. 앱을 다시 시작해도 같았습니다.</li>
+<li>이제 이모지를 반으로 자르지 않습니다. 그래도 반쪽 문자가 남으면 그 글자만 <code>�</code>로 바꿉니다.</li>
+<li><strong>그래프 실패 안내 (#297):</strong> 그래프를 불러오지 못하면 아래쪽에 안내와 「다시 시도」가 뜨고, 15초마다 스스로 다시 시도합니다. 이전 그래프가 있으면 지우지 않고 「이전 모습」이라고 알립니다. 에이전트가 아직 없는 작업 창에도 안내가 나옵니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong>v1.20.2 이하에서 올릴 때:</strong> <a href="v1.20.3.html">v1.20.3 노트</a>의 「올리기 전에」도 함께 봐 주세요(「기본」 모델로 쓰던 세션의 모델이 바뀜).</li>
+<li><strong>앱 안 업데이트:</strong> Windows v1.18.1 이상이면 앱 안 「업데이트 설치 (v1.20.4)…」로 올라갑니다. macOS는 아래 macOS 설치 파일이 올라온 뒤부터 됩니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.20.4_arm64.dmg</code> (+ 앱 안 업데이트 파일)</td>
+<td>아직 build하지 않음 (Mac에서 <code>tools/release.sh</code>)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.20.4_x64.exe</code> (+ <code>.sig</code>)</td>
+<td>Windows에서 <code>tools/release.sh</code>, Windows 키로 서명 (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.20.4_x86_64.tar.gz</code></td>
+<td>Windows에서 <code>tools/release.sh --linux-docker</code> (GitHub Release에 올림)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>확인하지 못한 것:</strong> 증상이 났던 실제 세션을 설치된 앱에서 여는 것. 같은 상태를 만든 시험 데이터에서는 그래프가 돌아오는 것을 화면으로 확인했습니다.</li>
+<li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.20.3.html">이전 버전 v1.20.3</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

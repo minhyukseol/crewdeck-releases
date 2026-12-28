@@ -1,11 +1,11 @@
 {
-  "version": "1.20.3",
-  "notes": "• 모델 「기본」이 정말 기본 모델로 돕니다: 「기본 (Opus 5.6)」으로 쓰던 Claude 세션이 실제로는 Opus 5.5로 응답하던 것을 고쳤습니다.\n• 그래프가 지금 모델을 보여 줍니다: 모델을 바꾸면 그래프와 「자세히」의 모델 이름도 바로 바뀝니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.20.3.html",
-  "pub_date": "2026-12-22T00:00:00Z",
+  "version": "1.20.4",
+  "notes": "• 그래프가 갑자기 비던 버그를 고쳤습니다: 대화는 진행되는데 관제실 그래프에 「나」만 남고 에이전트가 보이지 않던 문제입니다. 이미 그렇게 된 세션도 올리면 그래프가 돌아옵니다.\n• 그래프를 불러오지 못하면 알려 줍니다: 빈 화면 대신 안내와 「다시 시도」가 뜹니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.20.4.html",
+  "pub_date": "2026-12-28T00:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXenU2Z00rcGZXYXI5NnRVUkVZVVYxaWJyUVo2OExONlZicFlCdlU2d3d4TkVhRGEyU2s3dUMyNDM4K2gxdnp1Q2d4Qkc1T0RNSDBEWGJ1R2tRNUlhdUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTA3OTE3CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjAuM194NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMC4zCnVQSUFvUzdpNHB1N29lekFGT1E2am5FZTgyelJTSmNRTzdqT0J0R1lUdjJDVXhmWmoyTHlpWFFraXQxbFhpaTlxbTRhQXB3WVNuV1hYeGRLekpIaURRPT0K",
-      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.3/crewdeck_1.20.3_x64.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXenFaYTA2cWI4ZDFEV3crSHUwWGR2N3VwM0JsVkxKdjI2YzVNUUZRS3crRFk5RW5FM01XQ0pzS01CdG1pbktKeEVNb2Z4eHp3Q0s3NGdKVmpmczJYeEFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDIzMDY2CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjAuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMC40ClJuZ1NuRVlzUFVpei96Njg1ZXJiUUFwdThqbGowSG9uQTdhYllUYnFSdEN2UWEzNUphUkQxSFRkMVU3MWMxc1VScWJDdHhsd2xpby95VFYrMXNla0JRPT0K",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.4/crewdeck_1.20.4_x64.exe"
     }
   }
 }
