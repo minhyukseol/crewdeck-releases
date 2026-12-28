@@ -1,11 +1,11 @@
 {
-  "version": "1.20.4",
-  "notes": "• 그래프가 갑자기 비던 버그를 고쳤습니다: 대화는 진행되는데 관제실 그래프에 「나」만 남고 에이전트가 보이지 않던 문제입니다. 이미 그렇게 된 세션도 올리면 그래프가 돌아옵니다.\n• 그래프를 불러오지 못하면 알려 줍니다: 빈 화면 대신 안내와 「다시 시도」가 뜹니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.20.4.html",
-  "pub_date": "2026-12-28T00:00:00Z",
+  "version": "1.21.0",
+  "notes": "• Antigravity를 쓸 수 있습니다: Claude, Codex에 이어 Google Antigravity를 세 번째 엔진으로 고를 수 있습니다.\n• 에이전트가 터미널을 읽습니다: Crewdeck 터미널에서 명령을 돌린 뒤 「방금 실패한 거 고쳐 줘」라고 하면 에이전트가 출력을 직접 봅니다.\n• 앱 안에 브라우저가 생겼습니다: 에이전트가 페이지를 열고, 읽고, 누르고, 화면을 찍습니다. 사람은 옆에서 보면서 언제든 멈출 수 있습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.21.0.html",
+  "pub_date": "2026-12-29T00:00:00Z",
   "platforms": {
-    "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXenFaYTA2cWI4ZDFEV3crSHUwWGR2N3VwM0JsVkxKdjI2YzVNUUZRS3crRFk5RW5FM01XQ0pzS01CdG1pbktKeEVNb2Z4eHp3Q0s3NGdKVmpmczJYeEFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDIzMDY2CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjAuNF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMC40ClJuZ1NuRVlzUFVpei96Njg1ZXJiUUFwdThqbGowSG9uQTdhYllUYnFSdEN2UWEzNUphUkQxSFRkMVU3MWMxc1VScWJDdHhsd2xpby95VFYrMXNla0JRPT0K",
-      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.20.4/crewdeck_1.20.4_x64.exe"
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUanlqWmpsczBFcVhIQUt4MVpVdEU4K1lpSWY1Z3pUbUhDQTlvSDlDRDAxS1M3VXlETXlVQUdTNVNxMmNObmRlZ1kyeTRwMWJYaE16NnpXR1ZBdGp3dyt1TFBFc0dKNlFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDcyNTYyCWZpbGU6Q3Jld2RlY2sgRWRpdG9yLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjIxLjAKQUx5UldlZTJMeWlxSVRwQWpReHVUT0hLMWRqRXJEaGxnTGNsaTFINDlFUSs4MFd5V1hRbFgvNXlkNnRrV0V5UHhxa1VxN0ZvT2F6aVdBdWRsOGd0Q0E9PQo=",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.21.0/crewdeck_1.21.0_arm64.app.tar.gz"
     }
   }
 }

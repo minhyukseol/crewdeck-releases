@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crewdeck Editor v1.21.0 — 릴리즈 노트</title>
+<meta name="description" content="Antigravity를 쓸 수 있습니다 / 에이전트가 터미널을 읽습니다 / 앱 안에 브라우저가 생겼습니다">
+<meta property="og:title" content="Crewdeck Editor v1.21.0 — 릴리즈 노트">
+<meta property="og:description" content="Antigravity를 쓸 수 있습니다 / 에이전트가 터미널을 읽습니다 / 앱 안에 브라우저가 생겼습니다">
+<meta property="og:image" content="https://minhyukseol.github.io/crewdeck-releases/media/crewdeck-demo.gif">
+<link rel="icon" href="../media/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../index.html#about"><img src="../media/icon.svg" alt="" width="28" height="28"><span>Crewdeck Editor</span></a>
+    <a class="top-dl" href="../index.html#install">v1.21.0 받기</a>
+  </div>
+  <nav class="tabs"><div class="tabs-in"><a class="tab" href="../index.html#about">소개</a><a class="tab" href="../index.html#features">기능</a><a class="tab" href="../index.html#install">설치</a><a class="tab" href="../index.html#releases" aria-current="page">릴리즈 노트</a><a class="tab" href="../index.html#faq">자주 묻는 질문</a></div></nav>
+</header>
+<main id="main">
+
+<article class="panel note-page k-minor">
+  <p class="crumb"><a href="../index.html#releases">릴리즈 노트</a></p>
+  <header class="note-head"><h1>v1.21.0</h1><p><span class="rel-kind">새 기능</span> <time>2026-12-29</time></p></header>
+  <aside class="note-files"><h2>이 버전의 설치 파일</h2><ul><li><a href="https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.21.0/crewdeck_1.21.0_arm64.dmg">crewdeck_1.21.0_arm64.dmg</a><span class="dl-n" data-v="v1.21.0" data-a="crewdeck_1.21.0_arm64.dmg" hidden><span class="n"></span>회 받음</span></li></ul><p><a href="https://github.com/minhyukseol/crewdeck-releases/releases/tag/v1.21.0">GitHub Release에서 보기</a></p></aside>
+  <div class="prose note-body"><h2>한눈에</h2>
+<ul>
+<li><strong>Antigravity를 쓸 수 있습니다:</strong> Claude, Codex에 이어 Google Antigravity를 세 번째 엔진으로 고를 수 있습니다.</li>
+<li><strong>에이전트가 터미널을 읽습니다:</strong> Crewdeck 터미널에서 명령을 돌린 뒤 「방금 실패한 거 고쳐 줘」라고 하면 에이전트가 출력을 직접 봅니다.</li>
+<li><strong>앱 안에 브라우저가 생겼습니다:</strong> 에이전트가 페이지를 열고, 읽고, 누르고, 화면을 찍습니다. 사람은 옆에서 보면서 언제든 멈출 수 있습니다.</li>
+</ul>
+<h2>새 기능</h2>
+<ul>
+<li><strong>Antigravity 엔진 (#302)</strong></li>
+<li>입력창의 엔진 메뉴에서 고릅니다. 공식 CLI <code>agy</code>가 있어야 하고, 로그인은 터미널에서 <code>agy login</code>으로 합니다.</li>
+<li>대화, 중지, 작업 중 지시, 이미지, 모델과 사고 수준, 계획 모드를 씁니다. 세션이 열려 있는 동안 5시간·7일 사용량이 보입니다.</li>
+<li>명령을 실행하거나 파일을 쓰기 전에 실제 명령과 경로를 보여 주고 묻습니다. 「자동」 모드에서도 묻습니다. <code>agy</code>가 제공하지 않아 「이 세션 동안 허용」은 없습니다.</li>
+<li>팀, 비교, 「둘 다」, 되감기, 확장 관리에는 들어가지 않습니다.</li>
+<li><strong>터미널 읽기 (#299)</strong></li>
+<li>에이전트는 세션의 작업 폴더 안에서 연 터미널 탭만 읽습니다. 명령을 입력하지는 못합니다.</li>
+<li>탭 머리의 눈 아이콘으로 「에이전트에게 숨김」을 켜면 그 탭은 에이전트에게 보이지 않습니다.</li>
+<li>입력창의 「터미널 첨부」로 마지막 출력이나 선택한 부분을 메시지에 붙입니다.</li>
+<li><strong>내장 브라우저 (#300, #301)</strong></li>
+<li>데스크톱 앱 관제실 오른쪽 패널의 「브라우저」 탭입니다. 휴대폰·iPad에서는 마지막 화면과 주소만 봅니다.</li>
+<li>localhost는 바로 열고, 다른 사이트는 에이전트가 열기 전에 「이번만 허용 / 이 사이트 허용 / 거부」로 묻습니다.</li>
+<li>에이전트는 비밀번호·카드 칸에 입력하지 못하고, 다운로드는 막습니다. 쿠키는 앱이나 쓰시는 브라우저와 따로 둡니다.</li>
+<li>「멈추기」로 에이전트의 조작을 바로 멈춥니다.</li>
+</ul>
+<h2>고친 것</h2>
+<ul>
+<li><strong>입력창 (#301):</strong> 지워진 팀이 선택된 채 남아 있으면 첫 메시지가 「no team …」으로 실패하던 것. 이제 「혼자」로 돌아갑니다.</li>
+<li><strong>context 목록 (#301):</strong> MCP 줄의 토큰 수와 %가 서로 다른 기준이던 것. 불러온 것과 지연 로드를 나눠 보입니다.</li>
+</ul>
+<h2>올리기 전에</h2>
+<ul>
+<li><strong>호환되지 않는 변경:</strong> 없음</li>
+<li><strong>데이터 폴더·설정 migration:</strong> 없음</li>
+<li><strong>다시 로그인·다시 짝 맺기:</strong> 필요 없음</li>
+<li><strong><code>agy</code>가 없으면:</strong> Antigravity는 「설치 필요」로 보이고 다른 엔진은 그대로입니다. 끄려면 <code>CREWDECK_ENGINES=claude,codex</code>.</li>
+<li><strong>macOS:</strong> v1.20.2–v1.20.4는 macOS 설치 파일 없이 나왔습니다. v1.20.1에서 올리면 그 버전들의 변경도 함께 들어옵니다. <a href="v1.20.3.html">v1.20.3 노트</a>의 「올리기 전에」(「기본」 모델로 쓰던 세션의 모델이 바뀜)를 봐 주세요.</li>
+<li><strong>앱 안 업데이트:</strong> macOS v1.19.0 이상, Windows v1.18.1 이상이면 그 OS의 설치 파일이 올라온 뒤 앱 안에서 올라갑니다.</li>
+</ul>
+<h2>설치 파일</h2>
+<table>
+<thead>
+<tr>
+<th>OS</th>
+<th>파일</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>release/macos/crewdeck_1.21.0_arm64.dmg</code> (+ 앱 안 업데이트 파일)</td>
+<td>Mac에서 <code>tools/release.sh</code>, updater 키로 서명 (GitHub Release에 올림)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>release/windows/crewdeck_1.21.0_x64.exe</code> (+ <code>.sig</code>)</td>
+<td>아직 build하지 않음 (Windows에서 <code>tools\release.cmd</code>)</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>release/linux/crewdeck_1.21.0_x86_64.tar.gz</code></td>
+<td>아직 build하지 않음 (<code>tools/release.sh --linux-docker</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>공개 저장소 crewdeck-releases에도 같은 파일을 올립니다(<code>tools/public-site/publish.sh</code>).</p>
+<h2>알려진 문제</h2>
+<ul>
+<li><strong>Antigravity가 묻지 않는 경우:</strong> 시스템 임시 폴더 아래의 파일 쓰기와, <code>agy</code> 설정에 직접 넣은 허용 규칙은 <code>agy</code>가 묻지 않고 실행합니다. Crewdeck의 허락 창과 가드가 막지 못합니다.</li>
+<li><strong>Antigravity에서 확인하지 못한 것:</strong> 실제 <code>agy</code>로 이어 가기, 브라우저 도구, 한도에 닿았을 때의 자동 계속. 대화, 명령·파일 쓰기 허락, 중지, 터미널 읽기는 실제로 확인했습니다.</li>
+<li><strong>브라우저:</strong> macOS에서 확인했습니다. Windows는 실제 기기에서 확인하지 못했고, Linux에서는 에이전트가 읽거나 조작하지 못합니다. 다른 사이트의 iframe 안은 읽지 못합니다.</li>
+<li><strong>Linux:</strong> 서버 패키지(tar.gz)는 앱 안 업데이트를 하지 않습니다.</li>
+</ul></div>
+  <nav class="pager" aria-label="다른 버전"><a href="v1.20.4.html">이전 버전 v1.20.4</a><span></span></nav>
+</article>
+
+</main>
+<footer class="foot"><div class="foot-in">
+  <p>Crewdeck Editor는 개인 프로젝트입니다. 소스 코드는 공개하지 않고, 설치 파일과 릴리즈 노트만 이곳과 <a href="https://github.com/minhyukseol/crewdeck-releases/releases">GitHub Releases</a>에 올립니다.</p>
+  <p>문의: <a href="mailto:alsgur971163@gmail.com">alsgur971163@gmail.com</a></p>
+  <p>라이선스는 아직 정하지 않았습니다.</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
