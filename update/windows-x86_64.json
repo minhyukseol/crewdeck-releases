@@ -1,11 +1,11 @@
 {
-  "version": "1.22.0",
-  "notes": "• 오른쪽 패널을 놓은 자리에 나눕니다: 관제실에서 탭을 칸의 가장자리에 놓으면 그쪽에 열리고, 위아래와 좌우를 섞어 나눌 수 있습니다.\n• 겹침 경고를 한 번에 치웁니다: 「모두 괜찮음」 버튼이 생겼습니다.\n• 업데이트 확인이 다른 OS를 기다리지 않습니다: 새 버전이 다른 OS에만 먼저 나와도, 내 OS에 올라온 가장 새 버전을 받습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.22.0.html",
-  "pub_date": "2026-12-29T00:00:00Z",
+  "version": "1.22.1",
+  "notes": "• 원격 세션에서 새 터미널이 원격으로 열립니다: +나 「새 터미널」을 누르면 이 PC의 셸이 열리던 문제를 고쳤습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.22.1.html",
+  "pub_date": "2026-12-30T00:00:00Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXemhza1VSczhYcXNFclNVL3JOQzgwSlFHa01zRUVvbUlDaFloRmd2TVRVcGhjam9SVWpyemhuU1h1SnFnUCtrM1RmSEt5b3JMZEJnczFhOVlvQllQUXdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMxNTI1CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjIuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMi4wClRtVnlTWXVZVUs4VEt4d0ZrQkphTFdyRlZ1ODNmdmZhMVpEQ0l4eVc1Wk1lUEo4SXRoUnRNWTJ4MlZHUkJQeDhLUm1nOVFLTEY1SEpSSWUrMzlaT0J3PT0K",
-      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.22.0/crewdeck_1.22.0_x64.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXem9HYXZxRUV2RzJpRzg4cmZEMm5aN3lFaU83KzBISkNZKzFQZEpjeFpMSnZrd2JNS2M1L0JHWERZV0ZsOHRENUphelRUazd4Vm52b1pwU1g0Tk9wc3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTg3MDIyCWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjIuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMi4xCmNSbXQwOVhIU0c3eWtSejJVZnMxS1hCcWVENHdFL3p1UFdHbHovQ1ljTGNYZTZOSDNGUGxmVjY1THhCSXFSUVV2L3RvMWRkYTdHbDlHV1owOXZ0bkNRPT0K",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.22.1/crewdeck_1.22.1_x64.exe"
     }
   }
 }
