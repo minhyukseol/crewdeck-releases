@@ -6,6 +6,10 @@
     "darwin-aarch64": {
       "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUanlqWmpsczBFcWN5cGRpR1BBY1Z0UE40OHY2RUp0TUJ6bGpmUVVIQUVnQjhHeTJ0Wlc5ZTVEY2ZBSlh1RXpoY3JXV3pZZ3FZY09NdkZYS2FuTzZKbHo5UFZESGRaS0FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTE3OTYzCWZpbGU6Q3Jld2RlY2sgRWRpdG9yLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjIxLjEKbUo4NTBOVHArYnI5MXROcWFuWkliRE1OVjdQSm1WeHorYXFlTEJ3cXF4UFppV3ViMUFwQWltUjJpTTlEaUVZNE9PYVNLbEsxdUdPV0NGODIvRXRTREE9PQo=",
       "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.21.1/crewdeck_1.21.1_arm64.app.tar.gz"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRajF3Y08xdnhXenBuWjJKbURoai9CVVQrT251WHBBVFczbHBoSE5CUFZ2T2ZRa1BpT29RVGcrUzNOV2pYOUJMeGZYcG9QdXZHeTI2eGd5SEVZOGxuZUcyNGxlSVhITkFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTIwOTA4CWZpbGU6Q3Jld2RlY2sgRWRpdG9yXzEuMjEuMV94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4yMS4xCmExa1lvNlNtZ3ZqV2NZVk9FQmxkY0RnSzdkU2VzV3o4S1k0amlpcW1FbjNTbHh0dnB2QWZyS0VjR2pLbFlxc1lzT0VDM1hJSVhXaFI5OUdOamxzU0F3PT0K",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.21.1/crewdeck_1.21.1_x64.exe"
     }
   }
 }
