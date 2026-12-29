@@ -1,0 +1,11 @@
+{
+  "version": "1.21.2",
+  "notes": "• 관제실 오른쪽 패널을 나눠 봅니다: 대화와 터미널처럼 항목을 3개까지 위아래나 좌우로 함께 띄웁니다.\n• 탭이 오른쪽 가장자리로 옮겨졌습니다: 패널을 접어도 세로 탭이 남아 바로 다시 엽니다.\n• 터미널도 패널 안에서 엽니다: 관제실의 「⌨ 터미널」이 오른쪽 패널에 열립니다.\n• 원격 터미널이 처음부터 원격으로 접속합니다: 두 번 눌러야 하던 문제를 고쳤습니다.\n\n전체 릴리즈 노트: https://minhyukseol.github.io/crewdeck-releases/releases/v1.21.2.html",
+  "pub_date": "2026-12-29T00:00:00Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUanlqWmpsczBFcWZNNzNXTFA2akd4OFJkUjVjVmtSd2JNWmcrRVNpYXlGekY5RTYwQUloTXB2MUxkUTNCSkRjTjJzZFpHV1dwMVdMaWhFYk9MdXQrbUJWQ1NjNkM2Wnc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTIzOTkyCWZpbGU6Q3Jld2RlY2sgRWRpdG9yLmFwcC50YXIuZ3oJdmVyc2lvbjoxLjIxLjIKUUk0M3hVMTdhbDJyV1VpeHZ3VXVKUFl2Yk5VdXllK3R3Q0JoVkRyNDhtdStjc0ZIZEdrYTk0THRzSkFkWlRlZloyeXhyL0c5SnhnRnBHKzBwZ1BCRHc9PQo=",
+      "url": "https://github.com/minhyukseol/crewdeck-releases/releases/download/v1.21.2/crewdeck_1.21.2_arm64.app.tar.gz"
+    }
+  }
+}
